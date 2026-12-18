@@ -28,3 +28,5 @@ Status: (ideia / avaliada / aprovada para fase X / descartada)
 | I-11 | Classes de Rifters: curandeiro, tanque, corpo a corpo, à distância, mago | Arthur (V-05) | 2+ | combina com D-037 (Rifters levam dano) |
 | I-12 | Combate ativo do jogador com upgrades próprios, para progredir mais rápido | Arthur (V-04) | 2+ | no 0.1 só soco com dano base |
 | I-13 | Uso da gema | Arthur (V-06) | a definir | gema já dropa no 0.1 |
+| I-14 | Rifters acessório que seguem o jogador no hub, ou montarias | Arthur (V-10) | 2+ | Rifters de trabalho ficam só nas dimensões |
+| I-15 | Upgrades globais pagos com minérios (inclui Stability Core) | Claude (V-15) | 1–2 | depende de V-15 |

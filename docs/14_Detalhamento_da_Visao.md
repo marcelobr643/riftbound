@@ -52,12 +52,19 @@ Responda do jeito que for mais natural (texto livre, áudio transcrito, listas).
 ## Rodada 2 — conflitos abertos pelas respostas
 | ID | Pergunta | Resposta do Arthur |
 |---|---|---|
-| V-09 | 🧠 A primeira dimensão não tem inimigos. Onde fica o combate do 0.1 (inimigo, drops de moeda e gema, recompensas no portal)? Opções: (a) uma segunda área de Verdant Rift, liberada depois de um tempo; (b) o 0.1 não tem combate; (c) uma segunda dimensão. Recomendo (a). | |
-| V-10 | 🧠 Onde os orbes aparecem: na dimensão, onde o Rifter "rouba energia", ou ao redor do Rifter que segue o jogador no hub? O Rifter está nos dois lugares ao mesmo tempo? | |
-| V-11 | 🧠 A moeda paga os upgrades. Então para que serve a Energy? | |
-| V-12 | 🧠 Os upgrades agora são de cada Rifter (HUD Rifters). Energy Generator, Power Core e Stability Core continuam existindo como upgrades do núcleo, ou viram os upgrades do Rifter? | |
-| V-13 | "Valores diferentes de acordo com quem os coletou": quis dizer de acordo com o Rifter que **gerou** o orbe? | |
-| V-14 | O Energy Burst e a barra de instabilidade existem na primeira dimensão (sem inimigos)? | |
+| V-09 | 🧠 A primeira dimensão não tem inimigos. Onde fica o combate do 0.1 (inimigo, drops de moeda e gema, recompensas no portal)? Opções: (a) uma segunda área de Verdant Rift, liberada depois de um tempo; (b) o 0.1 não tem combate; (c) uma segunda dimensão. Recomendo (a). | Inimigos surgem depois que o jogador compra o primeiro Rifter lutador. |
+| V-10 | 🧠 Onde os orbes aparecem: na dimensão, onde o Rifter "rouba energia", ou ao redor do Rifter que segue o jogador no hub? O Rifter está nos dois lugares ao mesmo tempo? | Orbes aparecem ao redor do Rifter que rouba energia. Rifters ficam só nas dimensões. Futuro: Rifters acessório que seguem o jogador, ou montarias. |
+| V-11 | 🧠 A moeda paga os upgrades. Então para que serve a Energy? | Energy é a moeda. Drops viram minérios: cobre, ferro, ouro, diamante, rubi (do mais comum ao mais raro). |
+| V-12 | 🧠 Os upgrades agora são de cada Rifter (HUD Rifters). Energy Generator, Power Core e Stability Core continuam existindo como upgrades do núcleo, ou viram os upgrades do Rifter? | Viram upgrades dos Rifters. Arthur pediu a opinião do Claude sobre buffs por Rifter + upgrade global (ver V-15). |
+| V-13 | "Valores diferentes de acordo com quem os coletou": quis dizer de acordo com o Rifter que **gerou** o orbe? | Sim, de acordo com o Rifter que gerou o orbe. |
+| V-14 | O Energy Burst e a barra de instabilidade existem na primeira dimensão (sem inimigos)? | Barra e Energy Burst passam a existir quando os inimigos surgem. O primeiro Rifter lutador deve ser mais forte que os inimigos: progressão inicial rápida que fica mais difícil com o tempo. |
+
+## Rodada 3
+| ID | Pergunta | Resposta do Arthur |
+|---|---|---|
+| V-15 | 🧠 Recomendação do Claude: no 0.1, só upgrades por Rifter (nível 1–10 na HUD Rifters, pagos com Energy). Upgrades globais (incluindo Stability Core) voltam depois, pagos com minérios, o que dá uso aos minérios. Aprova? | |
+| V-16 | 🧠 Como o jogador consegue o primeiro Rifter lutador no 0.1? Recomendação: compra fixa com Energy (sem sorteio), num ponto do hub. Qual Rifter: Ember? | |
+| V-17 | O jogador entra no jogo já com o Slimey trabalhando dentro de Verdant Rift? | |
 
 ## Próximas rodadas (prévia)
 Rodada 2: personalidade e animações do Slimey; o inimigo do 0.1; sons e feedback.

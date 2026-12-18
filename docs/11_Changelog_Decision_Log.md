@@ -47,10 +47,15 @@
 | D-036 | Jogador pode socar com dano base, sem upgrades no 0.1 | V-04, Arthur | 2026-12-18 |
 | D-037 | Rifters levam dano; ao morrer ficam 30 s fora e renascem | V-05, Arthur | 2026-12-18 |
 | D-038 | A primeira dimensão não tem inimigos: só coleta de energia | V-05, Arthur | 2026-12-18 |
-| D-039 | Drops do 0.1: moeda (paga upgrades) e gema (mais rara, uso a definir) | V-06, Arthur | 2026-12-18 |
+| ~~D-039~~ | (substituída por D-045) Drops do 0.1: moeda (paga upgrades) e gema (mais rara, uso a definir) | V-06, Arthur | 2026-12-18 |
 | D-040 | Hub é uma ilha; Verdant Rift é verde e mágica | V-07, Arthur | 2026-12-18 |
 | D-041 | Billboard de drops agrupado por tipo com total; Stability Core aumenta a janela de timing; altar de coleta ao lado do portal, portal só para entrar | V-08, Arthur | 2026-12-18 |
 | D-042 | Pipeline de arte: referências do Arthur; Rifters no Blender, sempre com rig e animação por rig; mapas em Blender + Studio; estilo cel shading com studs | Arthur | 2026-12-18 |
+| D-043 | Inimigos, barra de instabilidade e Energy Burst só surgem depois que o jogador compra o primeiro Rifter lutador. O primeiro lutador é mais forte que os inimigos iniciais | V-09/V-14, Arthur | 2026-12-18 |
+| D-044 | Rifters ficam só nas dimensões (não seguem o jogador no hub). Orbes surgem ao redor do Rifter que gera energia. Substitui a parte visual de D-013 e o pilar 4 do briefing | V-10, Arthur | 2026-12-18 |
+| D-045 | Energy é a moeda principal (paga upgrades). Drops dos inimigos: cobre, ferro, ouro, diamante, rubi, nessa ordem de raridade. Substitui D-039 | V-11, Arthur | 2026-12-18 |
+| D-046 | Upgrades passam a ser dos Rifters (HUD Rifters). Formato exato depende de V-15 | V-12, Arthur | 2026-12-18 |
+| D-047 | Valor do orbe depende do Rifter que o gerou | V-13, Arthur | 2026-12-18 |
 
 ### A.2 Questões abertas (precisam da aprovação do Arthur)
 | ID | Questão | Recomendação do Claude | Bloqueia | Status |
@@ -118,6 +123,7 @@ Aprovado por: Arthur
 
 ## [docs 0.1] — 2026-12-17
 ### Adicionado
+- 2026-12-18: D-043 a D-047 (rodada 2); D-039 substituída.
 - 2026-12-18: D-033 a D-042 (rodada 1 de detalhamento); referência do Slimey.
 - 2026-12-18: D-029 a D-032; plano 13 reordenado e enxuto; referência visual em docs/referencias.
 - 2026-12-18: D-027, D-028; plano de construção (13).
