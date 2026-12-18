@@ -50,4 +50,4 @@ Observação: o Prototype 0.1 é um subconjunto da Fase 1. Proposta: tratá-lo c
 P-01 → P-02 → P-03 → P-04 → P-13 (ver números) → P-05 → P-06 → P-07 → P-08 → P-09 → P-10 → P-11 → P-12 → P-14 → P-15.
 
 ## Próximo passo
-Arthur testa P-01 no Studio (`rojo serve` + Connect + Play). Responder Q-27 e Q-28 antes de P-04.
+Arthur revisa o plano de construção (13) e confirma o Play da P-01.

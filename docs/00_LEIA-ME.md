@@ -22,6 +22,7 @@ RIFTBOUND é um incremental para Roblox em que Rifters (criaturas colecionáveis
 | 10_QA_Testing_Log.md | testes e bugs | depois de cada implementação |
 | 11_Changelog_Decision_Log.md | decisões e histórico | antes de mudar algo; ao aprovar algo |
 | 12_Ideas_Future_Expansion.md | ideias fora de escopo | quando surgir ideia nova |
+| 13_Plano_Construcao_Prototype_0.1.md | plano técnico do 0.1 por etapa | antes de cada etapa do 0.1 |
 
 **Como consultar (economia de contexto):** cada thread lê as Project Instructions + 09 + 11 + só os artefatos do seu domínio. Ex.: programação = 07 + 08 + seção relevante do 02. Os arquivos ficam na pasta compartilhada do projeto, então todas as threads acessam a mesma versão; não é preciso subir cópias.
 

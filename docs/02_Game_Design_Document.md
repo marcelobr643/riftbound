@@ -16,9 +16,9 @@ Loop do Prototype 0.1 (reduzido): Slimey produz Energy → jogador compra upgrad
 ## 2. Exploração e produção
 - A equipe ativa produz Energy por segundo enquanto explora uma dimensão. [DEFINIDO]
 - Fórmula de referência: `EPS = Σ Energy_i × Multiplier` [ILUSTRATIVO — ver 08]
-- **Coleta:** a Energy é coletável [DEFINIDO, D-017]. Não existe Auto Collector; uma classe de Rifters coletores recolhe Energy e futuros drops. Rifters produtores soltam orbes de Energy ao redor; o jogador coleta encostando; sem limite de estoque [D-024]. Coleta manual até a Fase 2 [D-025]. Ainda aberto: Q-27, Q-28.
+- **Coleta:** a Energy é coletável [DEFINIDO, D-017]. Não existe Auto Collector; uma classe de Rifters coletores recolhe Energy e futuros drops. Rifters produtores soltam orbes de Energy ao redor; o jogador coleta encostando; sem limite de estoque [D-024]. Coleta manual até a Fase 2 [D-025]. Até 150 orbes visíveis por jogador; o excedente soma no valor dos orbes existentes [D-028].
 - **Produção no hub:** a equipe produz Energy mesmo com o jogador no hub; visualmente os Rifters seguem o jogador no hub e lutam quando ele está na dimensão. [DEFINIDO, D-013]
-- **Combate fora da dimensão:** continua, mas as recompensas ficam acumuladas e só são entregues quando o jogador entra no portal. Uma BillboardGui no portal mostra as 5 primeiras recompensas e "x N" a mais (exibição até 99). [DEFINIDO, D-019] Armazenamento sem limite; o 99 é só exibição [D-026].
+- **Combate fora da dimensão:** continua, mas as recompensas ficam acumuladas no portal e são coletadas quando o jogador interage com ele [D-027]. Uma BillboardGui no portal mostra as 5 primeiras recompensas e "x N" a mais (exibição até 99). [DEFINIDO, D-019] Armazenamento sem limite; o 99 é só exibição [D-026].
 - **Ganhos offline:** calculados no servidor a partir do último timestamp salvo, com limite. [DEFINIDO] O valor do limite está [ABERTO] (Q-09).
 
 ## 3. Dimensional Overload (mecânica central)

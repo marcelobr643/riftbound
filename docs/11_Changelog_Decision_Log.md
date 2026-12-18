@@ -35,6 +35,8 @@
 | D-024 | Coleta por orbes de Energy ao redor dos Rifters, coletados ao encostar. Sem limite de estoque | Q-23, Arthur | 2026-12-18 |
 | D-025 | Coleta manual pelo jogador até a Fase 2 (quando entram os Rifters coletores) | Q-24, Arthur | 2026-12-18 |
 | D-026 | Recompensas acumuladas no portal: limite só na exibição (99); armazenamento sem limite | Q-26, Arthur | 2026-12-18 |
+| D-027 | Energy aparece em orbes ao redor dos Rifters. Recompensas de combate ficam no portal e são coletadas interagindo com ele (ajusta D-019: não é mais ao entrar, é ao interagir); a BillboardGui do portal mostra os drops | Q-27, Arthur | 2026-12-18 |
+| D-028 | Até 150 orbes visíveis por jogador; o valor acumulado no servidor não tem limite (o excedente soma nos orbes existentes) | Q-28, Arthur | 2026-12-18 |
 
 ### A.2 Questões abertas (precisam da aprovação do Arthur)
 | ID | Questão | Recomendação do Claude | Bloqueia | Status |
@@ -72,9 +74,9 @@ Convenção: **negrito** = ponto aberto para discussão · 🧠 = precisa de opi
 | Q-24 | 🧠 **No 0.1 só existe o Slimey (produtor). A coleta é manual pelo jogador até existir um Rifter coletor?** | Sim. O primeiro coletor entra na Fase 2 e passa a ser um dos 6 Rifters ou um 7º (afeta escopo). | P-04, Fase 2 | DECIDIDO (D-025) |
 | Q-25 | **Qual Rifter vira coletor?** Os 6 do briefing já têm papéis. | Frost (eficiência de exploração) é o mais próximo; ou criar um novo Rifter Common coletor. | Fase 2 | ABERTO |
 | Q-26 | **O acúmulo de recompensas no portal tem limite de armazenamento, ou o 99 é só da exibição?** | Exibição limitada a 99; armazenamento limitado por tempo (ex.: 2 h de combate), igual ao limite offline, para quem entra com frequência ser recompensado. | P-08, P-09 | DECIDIDO (D-026) |
-| Q-27 | **A Energy produzida também acumula no portal (como as recompensas) ou só ao redor dos Rifters?** | Separado: Energy ao redor dos Rifters (coleta), drops de combate no portal. Mantém duas razões diferentes para se mover. | P-04 | ABERTO |
+| Q-27 | **A Energy produzida também acumula no portal (como as recompensas) ou só ao redor dos Rifters?** | Separado: Energy ao redor dos Rifters (coleta), drops de combate no portal. Mantém duas razões diferentes para se mover. | P-04 | DECIDIDO (D-027) |
 
-| Q-28 | **Sem limite de estoque, quantos orbes podem existir no mundo ao mesmo tempo?** Milhares de Parts pesam no servidor e no celular. | Técnico, sem mudar o design: o valor fica guardado no servidor sem limite, e o mundo mostra no máximo ~20 orbes por jogador; cada orbe "carrega" o valor acumulado proporcional. Orbes são criados pelo cliente. | P-04 | ABERTO |
+| Q-28 | **Sem limite de estoque, quantos orbes podem existir no mundo ao mesmo tempo?** Milhares de Parts pesam no servidor e no celular. | Técnico, sem mudar o design: o valor fica guardado no servidor sem limite, e o mundo mostra no máximo ~20 orbes por jogador; cada orbe "carrega" o valor acumulado proporcional. Orbes são criados pelo cliente. | P-04 | DECIDIDO (D-028) |
 
 ### A.3 Modelo de registro de decisão
 ```
@@ -102,6 +104,7 @@ Aprovado por: Arthur
 
 ## [docs 0.1] — 2026-12-17
 ### Adicionado
+- 2026-12-18: D-027, D-028; plano de construção (13).
 - 2026-12-18: D-023 a D-026; Q-28.
 - Decisões D-017 a D-022; novas questões Q-23 a Q-27.
 ### Alterado
