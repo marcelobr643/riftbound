@@ -32,16 +32,32 @@ Arquivo: `referencias/ref_visual_v1.png` (gerada com ChatGPT; base genérica, n�
 
 | ID | Pergunta | Resposta do Arthur |
 |---|---|---|
-| V-01 | **Primeiros 5 minutos:** o que o jogador deve sentir e fazer, minuto a minuto? Existe algum jogo Roblox (ou não) cuja sensação você quer lembrar? | |
-| V-02 | **Coleta de orbes:** o jogador precisa encostar em cada um, ou existe um ímã (raio de atração) que puxa os orbes próximos? Como você imagina o tamanho, o brilho e o som? Os orbes têm valores diferentes (pequeno, médio, grande)? | |
-| V-03 | **Upgrades:** o painel abre por botão no HUD (como na imagem) ou por uma estação no mundo, ou pelos dois? O que acontece quando um upgrade chega no nível 10? | |
-| V-04 | **Combate:** o jogador também ataca (como na imagem) ou só assiste e ajuda nos eventos? Se ataca, com o quê? | |
-| V-05 | **Rifters levam dano?** Se sim, o que acontece quando a vida acaba (desmaia e volta, sai da luta, perde algo)? | |
-| V-06 | **Drops do inimigo no 0.1:** só Energy, ou já entram outros itens? O que cada ícone da imagem representaria? | |
-| V-07 | **Identidade dos lugares:** o hub é uma ilha flutuante, uma vila, ou outra coisa? Verdant Rift é verde e mágica (briefing) ou roxa e corrompida (imagem)? | |
-| V-08 | **Pontos 1, 2 e 4 da referência:** aceita billboard agrupado por tipo, Stability Core como janela de timing maior e altar de coleta ao lado do portal? | |
+| V-01 | **Primeiros 5 minutos:** o que o jogador deve sentir e fazer, minuto a minuto? Existe algum jogo Roblox (ou não) cuja sensação você quer lembrar? | Prender a atenção com um Rifter inicial bonito e fofo e um mapa muito bem pensado (primeira visão marcante). UI limpa no começo, fica mais completa depois. Levar o jogador a entrar no portal e ver o Rifter lá dentro roubando energia. |
+| V-02 | **Coleta de orbes:** o jogador precisa encostar em cada um, ou existe um ímã (raio de atração) que puxa os orbes próximos? Como você imagina o tamanho, o brilho e o som? Os orbes têm valores diferentes (pequeno, médio, grande)? | Raio de coleta maior que a hitbox; orbes próximos são puxados até o jogador com TweenService. Mesmo tamanho; valores diferentes conforme o Rifter. |
+| V-03 | **Upgrades:** o painel abre por botão no HUD (como na imagem) ou por uma estação no mundo, ou pelos dois? O que acontece quando um upgrade chega no nível 10? | HUD "Rifters" com o modelo 3D do Rifter e botão Upgrade ao lado. No nível 10 o upgrade trava; a meta é liberar Rifters melhores. Ideia futura: craftar Rifters com outros Rifters e materiais (estilo All Star Tower Defense). |
+| V-04 | **Combate:** o jogador também ataca (como na imagem) ou só assiste e ajuda nos eventos? Se ataca, com o quê? | Jogador pode socar com dano base, sem upgrades por enquanto. Combate ativo do jogador fica para o futuro como forma de progredir mais rápido. |
+| V-05 | **Rifters levam dano?** Se sim, o que acontece quando a vida acaba (desmaia e volta, sai da luta, perde algo)? | Sim, Rifters levam dano. Morto fica 30 s e renasce. Ideia futura: classes curandeiro, tanque, ataque corpo a corpo, ataque à distância, mago. A primeira dimensão não tem inimigos: só coleta de energia. |
+| V-06 | **Drops do inimigo no 0.1:** só Energy, ou já entram outros itens? O que cada ícone da imagem representaria? | Moeda (usada em upgrades) e gema (mais rara, uso a definir). |
+| V-07 | **Identidade dos lugares:** o hub é uma ilha flutuante, uma vila, ou outra coisa? Verdant Rift é verde e mágica (briefing) ou roxa e corrompida (imagem)? | Hub é uma ilha. Verdant Rift é verde e mágica. |
+| V-08 | **Pontos 1, 2 e 4 da referência:** aceita billboard agrupado por tipo, Stability Core como janela de timing maior e altar de coleta ao lado do portal? | Aceitas as 3: billboard agrupado por tipo, Stability Core = janela de timing maior, altar de coleta ao lado do portal. |
 
 Responda do jeito que for mais natural (texto livre, áudio transcrito, listas). Pode pular perguntas e voltar depois.
+
+### Direção de arte (Arthur, rodada 1)
+- Arthur traz imagens de referência para cada Rifter. Referência do Slimey: `referencias/ref_slimey_v1.gif` (domo verde, contorno preto grosso, rosto simples "•ω•", brilho especular).
+- Rifters sempre modelados no **Blender**, sempre com **rig**, animados por rig (nunca mexendo partes por código).
+- Mapas: Blender + build do próprio Studio.
+- Estilo: **cel shading**, misturado com o estilo **studs** (textura de bloquinhos do Roblox).
+
+## Rodada 2 — conflitos abertos pelas respostas
+| ID | Pergunta | Resposta do Arthur |
+|---|---|---|
+| V-09 | 🧠 A primeira dimensão não tem inimigos. Onde fica o combate do 0.1 (inimigo, drops de moeda e gema, recompensas no portal)? Opções: (a) uma segunda área de Verdant Rift, liberada depois de um tempo; (b) o 0.1 não tem combate; (c) uma segunda dimensão. Recomendo (a). | |
+| V-10 | 🧠 Onde os orbes aparecem: na dimensão, onde o Rifter "rouba energia", ou ao redor do Rifter que segue o jogador no hub? O Rifter está nos dois lugares ao mesmo tempo? | |
+| V-11 | 🧠 A moeda paga os upgrades. Então para que serve a Energy? | |
+| V-12 | 🧠 Os upgrades agora são de cada Rifter (HUD Rifters). Energy Generator, Power Core e Stability Core continuam existindo como upgrades do núcleo, ou viram os upgrades do Rifter? | |
+| V-13 | "Valores diferentes de acordo com quem os coletou": quis dizer de acordo com o Rifter que **gerou** o orbe? | |
+| V-14 | O Energy Burst e a barra de instabilidade existem na primeira dimensão (sem inimigos)? | |
 
 ## Próximas rodadas (prévia)
 Rodada 2: personalidade e animações do Slimey; o inimigo do 0.1; sons e feedback.

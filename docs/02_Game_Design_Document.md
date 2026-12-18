@@ -4,6 +4,8 @@
 **Não é dono de:** números (→ 08), dados de criaturas (→ 03), lugares e inimigos (→ 04).
 **Status:** v0.1 · 2026-12-17
 
+> **Atualização 2026-12-18:** a rodada 1 de detalhamento (doc 14, D-033…D-042) muda partes deste GDD: primeira dimensão sem inimigos (D-038), upgrades por Rifter (D-035), Rifters levam dano (D-037), moeda e gema como drops (D-039). Conflitos em aberto: V-09…V-14. Este documento será reescrito quando a rodada 2 fechar.
+
 ## 1. Gameplay loop [DEFINIDO]
 1. Obter novos Rifters e melhorar a coleção.
 2. Enviar a equipe para explorar dimensões e produzir recursos.

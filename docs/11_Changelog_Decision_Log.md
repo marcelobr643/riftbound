@@ -41,6 +41,16 @@
 | D-030 | Upgrades (Etapa 4) são feitos antes do mapa, para validar a economia cedo | Arthur | 2026-12-18 |
 | D-031 | Portal compartilhado; cada jogador vê só os próprios drops na BillboardGui | Arthur | 2026-12-18 |
 | D-032 | ProfileStore baixado do GitHub oficial com versão fixa | Arthur | 2026-12-18 |
+| D-033 | Primeiros 5 minutos: Rifter inicial bonito e fofo, mapa de primeira impressão forte, UI limpa no início, jogador guiado ao portal para ver o Rifter roubando energia | V-01, Arthur | 2026-12-18 |
+| D-034 | Coleta de orbes com raio maior que a hitbox; orbes puxados até o jogador com TweenService; mesmo tamanho; valor varia por Rifter | V-02, Arthur | 2026-12-18 |
+| D-035 | HUD "Rifters" com modelo 3D (ViewportFrame) e botão Upgrade; nível máximo 10 trava o upgrade; a progressão vem de liberar Rifters melhores | V-03, Arthur | 2026-12-18 |
+| D-036 | Jogador pode socar com dano base, sem upgrades no 0.1 | V-04, Arthur | 2026-12-18 |
+| D-037 | Rifters levam dano; ao morrer ficam 30 s fora e renascem | V-05, Arthur | 2026-12-18 |
+| D-038 | A primeira dimensão não tem inimigos: só coleta de energia | V-05, Arthur | 2026-12-18 |
+| D-039 | Drops do 0.1: moeda (paga upgrades) e gema (mais rara, uso a definir) | V-06, Arthur | 2026-12-18 |
+| D-040 | Hub é uma ilha; Verdant Rift é verde e mágica | V-07, Arthur | 2026-12-18 |
+| D-041 | Billboard de drops agrupado por tipo com total; Stability Core aumenta a janela de timing; altar de coleta ao lado do portal, portal só para entrar | V-08, Arthur | 2026-12-18 |
+| D-042 | Pipeline de arte: referências do Arthur; Rifters no Blender, sempre com rig e animação por rig; mapas em Blender + Studio; estilo cel shading com studs | Arthur | 2026-12-18 |
 
 ### A.2 Questões abertas (precisam da aprovação do Arthur)
 | ID | Questão | Recomendação do Claude | Bloqueia | Status |
@@ -108,6 +118,7 @@ Aprovado por: Arthur
 
 ## [docs 0.1] — 2026-12-17
 ### Adicionado
+- 2026-12-18: D-033 a D-042 (rodada 1 de detalhamento); referência do Slimey.
 - 2026-12-18: D-029 a D-032; plano 13 reordenado e enxuto; referência visual em docs/referencias.
 - 2026-12-18: D-027, D-028; plano de construção (13).
 - 2026-12-18: D-023 a D-026; Q-28.

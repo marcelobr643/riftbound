@@ -15,6 +15,13 @@ O Roblox não aceita shaders customizados, então cel shading "de verdade" não 
 3. Iluminação do place ajustada (`Lighting.Technology`, `Ambient`, `OutdoorAmbient`) para reduzir gradientes.
 Recomendo testar as três no Slimey e no inimigo do 0.1 antes de decidir. Decisão pendente: Q-11.
 
+## 1.1 Pipeline e estilo definidos pelo Arthur [DEFINIDO, D-042]
+- Referências visuais vêm do Arthur (`docs/referencias/`).
+- Rifters: sempre no **Blender**, sempre com **rig** (armature), animações feitas no rig e importadas; nada de mover partes por código.
+- Mapas: Blender + peças do Studio.
+- Estilo: **cel shading + studs**. Proposta técnica: cores chapadas com 2–3 tons pintados na textura, contorno preto por inverted hull, e a textura de studs do Roblox aplicada como camada (decal/normal) nas superfícies grandes de mapa e em detalhes das criaturas. Testar no Slimey primeiro.
+- Blender 5.3 instalado no PC do Arthur.
+
 ## 2. Paleta
 - Raridades [RECOMENDAÇÃO, aguarda aprovação]: Common = cinza claro/branco · Rare = azul neon · Epic = roxo neon · Legendary = dourado/laranja neon.
 - Verdant Rift: verdes saturados, cristais em ciano/azul (ligam com o cristal do Rift Guardian).
