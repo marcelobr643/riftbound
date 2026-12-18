@@ -29,7 +29,7 @@ Observação: o Prototype 0.1 é um subconjunto da Fase 1. Proposta: tratá-lo c
 ## Prototype 0.1 — tarefas pequenas
 | ID | Tarefa | Depende de | Critério de conclusão | P | Status |
 |---|---|---|---|---|---|
-| P-01 | Criar estrutura do Explorer (pastas, Configs vazias, ServerMain/ClientMain) | S-02, S-04 | Play sem erros no Output; Services logam Init/Start | P0 | BLOCKED |
+| P-01 | Criar estrutura do Explorer (pastas, Configs vazias, ServerMain/ClientMain) | S-02, S-04 | Play sem erros no Output; Services logam Init/Start | P0 | REVIEW (estrutura no repo; falta testar Play no Studio) |
 | P-02 | NumberFormatter + Utility (rate limiter) | P-01 | testes manuais: 1234→1.23K, 1.5e6→1.5M; rate limiter bloqueia excesso | P1 | BLOCKED |
 | P-03 | PlayerDataService: carregar/salvar perfil, timestamp | P-01, Q-12 | dados persistem entre sessões no Studio (API Services ligado); sem perda ao sair | P0 | BLOCKED |
 | P-04 | EconomyService: loop único de produção + orbes coletáveis (D-017, D-024, D-025) | P-03, Q-27, Q-28 | Energy é gerada a 10/s (± multiplicadores), coletada pelo jogador e só então entra no saldo exibido no HUD | P0 | BLOCKED |
@@ -50,4 +50,4 @@ Observação: o Prototype 0.1 é um subconjunto da Fase 1. Proposta: tratá-lo c
 P-01 → P-02 → P-03 → P-04 → P-13 (ver números) → P-05 → P-06 → P-07 → P-08 → P-09 → P-10 → P-11 → P-12 → P-14 → P-15.
 
 ## Próximo passo
-S-04 (Rojo + Git ou Studio). Depois P-01. Q-23, Q-24, Q-26 e Q-27 precisam de resposta antes de P-04 e P-09.
+Arthur testa P-01 no Studio (`rojo serve` + Connect + Play). Responder Q-27 e Q-28 antes de P-04.
