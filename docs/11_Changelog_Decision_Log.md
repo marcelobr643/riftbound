@@ -37,6 +37,10 @@
 | D-026 | Recompensas acumuladas no portal: limite só na exibição (99); armazenamento sem limite | Q-26, Arthur | 2026-12-18 |
 | D-027 | Energy aparece em orbes ao redor dos Rifters. Recompensas de combate ficam no portal e são coletadas interagindo com ele (ajusta D-019: não é mais ao entrar, é ao interagir); a BillboardGui do portal mostra os drops | Q-27, Arthur | 2026-12-18 |
 | D-028 | Até 150 orbes visíveis por jogador; o valor acumulado no servidor não tem limite (o excedente soma nos orbes existentes) | Q-28, Arthur | 2026-12-18 |
+| D-029 | Cada etapa entra na main por Pull Request, depois do teste do Arthur | Arthur | 2026-12-18 |
+| D-030 | Upgrades (Etapa 4) são feitos antes do mapa, para validar a economia cedo | Arthur | 2026-12-18 |
+| D-031 | Portal compartilhado; cada jogador vê só os próprios drops na BillboardGui | Arthur | 2026-12-18 |
+| D-032 | ProfileStore baixado do GitHub oficial com versão fixa | Arthur | 2026-12-18 |
 
 ### A.2 Questões abertas (precisam da aprovação do Arthur)
 | ID | Questão | Recomendação do Claude | Bloqueia | Status |
@@ -104,6 +108,7 @@ Aprovado por: Arthur
 
 ## [docs 0.1] — 2026-12-17
 ### Adicionado
+- 2026-12-18: D-029 a D-032; plano 13 reordenado e enxuto; referência visual em docs/referencias.
 - 2026-12-18: D-027, D-028; plano de construção (13).
 - 2026-12-18: D-023 a D-026; Q-28.
 - Decisões D-017 a D-022; novas questões Q-23 a Q-27.

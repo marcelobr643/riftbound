@@ -46,8 +46,8 @@ Observação: o Prototype 0.1 é um subconjunto da Fase 1. Proposta: tratá-lo c
 | P-14 | Ganho offline com limite | P-03, Q-09 | ao voltar, recebe ganho correto até o limite | P2 | BLOCKED |
 | P-15 | Teste de jogo do 0.1 com o critério de sucesso | P-01…P-13 | Arthur (e se possível 2–3 testers) confirmam: entende rápido, quer o próximo upgrade, gosta do Energy Burst | P0 | BLOCKED |
 
-## Ordem sugerida
-P-01 → P-02 → P-03 → P-04 → P-13 (ver números) → P-05 → P-06 → P-07 → P-08 → P-09 → P-10 → P-11 → P-12 → P-14 → P-15.
+## Ordem (D-030)
+P-01 → P-02 → P-03 → P-04 → P-10 → P-05 → P-06 → P-07 → P-08 → P-09 → P-09b → P-11 → P-12 → P-13 → P-14 → P-15.
 
 ## Próximo passo
-Arthur revisa o plano de construção (13) e confirma o Play da P-01.
+Rodada de detalhamento da visão (14) e depois Etapa 1 (P-01/P-02).
