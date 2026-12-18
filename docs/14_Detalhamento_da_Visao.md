@@ -62,9 +62,18 @@ Responda do jeito que for mais natural (texto livre, áudio transcrito, listas).
 ## Rodada 3
 | ID | Pergunta | Resposta do Arthur |
 |---|---|---|
-| V-15 | 🧠 Recomendação do Claude: no 0.1, só upgrades por Rifter (nível 1–10 na HUD Rifters, pagos com Energy). Upgrades globais (incluindo Stability Core) voltam depois, pagos com minérios, o que dá uso aos minérios. Aprova? | |
-| V-16 | 🧠 Como o jogador consegue o primeiro Rifter lutador no 0.1? Recomendação: compra fixa com Energy (sem sorteio), num ponto do hub. Qual Rifter: Ember? | |
-| V-17 | O jogador entra no jogo já com o Slimey trabalhando dentro de Verdant Rift? | |
+| V-15 | 🧠 Recomendação do Claude: no 0.1, só upgrades por Rifter (nível 1–10 na HUD Rifters, pagos com Energy). Upgrades globais (incluindo Stability Core) voltam depois, pagos com minérios, o que dá uso aos minérios. Aprova? | Não exatamente: cada Rifter tem status base (melhorias futuras por mutações, máquinas de eficiência etc.). Upgrades são globais e percentuais, pagos com Energy e minérios. Menos poluído e mais fácil de entender. |
+| V-16 | 🧠 Como o jogador consegue o primeiro Rifter lutador no 0.1? Recomendação: compra fixa com Energy (sem sorteio), num ponto do hub. Qual Rifter: Ember? | Rifters vêm de ovos (estilo Pet Simulator / Steal an Egg, com o toque cel shading). O segundo ovo comprado dá 100% um lutador. |
+| V-17 | O jogador entra no jogo já com o Slimey trabalhando dentro de Verdant Rift? | O jogador começa abrindo um ovo que dá o Slimey; o Slimey vai até o portal e começa a trabalhar; o jogo ensina a coletar Energy e depois a comprar o próximo ovo (lutador). |
+
+Referências de ovos: `referencias/ref_ovos_light_angel.png`, `referencias/ref_ovos_cosmic.png` (ovos em blocos/studs com tema, criatura correspondente). Usadas como referência de gênero e estilo; os designs do RIFTBOUND serão originais.
+
+## Rodada 4
+| ID | Pergunta | Resposta do Arthur |
+|---|---|---|
+| V-18 | 🧠 Upgrades globais do 0.1: Energy Generator (desde o início), Power Core (aparece com o lutador), Stability Core (aparece com o Energy Burst). Níveis baixos só com Energy; níveis altos pedem minérios. Aprova? | |
+| V-19 | 🧠 O ovo: onde fica no hub, quanto custa o segundo ovo, e como é a abertura (animação curta tipo Pet Simulator)? | |
+| V-20 | 🧠 Quem é o primeiro lutador (Ember?) e o Slimey também apanha dos inimigos ou fica protegido? | |
 
 ## Próximas rodadas (prévia)
 Rodada 2: personalidade e animações do Slimey; o inimigo do 0.1; sons e feedback.

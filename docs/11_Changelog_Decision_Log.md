@@ -56,6 +56,9 @@
 | D-045 | Energy é a moeda principal (paga upgrades). Drops dos inimigos: cobre, ferro, ouro, diamante, rubi, nessa ordem de raridade. Substitui D-039 | V-11, Arthur | 2026-12-18 |
 | D-046 | Upgrades passam a ser dos Rifters (HUD Rifters). Formato exato depende de V-15 | V-12, Arthur | 2026-12-18 |
 | D-047 | Valor do orbe depende do Rifter que o gerou | V-13, Arthur | 2026-12-18 |
+| D-048 | Cada Rifter tem status base fixos. Upgrades são globais e percentuais, pagos com Energy e minérios. Substitui D-046 e D-035 (a HUD Rifters mostra os Rifters, mas não tem upgrade por Rifter) | V-15, Arthur | 2026-12-18 |
+| D-049 | Rifters são obtidos em ovos (estilo de gênero Pet Simulator / Steal an Egg, com cel shading e designs próprios) | V-16, Arthur | 2026-12-18 |
+| D-050 | Onboarding: abre o 1º ovo → Slimey → Slimey vai ao portal e trabalha → tutorial de coleta → compra o 2º ovo → lutador garantido (100%) → inimigos começam a surgir | V-16/V-17, Arthur | 2026-12-18 |
 
 ### A.2 Questões abertas (precisam da aprovação do Arthur)
 | ID | Questão | Recomendação do Claude | Bloqueia | Status |
@@ -123,6 +126,7 @@ Aprovado por: Arthur
 
 ## [docs 0.1] — 2026-12-17
 ### Adicionado
+- 2026-12-18: D-048 a D-050 (rodada 3); referências de ovos.
 - 2026-12-18: D-043 a D-047 (rodada 2); D-039 substituída.
 - 2026-12-18: D-033 a D-042 (rodada 1 de detalhamento); referência do Slimey.
 - 2026-12-18: D-029 a D-032; plano 13 reordenado e enxuto; referência visual em docs/referencias.
