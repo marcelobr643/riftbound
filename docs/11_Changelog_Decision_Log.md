@@ -59,6 +59,11 @@
 | D-048 | Cada Rifter tem status base fixos. Upgrades são globais e percentuais, pagos com Energy e minérios. Substitui D-046 e D-035 (a HUD Rifters mostra os Rifters, mas não tem upgrade por Rifter) | V-15, Arthur | 2026-12-18 |
 | D-049 | Rifters são obtidos em ovos (estilo de gênero Pet Simulator / Steal an Egg, com cel shading e designs próprios) | V-16, Arthur | 2026-12-18 |
 | D-050 | Onboarding: abre o 1º ovo → Slimey → Slimey vai ao portal e trabalha → tutorial de coleta → compra o 2º ovo → lutador garantido (100%) → inimigos começam a surgir | V-16/V-17, Arthur | 2026-12-18 |
+| D-051 | Upgrades globais do 0.1: Energy Generator (início), Power Core (com o lutador), Stability Core (com o Energy Burst). Níveis baixos só Energy; altos também minérios | V-18, Arthur | 2026-12-18 |
+| D-052 | Cada jogador tem uma ilha própria (base), ligada por ramificações a uma ilha central. Ovos iniciais na base; depois, ovos também nas dimensões. Substitui o "hub compacto" de D-004 | Arthur | 2026-12-18 |
+| D-053 | Slimey gera 5 Energy/s; segundo ovo custa ~100 Energy (ILUSTRATIVO) | V-19, Arthur | 2026-12-18 |
+| D-054 | Clicar em um Rifter acelera a coleta (coletores) ou o ataque (lutadores); mais cliques, mais rápido. Limites em V-23 | Arthur | 2026-12-18 |
+| D-055 | Primeiro lutador: Ember. Coletores (incluindo Slimey) também levam dano | V-20, Arthur | 2026-12-18 |
 
 ### A.2 Questões abertas (precisam da aprovação do Arthur)
 | ID | Questão | Recomendação do Claude | Bloqueia | Status |
@@ -126,6 +131,7 @@ Aprovado por: Arthur
 
 ## [docs 0.1] — 2026-12-17
 ### Adicionado
+- 2026-12-18: D-051 a D-055 (rodada 4); ideias de abertura de ovo.
 - 2026-12-18: D-048 a D-050 (rodada 3); referências de ovos.
 - 2026-12-18: D-043 a D-047 (rodada 2); D-039 substituída.
 - 2026-12-18: D-033 a D-042 (rodada 1 de detalhamento); referência do Slimey.

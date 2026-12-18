@@ -31,3 +31,6 @@ Status: (ideia / avaliada / aprovada para fase X / descartada)
 | I-14 | Rifters acessório que seguem o jogador no hub, ou montarias | Arthur (V-10) | 2+ | Rifters de trabalho ficam só nas dimensões |
 | I-15 | Upgrades globais pagos com minérios (inclui Stability Core) | Claude (V-15) | 1–2 | depende de V-15 |
 | I-16 | Melhorar Rifters com mutações e máquinas de eficiência | Arthur (V-15) | 2+ | status base fixos até lá |
+| I-17 | Efeito de "pegar fogo" no Rifter quando o jogador clica muito | Arthur (D-054) | 3 | |
+| I-18 | Ovos encontrados nas dimensões | Arthur (D-052) | 2 | |
+| I-19 | Abertura múltipla de ovos | Claude | 2+ | |

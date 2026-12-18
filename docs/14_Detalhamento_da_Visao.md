@@ -71,9 +71,26 @@ Referências de ovos: `referencias/ref_ovos_light_angel.png`, `referencias/ref_o
 ## Rodada 4
 | ID | Pergunta | Resposta do Arthur |
 |---|---|---|
-| V-18 | 🧠 Upgrades globais do 0.1: Energy Generator (desde o início), Power Core (aparece com o lutador), Stability Core (aparece com o Energy Burst). Níveis baixos só com Energy; níveis altos pedem minérios. Aprova? | |
-| V-19 | 🧠 O ovo: onde fica no hub, quanto custa o segundo ovo, e como é a abertura (animação curta tipo Pet Simulator)? | |
-| V-20 | 🧠 Quem é o primeiro lutador (Ember?) e o Slimey também apanha dos inimigos ou fica protegido? | |
+| V-18 | 🧠 Upgrades globais do 0.1: Energy Generator (desde o início), Power Core (aparece com o lutador), Stability Core (aparece com o Energy Burst). Níveis baixos só com Energy; níveis altos pedem minérios. Aprova? | Sim, só esses três por agora. |
+| V-19 | 🧠 O ovo: onde fica no hub, quanto custa o segundo ovo, e como é a abertura (animação curta tipo Pet Simulator)? | Segundo ovo custa ~100 Energy (com o Slimey gerando 5/s). A abertura deve ser muito interessante: discutir a fundo; base é o ovo na tela, mas pode ser algo físico no mundo. |
+| V-20 | 🧠 Quem é o primeiro lutador (Ember?) e o Slimey também apanha dos inimigos ou fica protegido? | Ember é o primeiro lutador. Slimey e todos os coletores também apanham. |
+
+Outras respostas da rodada 4:
+- Cada jogador tem a própria ilha (base), ligada por ramificações a uma ilha principal no centro. Os ovos iniciais ficam na base do jogador; com a progressão, ovos também aparecem nas dimensões.
+- Clicar no Rifter acelera: coletores coletam mais rápido, lutadores atacam mais rápido. Quanto mais cliques, mais rápido. Efeito visual de "pegar fogo" fica para depois.
+
+## Abertura do ovo — ideias para discutir
+1. **Clássica na tela:** tela escurece, ovo no centro treme 3 vezes, rachaduras brilham na cor da raridade, estoura em partículas, o Rifter gira com nome e raridade.
+2. **Física no mundo:** o ovo fica na base; o jogador clica nele e cada clique abre uma rachadura (usa a mesma interação de clique dos Rifters); na eclosão, o Rifter pula para fora e corre até o portal.
+3. **Tema Rift (recomendada como assinatura):** o ovo flutua, uma fenda dimensional se abre atrás dele, energia da fenda racha a casca, e o Rifter atravessa a fenda. Raridades maiores abrem fendas maiores e mudam de cor (o jogador "sente" a raridade antes de ver).
+4. **Híbrido (recomendado):** primeiro ovo no mundo, cinematográfico (câmera aproxima, câmera lenta no estouro), porque faz parte do tutorial; ovos seguintes na tela, rápidos e puláveis, com o tema Rift. Abertura múltipla no futuro.
+
+## Rodada 5
+| ID | Pergunta | Resposta do Arthur |
+|---|---|---|
+| V-21 | 🧠 Qual direção de abertura de ovo (1–4) ou mistura? | |
+| V-22 | 🧠 Ilhas: quantos jogadores por servidor (define quantas ilhas)? Cada ilha tem o próprio portal e altar de coleta? O que existe na ilha central? | |
+| V-23 | **Clique nos Rifters vs. pilar "não é simulador de cliques":** recomendação: cada clique dá um pouco de velocidade que decai sozinha, com teto (ex.: até +100%), validado no servidor contra autoclicker. Assim ajuda quem é ativo sem virar obrigação. Aprova? | |
 
 ## Próximas rodadas (prévia)
 Rodada 2: personalidade e animações do Slimey; o inimigo do 0.1; sons e feedback.
