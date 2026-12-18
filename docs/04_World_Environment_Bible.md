@@ -1,0 +1,38 @@
+# 04 — World & Environment Bible
+
+**Dono de:** hub, dimensões, biomas, pontos de interesse, ambientação, inimigos, bosses, progressão espacial.
+**Status:** v0.1 · 2026-12-17
+
+## 1. Hub central [DEFINIDO]
+Compacto, não mundo aberto. Cinco pontos de interesse:
+| POI | Função | No 0.1? |
+|---|---|---|
+| Rift Portal | acessar dimensões | Sim |
+| Upgrade Station | melhorar o núcleo | Sim [RECOMENDAÇÃO: pode ser um painel de UI em vez de estação física no 0.1] |
+| Creature Lab | ver e evoluir Rifters | Não |
+| Summoning Gate | obter Rifters | Não |
+| Leaderboard | comparar resultados | Não |
+
+**Prototype 0.1:** "uma pequena ilha e um portal". [DEFINIDO]
+
+## 2. Dimensão 1 — Verdant Rift [DEFINIDO]
+Floresta mágica com cristais, árvores gigantes e criaturas hostis.
+MVP de lançamento: uma área principal, 3 tipos de inimigos, 1 boss, 1 tabela de recompensas, progressão por estágios.
+Prototype 0.1: um trecho pequeno e 1 inimigo.
+
+Verdant Rift fica **no mesmo place** do hub, numa área separada do mapa; o portal teleporta o personagem localmente. [DEFINIDO, D-014]
+
+## 3. Inimigos
+| Inimigo | Status |
+|---|---|
+| Inimigo 1 (0.1) | nome, visual, HP e recompensa [ABERTO] |
+| Inimigo 2 | [ABERTO] |
+| Inimigo 3 | [ABERTO] |
+
+Recomendação para o Inimigo 1: criatura pequena da floresta (cristal com musgo ou "broto" hostil), coerente com Verdant Rift e barata de modelar. Precisa de aprovação.
+
+## 4. Boss — Rift Guardian [PROPOSTA]
+Golem de madeira e pedra com cristal azul no peito; três fases de comportamento. Arena dentro de Verdant Rift: [ABERTO].
+
+## 5. Progressão espacial
+Hub → Portal → Verdant Rift (stages 1…N) → boss. Dimensões futuras ficam em 12.

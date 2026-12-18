@@ -1,0 +1,25 @@
+# 12 — Ideas & Future Expansion
+
+**Dono de:** ideias fora do escopo atual. Nada aqui entra no Prototype 0.1 sem aprovação registrada no Decision Log.
+
+| ID | Ideia | Origem | Fase possível | Notas |
+|---|---|---|---|---|
+| I-01 | Rift Surge, Dimensional Anomaly, Boss Breach | briefing §2.1 | 1–2 | depende de Q-02 |
+| I-02 | Habilidades especiais ativadas pelo jogador | briefing §2.5 | 2 | |
+| I-03 | Habilidade coletiva e interação com cristal no boss | briefing §2.5 | 2 | |
+| I-04 | Dimensões além de Verdant Rift | briefing §1.2 | pós-lançamento | |
+| I-05 | Gamepasses de slots, inventário e conveniência | briefing §2.9 | 4 | só após validar diversão |
+| I-06 | Cosméticos: skins, efeitos, animações | briefing §2.9 | 4 | |
+| I-07 | Elementos com vantagens entre si | briefing §1.2 cita "elementos" | 2+ | elementos ainda não definidos |
+| I-09 | Rifters coletores com raio/velocidade de coleta como atributo | Arthur (D-017) | 2 | |
+| I-08 | Co-op contra bosses | Claude | 4 | depende de Q-15 |
+
+### Modelo
+```
+ID:
+Ideia:
+Por que é interessante:
+Custo estimado (P/M/G):
+Dependências:
+Status: (ideia / avaliada / aprovada para fase X / descartada)
+```

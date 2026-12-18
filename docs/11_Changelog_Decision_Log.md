@@ -1,0 +1,112 @@
+# 11 — Changelog & Decision Log
+
+**Dono de:** histórico de alterações e registro de decisões aprovadas.
+
+---
+
+## A. Decision Log
+
+### A.1 Decisões já definidas no briefing (base aprovada)
+| ID | Decisão | Fonte | Data |
+|---|---|---|---|
+| D-001 | Jogo Roblox incremental + exploração + combate automático + coleção | briefing §1 | 2026-12-17 |
+| D-002 | Desafio por timing/decisões, não por spam de cliques | briefing §2.1 | 2026-12-17 |
+| D-003 | Primeira dimensão: Verdant Rift | briefing §2.4 | 2026-12-17 |
+| D-004 | Hub compacto com 5 POIs | briefing §2.4 | 2026-12-17 |
+| D-005 | Escopo do Prototype 0.1 (Slimey, ilha + portal, produção, 1 inimigo, Energy Burst, 3 upgrades, 1 recompensa) | briefing §2.7 | 2026-12-17 |
+| D-006 | Servidor autoritativo; DataStore; config centralizada; um loop por jogador | briefing §2.8 | 2026-12-17 |
+| D-007 | Estética anime/cartoon com cel shading | briefing §2.6 | 2026-12-17 |
+| D-008 | Evolução em 3 estágios: Basic, Awakened, Ascended | briefing §2.2 | 2026-12-17 |
+| D-009 | Validar diversão antes de monetizar; sem vender criaturas desbalanceadas | briefing §2.9 | 2026-12-17 |
+| D-010 | Nomes próprios e termos de gameplay em inglês | briefing §3 | 2026-12-17 |
+| D-011 | Passiva do Slimey: +15% vale só para o Slimey; +5% de produção por 30 s após participar de um Energy Burst (valores ILUSTRATIVOS) | Q-03, Arthur | 2026-12-17 |
+| ~~D-012~~ | ~~Energy entra direto no saldo~~ (substituída por D-017) | Q-04, Arthur | 2026-12-17 |
+| D-013 | A equipe produz Energy mesmo com o jogador no hub | Q-05, Arthur | 2026-12-17 |
+| D-014 | Verdant Rift fica no mesmo place do hub (área separada no mapa) | Q-10, Arthur | 2026-12-17 |
+| D-015 | Persistência com ProfileStore | Q-12, Arthur | 2026-12-17 |
+| D-016 | Upgrades do 0.1: (1) ganho de Energy, (2) dano, (3) Stability Core. Ganho e dano crescem exponencialmente por nível; o custo cresce com expoente maior que o ganho | Q-14, Arthur (3º upgrade por recomendação do Claude) | 2026-12-17 |
+| D-017 | Energy é coletável. O Auto Collector deixa de existir; no lugar, uma classe de Rifters coletores recolhe Energy e futuros drops | Q-18, Arthur | 2026-12-17 |
+| D-018 | O upgrade de dano se chama **Power Core** e entra na lista de lançamento no lugar do Auto Collector | Q-18/Q-19, Arthur | 2026-12-17 |
+| D-019 | O combate continua com o jogador fora da dimensão, mas as recompensas ficam acumuladas e só são entregues quando ele entra no portal. Uma BillboardGui pequena no portal mostra as 5 primeiras recompensas e "x N" itens a mais (exibição limitada a 99) | Q-20, Arthur | 2026-12-17 |
+| D-020 | Princípio de economia: nenhum upgrade pode se pagar a ponto de financiar o próximo sozinho. O tempo para pagar cada nível deve crescer a cada compra | Q-21, Arthur | 2026-12-17 |
+| D-021 | Bônus multiplicam entre categorias diferentes e somam dentro da mesma categoria | Q-22, Arthur | 2026-12-17 |
+| D-022 | Slimey tem Power baixo (ILUSTRATIVO: 5) | Arthur | 2026-12-17 |
+| D-023 | Código versionado com Rojo + Git em repositório privado no GitHub; mapas, modelos e UI continuam no Studio | Q-13, Arthur | 2026-12-18 |
+| D-024 | Coleta por orbes de Energy ao redor dos Rifters, coletados ao encostar. Sem limite de estoque | Q-23, Arthur | 2026-12-18 |
+| D-025 | Coleta manual pelo jogador até a Fase 2 (quando entram os Rifters coletores) | Q-24, Arthur | 2026-12-18 |
+| D-026 | Recompensas acumuladas no portal: limite só na exibição (99); armazenamento sem limite | Q-26, Arthur | 2026-12-18 |
+
+### A.2 Questões abertas (precisam da aprovação do Arthur)
+| ID | Questão | Recomendação do Claude | Bloqueia | Status |
+|---|---|---|---|---|
+| Q-01 | **Conflito:** escopo de lançamento diz 3 raridades, a tabela de criaturas tem 4 (Common, Rare, Epic, Legendary). | Manter as 4 e corrigir o escopo; Voidling Legendary dá um objetivo de longo prazo. | Fase 2 | ABERTO |
+| Q-02 | **Conflito:** "2 tipos de eventos ativos" no lançamento vs. 4 eventos no Dimensional Overload. Quais 2? | Energy Burst + Rift Surge como ativos; Anomaly e Boss Breach como eventos passivos/automáticos. | Fase 1 | ABERTO |
+| Q-03 | Passiva do Slimey: "+15% de energia" vale para ele ou para a equipe? Duração do +5% após Energy Burst? | +15% só para o Slimey; +5% por 30 s. | P-04 | DECIDIDO (D-011) |
+| Q-04 | A Energy entra direto no saldo ou precisa ser coletada (existe Auto Collector)? | 0.1: entra direto. Coleta manual só se trouxer decisão interessante; senão, trocar Auto Collector por outro upgrade. | P-04, P-10 | DECIDIDO (D-012) |
+| Q-05 | **Conflito:** Rifters seguem o jogador no hub, mas também exploram a dimensão. A produção acontece só com o jogador dentro da dimensão? | A equipe produz sempre (é idle); visualmente aparece seguindo no hub e lutando quando o jogador está na dimensão. | P-06, P-07 | DECIDIDO (D-013) |
+| Q-06 | Slots de equipe: vêm do nível do jogador (nível 5 = 2º slot), do upgrade Rift Capacity, ou dos dois? | Nível libera o slot, Rift Capacity aumenta o máximo além disso. | Fase 2 | ABERTO |
+| Q-07 | Como o jogador ganha nível de conta (XP de quê)? Essence é XP de Rifter. | XP de conta por inimigos derrotados e stages concluídos. | Fase 2 | ABERTO |
+| Q-08 | Summon: moeda, custo e probabilidades por raridade. | Energy no início; probabilidades definidas na Fase 2. | Fase 2 | ABERTO |
+| Q-09 | Ganho offline: limite de horas e eficiência. | 8 h a 50%. | P-14 | ABERTO |
+| Q-10 | Dimensão no mesmo place ou place separado? | Mesmo place no 0.1. | P-05 | DECIDIDO (D-014) |
+| Q-11 | Técnica de cel shading. | Testar 3 técnicas no Slimey antes da Fase 3. | Fase 3 | ABERTO |
+| Q-12 | Persistência: ProfileStore ou wrapper próprio de DataStore? | ProfileStore. | P-03 | DECIDIDO (D-015) |
+| Q-13 | Código só no Studio ou Rojo + Git? | Rojo + Git se você topar instalar; senão Studio com entrega de scripts por caminho. | P-01 | DECIDIDO (D-023) |
+| Q-14 | Quais 3 upgrades no Prototype 0.1? | Energy Generator, Stability Core, Luck Core. | P-10 | DECIDIDO (D-016) |
+| Q-15 | "Multiplayer" na Fase 4 significa o quê? Servidores Roblox já são multijogador. | Definir antes da Fase 2 (co-op no boss? só hub compartilhado?). | Fase 4 | ABERTO |
+| Q-16 | Público-alvo e plataforma principal (PC ou mobile primeiro). | Público Roblox geral; UI responsiva desde o 0.1. | P-13 | ABERTO |
+| Q-17 | Leaderboard compara o quê? | Energy total produzida ou maior stage. | Fase 2 | ABERTO |
+
+### A.2.1 Novas questões geradas pelas decisões (Q-18 em diante)
+Convenção: **negrito** = ponto aberto para discussão · 🧠 = precisa de opinião humana.
+
+| ID | Questão | Recomendação do Claude | Bloqueia | Status |
+|---|---|---|---|---|
+| Q-18 | 🧠 **Com D-012, o Auto Collector perde o sentido. Trocar ele pelo upgrade de dano na lista dos 5 upgrades de lançamento?** | Sim: lançamento fica Energy Generator, Power Core, Rift Capacity, Luck Core, Stability Core. | Fase 1 | DECIDIDO (D-017/D-018) |
+| Q-19 | 🧠 **Nome do upgrade de dano.** | "Power Core" (combina com Luck Core e Stability Core e com o atributo Power). | P-10 (nome provisório ok) | DECIDIDO (D-018) |
+| Q-20 | 🧠 **Com D-013, o combate também dá recompensa com o jogador no hub?** | Não. Energy passiva em qualquer lugar; recompensas de combate e o Energy Burst só com o jogador na dimensão. Dá motivo para entrar no portal. | P-06, P-08 | DECIDIDO (D-019) |
+| Q-21 | **Curvas dos upgrades: ganho ×1.15 por nível e custo ×1.45 por nível como ponto de partida.** | Testar no 0.1 e ajustar (ver 08 §3.1). | P-10 | DECIDIDO (D-020) |
+| Q-22 | **Os bônus de upgrades se multiplicam entre si ou somam?** | Multiplicam entre categorias diferentes, somam dentro da mesma categoria. Evita explosão de números cedo. | P-04 | DECIDIDO (D-021) |
+
+| Q-23 | 🧠 **Como a coleta de Energy funciona no mundo?** | Rifters produtores soltam orbes de Energy ao redor deles; o jogador coleta encostando (raio de coleta generoso). A Energy fica num "estoque" com limite, para a coleta não virar obrigação a cada segundo. | P-04 | DECIDIDO (D-024) |
+| Q-24 | 🧠 **No 0.1 só existe o Slimey (produtor). A coleta é manual pelo jogador até existir um Rifter coletor?** | Sim. O primeiro coletor entra na Fase 2 e passa a ser um dos 6 Rifters ou um 7º (afeta escopo). | P-04, Fase 2 | DECIDIDO (D-025) |
+| Q-25 | **Qual Rifter vira coletor?** Os 6 do briefing já têm papéis. | Frost (eficiência de exploração) é o mais próximo; ou criar um novo Rifter Common coletor. | Fase 2 | ABERTO |
+| Q-26 | **O acúmulo de recompensas no portal tem limite de armazenamento, ou o 99 é só da exibição?** | Exibição limitada a 99; armazenamento limitado por tempo (ex.: 2 h de combate), igual ao limite offline, para quem entra com frequência ser recompensado. | P-08, P-09 | DECIDIDO (D-026) |
+| Q-27 | **A Energy produzida também acumula no portal (como as recompensas) ou só ao redor dos Rifters?** | Separado: Energy ao redor dos Rifters (coleta), drops de combate no portal. Mantém duas razões diferentes para se mover. | P-04 | ABERTO |
+
+| Q-28 | **Sem limite de estoque, quantos orbes podem existir no mundo ao mesmo tempo?** Milhares de Parts pesam no servidor e no celular. | Técnico, sem mudar o design: o valor fica guardado no servidor sem limite, e o mundo mostra no máximo ~20 orbes por jogador; cada orbe "carrega" o valor acumulado proporcional. Orbes são criados pelo cliente. | P-04 | ABERTO |
+
+### A.3 Modelo de registro de decisão
+```
+ID: D-0XX
+Data:
+Decisão:
+Motivo:
+Alternativas consideradas:
+Impacto (artefatos/sistemas afetados):
+Aprovado por: Arthur
+```
+
+---
+
+## B. Changelog
+
+### Modelo
+```
+## [versão] — AAAA-MM-DD
+### Adicionado
+### Alterado
+### Corrigido
+### Removido
+```
+
+## [docs 0.1] — 2026-12-17
+### Adicionado
+- 2026-12-18: D-023 a D-026; Q-28.
+- Decisões D-017 a D-022; novas questões Q-23 a Q-27.
+### Alterado
+- D-012 substituída por D-017 (Energy volta a ser coletável).
+### Adicionado (anterior)
+- Decisões D-011 a D-016 (respostas do Arthur a Q-03, Q-04, Q-05, Q-10, Q-12, Q-14) e novas questões Q-18 a Q-22.
+- Convenção: **negrito** = discussão, 🧠 = opinião humana.
+- Estrutura inicial dos 12 artefatos, Project Instructions e guia de organização (a partir do Guia Mestre).
