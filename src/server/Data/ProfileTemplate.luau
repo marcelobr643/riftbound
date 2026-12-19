@@ -36,6 +36,7 @@ export type PlayerData = {
 	},
 	Rifters: { OwnedRifter },
 	EggsOpened: number,
+	OpenedEggs: { [string]: number }, -- quantas vezes cada ovo foi aberto
 	TutorialStep: number,
 	LastOnline: number, -- os.time() da última saída, para o ganho offline (D-063)
 }
@@ -57,6 +58,7 @@ local ProfileTemplate: PlayerData = {
 	},
 	Rifters = {},
 	EggsOpened = 0,
+	OpenedEggs = {},
 	TutorialStep = 0,
 	LastOnline = 0,
 }
