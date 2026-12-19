@@ -88,7 +88,7 @@ local function ensureGui(entry: Watched): (BillboardGui?, Frame?, TextLabel?)
 	status.Name = "Status"
 	status.BackgroundTransparency = 1
 	status.Size = UDim2.new(1, 40, 0, 14)
-	status.Position = UDim2.new(0, -20, 0, -2)
+	status.Position = UDim2.fromOffset(-20, -2)
 	status.Font = Enum.Font.FredokaOne
 	status.TextScaled = true
 	status.TextColor3 = Color3.new(1, 1, 1)
@@ -136,7 +136,10 @@ local function onHealthChanged(entry: Watched)
 	local lost = entry.lastHealth - health
 	entry.lastHealth = health
 	if lost > 0.05 then
-		local text = if lost >= 10 then tostring(math.floor(lost + 0.5)) else string.format("%.1f", lost)
+		local rounded = math.floor(lost * 10 + 0.5) / 10
+		local text = if lost >= 10 or rounded % 1 == 0
+			then tostring(math.floor(lost + 0.5))
+			else string.format("%.1f", rounded)
 		ModelFx.floatingText(entry.model, `-{text}`, if entry.isEnemy then COLORS.damageEnemy else COLORS.damageRifter)
 	end
 	refresh(entry)
