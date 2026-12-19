@@ -128,9 +128,10 @@ local function buildViewport(parent: Instance, def: CreatureConfig.CreatureDef?)
 	local art = RifterArt.getTemplate(def.Id)
 	if art then
 		local model = art:Clone()
-		local boxCFrame, boxSize = model:GetBoundingBox()
+		local boxCFrame, boxSize = RifterArt.visibleBounds(model, model:GetPivot())
 		-- Centraliza na origem para girar no lugar
-		model.WorldPivot = CFrame.new(boxCFrame.Position) * model:GetPivot().Rotation
+		model.PrimaryPart = nil -- senão o pivot é o da RootPart importada
+		model.WorldPivot = boxCFrame
 		model:PivotTo(CFrame.new())
 		model.Parent = viewport
 		spinner = model

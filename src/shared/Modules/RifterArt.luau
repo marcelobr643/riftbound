@@ -28,6 +28,36 @@ function RifterArt.getTemplate(id: string): Model?
 	return nil
 end
 
+-- Caixa só das peças visíveis (ignora a RootPart do importador, que é invisível e
+-- bem maior que a malha). Retorna (CFrame do centro com a rotação de `frame`, tamanho).
+function RifterArt.visibleBounds(model: Model, frame: CFrame): (CFrame, Vector3)
+	local minV = Vector3.new(math.huge, math.huge, math.huge)
+	local maxV = -minV
+	local found = false
+	for _, part in model:GetDescendants() do
+		if part:IsA("BasePart") and part.Transparency < 1 and part.Name ~= "Hitbox" then
+			found = true
+			local half = part.Size / 2
+			for _, sx in { -1, 1 } do
+				for _, sy in { -1, 1 } do
+					for _, sz in { -1, 1 } do
+						local world = part.CFrame * Vector3.new(half.X * sx, half.Y * sy, half.Z * sz)
+						local localPoint = frame:PointToObjectSpace(world)
+						minV = minV:Min(localPoint)
+						maxV = maxV:Max(localPoint)
+					end
+				end
+			end
+		end
+	end
+	if not found then
+		local boxCFrame, size = model:GetBoundingBox()
+		return boxCFrame, size
+	end
+	local center = frame * ((minV + maxV) / 2)
+	return CFrame.new(center) * frame.Rotation, maxV - minV
+end
+
 function RifterArt.build(id: string): (Model?, Vector3?)
 	local template = RifterArt.getTemplate(id)
 	if template == nil then
@@ -35,7 +65,7 @@ function RifterArt.build(id: string): (Model?, Vector3?)
 	end
 	local model = template:Clone()
 	local pivot = model:GetPivot()
-	local boxCFrame, size = model:GetBoundingBox()
+	local boxCFrame, size = RifterArt.visibleBounds(model, pivot)
 
 	for _, part in model:GetDescendants() do
 		if part:IsA("BasePart") then
@@ -54,7 +84,7 @@ function RifterArt.build(id: string): (Model?, Vector3?)
 	hitbox.CanTouch = false
 	hitbox.CanQuery = true -- cliques e socos
 	hitbox.Size = size
-	hitbox.CFrame = CFrame.new(boxCFrame.Position) * pivot.Rotation
+	hitbox.CFrame = boxCFrame
 	hitbox.Parent = model
 	model.PrimaryPart = hitbox
 
