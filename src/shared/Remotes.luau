@@ -21,6 +21,7 @@ local Remotes = {}
 Remotes.Definitions = {
 	-- Servidor -> cliente
 	StateUpdate = "S->C: estado do jogador (saldo, EPS, orbes novos, etc.)",
+	EggHatched = "S->C: { eggId, rifterId, rarity }",
 	-- Cliente -> servidor
 	CollectOrbs = "C->S: { orbIds: {string} }",
 	RifterClick = "C->S: rifterId: string",

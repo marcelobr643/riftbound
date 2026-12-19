@@ -1,0 +1,187 @@
+--!strict
+--[[
+	CreatureService
+	Coloca os Rifters do jogador na dimensão dele (D-044: Rifters ficam só nas
+	dimensões). Modelos são placeholders até a arte final (Etapa 15).
+
+	Onde ficam: Workspace.Dimensions.VerdantRift_N.Rifters.<Uid>
+	Atributos de cada modelo: Uid, RifterId, OwnerUserId, Role, Health, MaxHealth.
+	Coletores ficam na RifterArea; lutadores na borda da EnemyArea.
+
+	API:
+		CreatureService:GetRifterModels(player) --> { Model }
+		CreatureService:GetRifterModel(uid) --> Model?
+		CreatureService:GetDefinition(rifterId) --> CreatureDef?
+]]
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerScriptService = game:GetService("ServerScriptService")
+
+local CreatureConfig = require(ReplicatedStorage.Shared.Config.CreatureConfig)
+local RarityConfig = require(ReplicatedStorage.Shared.Config.RarityConfig)
+local PlayerDataService = require(ServerScriptService.Server.Services.PlayerDataService)
+local PlotService = require(ServerScriptService.Server.Services.PlotService)
+local RiftService = require(ServerScriptService.Server.Services.RiftService)
+local EggService = require(ServerScriptService.Server.Services.EggService)
+local ProfileTemplate = require(ServerScriptService.Server.Data.ProfileTemplate)
+
+type OwnedRifter = ProfileTemplate.OwnedRifter
+
+local CreatureService = {
+	LoadOrder = 20,
+}
+
+local modelsByUid: { [string]: Model } = {}
+local modelsByPlayer: { [Player]: { Model } } = {}
+
+function CreatureService:GetDefinition(rifterId: string): CreatureConfig.CreatureDef?
+	return CreatureConfig[rifterId]
+end
+
+function CreatureService:GetRifterModel(uid: string): Model?
+	return modelsByUid[uid]
+end
+
+function CreatureService:GetRifterModels(player: Player): { Model }
+	return modelsByPlayer[player] or {}
+end
+
+local function getRiftersFolder(index: number): Folder?
+	local dimension = RiftService:GetDimension(index)
+	if dimension == nil then
+		return nil
+	end
+	local folder = dimension:FindFirstChild("Rifters")
+	if folder == nil then
+		folder = Instance.new("Folder")
+		folder.Name = "Rifters"
+		folder.Parent = dimension
+	end
+	return folder :: Folder
+end
+
+-- Posição em volta de uma área, espalhando os Rifters em círculo.
+local function slotCFrame(area: BasePart, slot: number, total: number, height: number): CFrame
+	local radius = math.min(area.Size.X, area.Size.Z) * 0.3
+	local angle = (slot / math.max(total, 1)) * math.pi * 2
+	local offset = if total <= 1
+		then Vector3.zero
+		else Vector3.new(math.cos(angle) * radius, 0, math.sin(angle) * radius)
+	return CFrame.new(area.Position + offset + Vector3.new(0, height, 0))
+end
+
+local function buildPlaceholder(def: CreatureConfig.CreatureDef, owned: OwnedRifter, ownerId: number): Model
+	local model = Instance.new("Model")
+	model.Name = owned.Uid
+
+	local body = Instance.new("Part")
+	body.Name = "Body"
+	body.Shape = if def.Role == "Collector" then Enum.PartType.Ball else Enum.PartType.Block
+	body.Size = def.PlaceholderSize
+	body.Color = def.PlaceholderColor
+	body.Material = Enum.Material.SmoothPlastic
+	body.Anchored = true
+	body.CanCollide = false
+	body.Parent = model
+	model.PrimaryPart = body
+
+	-- Nome + raridade acima do Rifter
+	local billboard = Instance.new("BillboardGui")
+	billboard.Name = "NameTag"
+	billboard.Size = UDim2.fromOffset(160, 40)
+	billboard.StudsOffset = Vector3.new(0, def.PlaceholderSize.Y / 2 + 2, 0)
+	billboard.MaxDistance = 80
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.fromScale(1, 1)
+	label.BackgroundTransparency = 1
+	label.Font = Enum.Font.FredokaOne
+	label.TextScaled = true
+	label.Text = def.DisplayName
+	label.TextColor3 = RarityConfig.Colors[def.Rarity] or Color3.new(1, 1, 1)
+	label.TextStrokeTransparency = 0.2
+	label.Parent = billboard
+	billboard.Parent = body
+
+	model:SetAttribute("Uid", owned.Uid)
+	model:SetAttribute("RifterId", def.Id)
+	model:SetAttribute("OwnerUserId", ownerId)
+	model:SetAttribute("Role", def.Role)
+	model:SetAttribute("MaxHealth", def.BaseStats.MaxHealth)
+	model:SetAttribute("Health", def.BaseStats.MaxHealth)
+	return model
+end
+
+local function despawnAll(player: Player)
+	local list = modelsByPlayer[player]
+	if list == nil then
+		return
+	end
+	for _, model in list do
+		local uid = model:GetAttribute("Uid")
+		if typeof(uid) == "string" then
+			modelsByUid[uid] = nil
+		end
+		model:Destroy()
+	end
+	modelsByPlayer[player] = nil
+end
+
+-- Recria todos os Rifters do jogador na dimensão dele, reposicionando por função.
+function CreatureService:SpawnAll(player: Player)
+	despawnAll(player)
+	local data = PlayerDataService:GetData(player)
+	local index = PlotService:GetPlotIndex(player)
+	if data == nil or index == nil then
+		return
+	end
+	local folder = getRiftersFolder(index)
+	local dimension = RiftService:GetDimension(index)
+	if folder == nil or dimension == nil then
+		return
+	end
+	local rifterArea = dimension:FindFirstChild("RifterArea") :: BasePart?
+	local enemyArea = dimension:FindFirstChild("EnemyArea") :: BasePart?
+
+	local collectors: { OwnedRifter } = {}
+	local fighters: { OwnedRifter } = {}
+	for _, owned in data.Rifters do
+		local def = CreatureConfig[owned.Id]
+		if def == nil then
+			warn(`[CreatureService] Rifter desconhecido "{owned.Id}" no perfil de {player.Name}`)
+		elseif def.Role == "Fighter" then
+			table.insert(fighters, owned)
+		else
+			table.insert(collectors, owned)
+		end
+	end
+
+	local list: { Model } = {}
+	local function place(group: { OwnedRifter }, area: BasePart?)
+		for slot, owned in group do
+			local def = CreatureConfig[owned.Id]
+			local model = buildPlaceholder(def, owned, player.UserId)
+			if area then
+				model:PivotTo(slotCFrame(area, slot, #group, def.PlaceholderSize.Y / 2))
+			end
+			model.Parent = folder
+			modelsByUid[owned.Uid] = model
+			table.insert(list, model)
+		end
+	end
+	place(collectors, rifterArea)
+	place(fighters, enemyArea)
+	modelsByPlayer[player] = list
+end
+
+function CreatureService:Start()
+	PlayerDataService:OnLoaded(function(player)
+		self:SpawnAll(player)
+	end)
+	EggService:OnHatched(function(player)
+		self:SpawnAll(player)
+	end)
+	Players.PlayerRemoving:Connect(despawnAll)
+end
+
+return CreatureService
