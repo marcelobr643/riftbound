@@ -64,6 +64,9 @@
 | D-053 | Slimey gera 5 Energy/s; segundo ovo custa ~100 Energy (ILUSTRATIVO) | V-19, Arthur | 2026-12-18 |
 | D-054 | Clicar em um Rifter acelera a coleta (coletores) ou o ataque (lutadores); mais cliques, mais rápido. Limites em V-23 | Arthur | 2026-12-18 |
 | D-055 | Primeiro lutador: Ember. Coletores (incluindo Slimey) também levam dano | V-20, Arthur | 2026-12-18 |
+| D-056 | Abertura de ovo com tema Rift: a fenda começa na raridade mais comum e sobe, com impact frame a cada troca, até a raridade sorteada; trocas aceleram quanto mais alta a raridade | V-21, Arthur | 2026-12-19 |
+| D-057 | 6 jogadores por servidor; cada ilha tem portal e altar próprios; ilha central só conecta as ilhas por enquanto | V-22, Arthur | 2026-12-19 |
+| D-058 | Clique em Rifter: +5% de velocidade por clique, teto +100%, decai com o tempo; validado no servidor | V-23, Arthur | 2026-12-19 |
 
 ### A.2 Questões abertas (precisam da aprovação do Arthur)
 | ID | Questão | Recomendação do Claude | Bloqueia | Status |
@@ -131,6 +134,7 @@ Aprovado por: Arthur
 
 ## [docs 0.1] — 2026-12-17
 ### Adicionado
+- 2026-12-19: D-056 a D-058 (rodada 5); plano 13 v2.
 - 2026-12-18: D-051 a D-055 (rodada 4); ideias de abertura de ovo.
 - 2026-12-18: D-048 a D-050 (rodada 3); referências de ovos.
 - 2026-12-18: D-043 a D-047 (rodada 2); D-039 substituída.

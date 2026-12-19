@@ -26,28 +26,27 @@ Observação: o Prototype 0.1 é um subconjunto da Fase 1. Proposta: tratá-lo c
 | S-03 | Colar Project Instructions nas configurações do Project | S-01 | instruções ativas | P1 | TODO |
 | S-04 | Definir fluxo de código: Studio puro ou Rojo + Git | Q-13 | decisão registrada | P1 | DONE (D-023) |
 
-## Prototype 0.1 — tarefas pequenas
-| ID | Tarefa | Depende de | Critério de conclusão | P | Status |
-|---|---|---|---|---|---|
-| P-01 | Criar estrutura do Explorer (pastas, Configs vazias, ServerMain/ClientMain) | S-02, S-04 | Play sem erros no Output; Services logam Init/Start | P0 | REVIEW (estrutura no repo; falta testar Play no Studio) |
-| P-02 | NumberFormatter + Utility (rate limiter) | P-01 | testes manuais: 1234→1.23K, 1.5e6→1.5M; rate limiter bloqueia excesso | P1 | BLOCKED |
-| P-03 | PlayerDataService: carregar/salvar perfil, timestamp | P-01, Q-12 | dados persistem entre sessões no Studio (API Services ligado); sem perda ao sair | P0 | BLOCKED |
-| P-04 | EconomyService: loop único de produção + orbes coletáveis (D-017, D-024, D-025) | P-03, Q-27, Q-28 | Energy é gerada a 10/s (± multiplicadores), coletada pelo jogador e só então entra no saldo exibido no HUD | P0 | BLOCKED |
-| P-05 | Ilha pequena + portal + área da dimensão (greybox) | Q-10 | jogador chega à dimensão pelo portal; volta ao hub | P0 | BLOCKED |
-| P-06 | RiftService: entrar/sair da dimensão; produção continua no hub (D-013); combate só na dimensão? (Q-20) | P-04, P-05 | comportamento igual ao decidido em Q-05 | P0 | BLOCKED |
-| P-07 | Slimey seguindo o jogador (CreatureController, placeholder) | P-05 | Slimey segue sem atravessar terreno de forma evidente; sem lag perceptível | P1 | BLOCKED |
-| P-08 | CombatService: 1 inimigo com HP, dano automático, respawn | P-04, P-06 | inimigo perde HP pelo DPS calculado no servidor; morre e reaparece | P0 | BLOCKED |
-| P-09 | Recompensa ao derrotar o inimigo, acumulada fora da dimensão sem limite e entregue ao entrar no portal (D-019, D-026) | P-08 | com o jogador na dimensão, saldo sobe pelo valor do Config; fora dela, acumula e é entregue ao entrar; só o servidor concede | P0 | BLOCKED |
-| P-09b | BillboardGui do portal (5 ícones + x N até 99) | P-09 | contagem bate com o servidor; atualiza ao acumular e zera ao entregar | P1 | BLOCKED |
-| P-10 | UpgradeService + UpgradeUI: Energy Generator, Power Core, Stability Core (D-016, curvas em 08 §3.1) | P-04, Q-21 | compra válida desconta Energy e aplica efeito; compra sem saldo é recusada; spam de cliques não duplica | P0 | BLOCKED |
-| P-11 | Barra de Dimensional Instability (servidor) | P-06 | barra sobe durante exploração e dispara o evento no limiar | P1 | BLOCKED |
-| P-12 | EventService + EventController: Energy Burst com timing | P-11 | Perfect/Good/Miss aplicados pelo servidor; evento expira se ignorado | P0 | BLOCKED |
-| P-13 | MainHUD mínimo (Energy, EPS, barra, HP do inimigo) | P-04 | valores batem com o servidor; layout ok em 16:9 e em celular emulado | P1 | BLOCKED |
-| P-14 | Ganho offline com limite | P-03, Q-09 | ao voltar, recebe ganho correto até o limite | P2 | BLOCKED |
-| P-15 | Teste de jogo do 0.1 com o critério de sucesso | P-01…P-13 | Arthur (e se possível 2–3 testers) confirmam: entende rápido, quer o próximo upgrade, gosta do Energy Burst | P0 | BLOCKED |
+## Prototype 0.1 (v2, segue o plano 13 §5)
+| ID | Etapa | Depende de | P | Status |
+|---|---|---|---|---|
+| E-01 | Base (NumberFormatter, RateLimiter, Remotes) | — | P0 | TODO (estrutura já no repo) |
+| E-02 | Dados (ProfileStore) | E-01 | P0 | TODO |
+| E-03 | Mundo greybox (6 ilhas, central, portais, dimensões) | E-01 | P0 | TODO |
+| E-04 | Rifters e ovos (lógica) | E-02, E-03 | P0 | TODO |
+| E-05 | Energy e orbes | E-04 | P0 | TODO |
+| E-06 | Clique nos Rifters | E-05 | P1 | TODO |
+| E-07 | Upgrades globais | E-05 | P0 | TODO |
+| E-08 | Ovo 2 e combate | E-04, E-07 | P0 | TODO |
+| E-09 | Drops e altar | E-08 | P0 | TODO |
+| E-10 | Instabilidade e Energy Burst | E-08 | P0 | TODO |
+| E-11 | Abertura Rift | E-04 | P1 | TODO |
+| E-12 | HUD e HUD Rifters | E-05 | P1 | TODO |
+| E-13 | Tutorial | E-04…E-10 | P1 | TODO |
+| E-14 | Offline | E-05, Q-09 | P2 | BLOCKED |
+| E-15 | Arte da primeira impressão | decisão de arte (13 §7) | P1 | TODO |
+| E-16 | Teste de jogo | todas | P0 | TODO |
 
-## Ordem (D-030)
-P-01 → P-02 → P-03 → P-04 → P-10 → P-05 → P-06 → P-07 → P-08 → P-09 → P-09b → P-11 → P-12 → P-13 → P-14 → P-15.
+Critérios de conclusão de cada etapa: coluna "Entrega testável" do plano 13 §5. DONE só após teste do Arthur no Studio e merge do PR.
 
 ## Próximo passo
-Rodada de detalhamento da visão (14) e depois Etapa 1 (P-01/P-02).
+Arthur revisa o plano 13 v2. Depois, Etapa 1.

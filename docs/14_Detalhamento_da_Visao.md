@@ -88,9 +88,9 @@ Outras respostas da rodada 4:
 ## Rodada 5
 | ID | Pergunta | Resposta do Arthur |
 |---|---|---|
-| V-21 | 🧠 Qual direção de abertura de ovo (1–4) ou mistura? | |
-| V-22 | 🧠 Ilhas: quantos jogadores por servidor (define quantas ilhas)? Cada ilha tem o próprio portal e altar de coleta? O que existe na ilha central? | |
-| V-23 | **Clique nos Rifters vs. pilar "não é simulador de cliques":** recomendação: cada clique dá um pouco de velocidade que decai sozinha, com teto (ex.: até +100%), validado no servidor contra autoclicker. Assim ajuda quem é ativo sem virar obrigação. Aprova? | |
+| V-21 | 🧠 Qual direção de abertura de ovo (1–4) ou mistura? | Tema Rift. A fenda começa pequena e comum; com impact frames, muda de raridade em raridade até chegar na do Rifter sorteado (ex.: comum → rara → … → secreta). Quanto mais longe, mais rápidas as trocas. |
+| V-22 | 🧠 Ilhas: quantos jogadores por servidor (define quantas ilhas)? Cada ilha tem o próprio portal e altar de coleta? O que existe na ilha central? | 6 jogadores por servidor. Cada ilha tem o próprio altar e portal. A ilha central só conecta as ilhas para visitar outros jogadores; conteúdo lá fica para o futuro. |
+| V-23 | **Clique nos Rifters vs. pilar "não é simulador de cliques":** recomendação: cada clique dá um pouco de velocidade que decai sozinha, com teto (ex.: até +100%), validado no servidor contra autoclicker. Assim ajuda quem é ativo sem virar obrigação. Aprova? | Sim: +5% por clique, teto de +100%, decai com o tempo. |
 
 ## Próximas rodadas (prévia)
 Rodada 2: personalidade e animações do Slimey; o inimigo do 0.1; sons e feedback.
