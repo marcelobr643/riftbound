@@ -170,7 +170,8 @@ function UIController:SetOres(ores: { [string]: number })
 	local label = oresLabel :: TextLabel
 	label.Text = table.concat(parts, " · ")
 	label.Visible = #parts > 0
-	(counterFrame :: Frame).Size = UDim2.fromOffset(220, if #parts > 0 then 78 else 58)
+	local frame = counterFrame :: Frame
+	frame.Size = UDim2.fromOffset(220, if #parts > 0 then 78 else 58)
 end
 
 function UIController:Start()
