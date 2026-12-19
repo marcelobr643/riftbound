@@ -142,6 +142,11 @@ Aprovado por: Arthur
 ```
 
 ## [0.1-dev] — 2026-12-19
+### Corrigido nos testes (Etapas 8 a 14)
+- Número de dano inteiro aparece sem casa decimal ("-4").
+- Um Energy Burst pior (Miss) não apaga mais um buff melhor que ainda está ativo.
+- A cena do StarterEgg no mundo travava quando o place não tem PlayerModule; agora trava o movimento pelo Humanoid.
+- Texto de raridades escuras (Secret) ficou claro com contorno roxo.
 ### Adicionado
 - Etapa 1 (PR #1): NumberFormatter, RateLimiter, Remotes criados pelo servidor, bootstrap de Services/Controllers, SelfTest.
 - Etapa 2 (PR #2): save com ProfileStore 1.0.3 (session lock, Reconcile).
@@ -150,7 +155,7 @@ Aprovado por: Arthur
 - Etapa 5 (PR #5): produção de Energy por coletor, orbes (até 150, soma nos existentes), ímã com curva do TweenService, coleta validada no servidor, PendingEnergy salva e orbes recriados ao entrar, contador de Energy provisório. Orbes só aparecem para o dono, dentro da própria dimensão.
 - Etapa 6 (PR #6): clique nos Rifters (+5% por clique, teto +100%, decai depois de 1,5 s), qualquer jogador na mesma dimensão, anti-autoclicker (10/s).
 - Etapa 7 (PR #7): upgrades globais Energy Generator, Power Core e Stability Core com liberação aos poucos, custo em Energy e minérios nos níveis altos, painel com cards. Tabela de retorno em 08 §3.2.
-- Etapas 8 a 14 (PRs #8 a #14, em revisão): combate com Rift Mite, soco e morte de 30 s; drops de minérios no altar; instabilidade e Energy Burst; abertura de ovo Rift com impact frames; ganho offline; HUD Rifters; tutorial.
+- Etapas 8 a 14 (PRs #8 a #14, testadas no Studio e no main): combate com Rift Mite, soco e morte de 30 s; drops de minérios no altar; instabilidade e Energy Burst; abertura de ovo Rift com impact frames; ganho offline; HUD Rifters; tutorial.
 
 ## [docs 0.1] — 2026-12-17
 ### Adicionado
