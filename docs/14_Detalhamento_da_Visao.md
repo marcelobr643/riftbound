@@ -47,7 +47,7 @@ Responda do jeito que for mais natural (texto livre, áudio transcrito, listas).
 - Arthur traz imagens de referência para cada Rifter. Referência do Slimey: `referencias/ref_slimey_v1.gif` (domo verde, contorno preto grosso, rosto simples "•ω•", brilho especular).
 - Rifters sempre modelados no **Blender**, sempre com **rig**, animados por rig (nunca mexendo partes por código).
 - Mapas: Blender + build do próprio Studio.
-- Estilo: **cel shading**, misturado com o estilo **studs** (textura de bloquinhos do Roblox).
+- Estilo: **cel shading** (D-069).
 
 ## Rodada 2 — conflitos abertos pelas respostas
 | ID | Pergunta | Resposta do Arthur |
@@ -66,7 +66,7 @@ Responda do jeito que for mais natural (texto livre, áudio transcrito, listas).
 | V-16 | 🧠 Como o jogador consegue o primeiro Rifter lutador no 0.1? Recomendação: compra fixa com Energy (sem sorteio), num ponto do hub. Qual Rifter: Ember? | Rifters vêm de ovos (estilo Pet Simulator / Steal an Egg, com o toque cel shading). O segundo ovo comprado dá 100% um lutador. |
 | V-17 | O jogador entra no jogo já com o Slimey trabalhando dentro de Verdant Rift? | O jogador começa abrindo um ovo que dá o Slimey; o Slimey vai até o portal e começa a trabalhar; o jogo ensina a coletar Energy e depois a comprar o próximo ovo (lutador). |
 
-Referências de ovos: `referencias/ref_ovos_light_angel.png`, `referencias/ref_ovos_cosmic.png` (ovos em blocos/studs com tema, criatura correspondente). Usadas como referência de gênero e estilo; os designs do RIFTBOUND serão originais.
+Referências de ovos: `referencias/ref_ovos_light_angel.png`, `referencias/ref_ovos_cosmic.png` (ovos com tema e criatura correspondente). Usadas como referência de gênero e estilo; os designs do RIFTBOUND serão originais.
 
 ## Rodada 4
 | ID | Pergunta | Resposta do Arthur |

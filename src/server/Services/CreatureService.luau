@@ -2,7 +2,7 @@
 --[[
 	CreatureService
 	Coloca os Rifters do jogador na dimensão dele (D-044: Rifters ficam só nas
-	dimensões). Modelos são placeholders até a arte final (Etapa 15).
+	dimensões). Usa o modelo final (RifterArt) quando existe no place; senão, placeholder.
 
 	Onde ficam: Workspace.Dimensions.VerdantRift_N.Rifters.<Uid>
 	Atributos de cada modelo: Uid, RifterId, OwnerUserId, RiftIndex, Role, Health, MaxHealth.
@@ -18,10 +18,12 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
+local Workspace = game:GetService("Workspace")
 
 local CreatureConfig = require(ReplicatedStorage.Shared.Config.CreatureConfig)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local RarityConfig = require(ReplicatedStorage.Shared.Config.RarityConfig)
+local RifterArt = require(ReplicatedStorage.Shared.Modules.RifterArt)
 local PlayerDataService = require(ServerScriptService.Server.Services.PlayerDataService)
 local PlotService = require(ServerScriptService.Server.Services.PlotService)
 local RiftService = require(ServerScriptService.Server.Services.RiftService)
@@ -68,20 +70,51 @@ local function getRiftersFolder(index: number): Folder?
 	return folder :: Folder
 end
 
--- Posição em volta de uma área, espalhando os Rifters em círculo.
+-- Altura do chão embaixo da área (raio para baixo, ignorando a própria área e
+-- os modelos). Sem chão, usa a base da peça da área.
+local function groundY(area: BasePart, x: number, z: number): number
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	local ignore: { Instance } = { area }
+	if area.Parent then
+		for _, name in { "Rifters", "Enemies" } do
+			local folder = area.Parent:FindFirstChild(name)
+			if folder then
+				table.insert(ignore, folder)
+			end
+		end
+	end
+	for _, player in Players:GetPlayers() do
+		if player.Character then
+			table.insert(ignore, player.Character)
+		end
+	end
+	params.FilterDescendantsInstances = ignore
+	local origin = Vector3.new(x, area.Position.Y + area.Size.Y / 2 + 10, z)
+	local hit = Workspace:Raycast(origin, Vector3.new(0, -60, 0), params)
+	return if hit then hit.Position.Y else area.Position.Y - area.Size.Y / 2
+end
+
+-- Posição em volta de uma área, espalhando os Rifters em círculo, com a base no chão.
 local function slotCFrame(area: BasePart, slot: number, total: number, height: number): CFrame
 	local radius = math.min(area.Size.X, area.Size.Z) * 0.3
 	local angle = (slot / math.max(total, 1)) * math.pi * 2
 	local offset = if total <= 1
 		then Vector3.zero
 		else Vector3.new(math.cos(angle) * radius, 0, math.sin(angle) * radius)
-	return CFrame.new(area.Position + offset + Vector3.new(0, height, 0))
+	local x = area.Position.X + offset.X
+	local z = area.Position.Z + offset.Z
+	return CFrame.new(x, groundY(area, x, z) + height, z)
 end
 
-local function buildPlaceholder(def: CreatureConfig.CreatureDef, owned: OwnedRifter, ownerId: number): Model
+-- Modelo final (Etapa 15) se existir no place; senão o placeholder.
+-- Retorna o modelo e a peça que serve de base (PrimaryPart) com o tamanho.
+local function buildBody(def: CreatureConfig.CreatureDef): (Model, BasePart, Vector3)
+	local art, size = RifterArt.build(def.Id)
+	if art and size and art.PrimaryPart then
+		return art, art.PrimaryPart, size
+	end
 	local model = Instance.new("Model")
-	model.Name = owned.Uid
-
 	local body = Instance.new("Part")
 	body.Name = "Body"
 	body.Shape = if def.Role == "Collector" then Enum.PartType.Ball else Enum.PartType.Block
@@ -92,12 +125,18 @@ local function buildPlaceholder(def: CreatureConfig.CreatureDef, owned: OwnedRif
 	body.CanCollide = false
 	body.Parent = model
 	model.PrimaryPart = body
+	return model, body, def.PlaceholderSize
+end
+
+local function buildRifter(def: CreatureConfig.CreatureDef, owned: OwnedRifter, ownerId: number): Model
+	local model, body, size = buildBody(def)
+	model.Name = owned.Uid
 
 	-- Nome + raridade acima do Rifter
 	local billboard = Instance.new("BillboardGui")
 	billboard.Name = "NameTag"
 	billboard.Size = UDim2.fromOffset(160, 40)
-	billboard.StudsOffset = Vector3.new(0, def.PlaceholderSize.Y / 2 + 2, 0)
+	billboard.StudsOffset = Vector3.new(0, size.Y / 2 + 2, 0)
 	billboard.MaxDistance = 80
 	local label = Instance.new("TextLabel")
 	label.Size = UDim2.fromScale(1, 1)
@@ -110,6 +149,7 @@ local function buildPlaceholder(def: CreatureConfig.CreatureDef, owned: OwnedRif
 	label.Parent = billboard
 	billboard.Parent = body
 
+	model:SetAttribute("HalfHeight", size.Y / 2)
 	model:SetAttribute("Uid", owned.Uid)
 	model:SetAttribute("RifterId", def.Id)
 	model:SetAttribute("OwnerUserId", ownerId)
@@ -167,10 +207,10 @@ function CreatureService:SpawnAll(player: Player)
 	local function place(group: { OwnedRifter }, area: BasePart?)
 		for slot, owned in group do
 			local def = CreatureConfig[owned.Id]
-			local model = buildPlaceholder(def, owned, player.UserId)
+			local model = buildRifter(def, owned, player.UserId)
 			model:SetAttribute("RiftIndex", index)
 			if area then
-				model:PivotTo(slotCFrame(area, slot, #group, def.PlaceholderSize.Y / 2))
+				model:PivotTo(slotCFrame(area, slot, #group, (model:GetAttribute("HalfHeight") :: number?) or 1))
 			end
 			model.Parent = folder
 			modelsByUid[owned.Uid] = model

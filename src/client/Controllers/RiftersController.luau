@@ -23,6 +23,7 @@ local CreatureConfig = require(Shared.Config.CreatureConfig)
 local RarityConfig = require(Shared.Config.RarityConfig)
 local Remotes = require(Shared.Remotes)
 local PanelManager = require(script.Parent.Parent.Modules.PanelManager)
+local RifterViewport = require(script.Parent.Parent.Modules.RifterViewport)
 
 local RiftersController = {}
 
@@ -37,7 +38,7 @@ local COLORS = {
 }
 
 type Entry = { uid: string, id: string }
-type Card = { frame: Frame, status: TextLabel, spinner: BasePart?, uid: string }
+type Card = { frame: Frame, status: TextLabel, spinner: PVInstance?, uid: string }
 
 local list: { Entry } = {}
 local cards: { Card } = {}
@@ -108,7 +109,7 @@ local function statsText(def: CreatureConfig.CreatureDef): string
 	return `Power {stats.Power} · {stats.AttackInterval}s/hit · HP {stats.MaxHealth}`
 end
 
-local function buildViewport(parent: Instance, def: CreatureConfig.CreatureDef?): BasePart?
+local function buildViewport(parent: Instance, def: CreatureConfig.CreatureDef?): PVInstance?
 	local viewport = Instance.new("ViewportFrame")
 	viewport.Name = "Model"
 	viewport.Position = UDim2.fromOffset(8, 8)
@@ -118,23 +119,7 @@ local function buildViewport(parent: Instance, def: CreatureConfig.CreatureDef?)
 	viewport.LightDirection = Vector3.new(-1, -1, -1)
 	viewport.Parent = parent
 	corner(viewport, 10)
-	if def == nil then
-		return nil
-	end
-	local part = Instance.new("Part")
-	part.Anchored = true
-	part.Shape = if def.Role == "Collector" then Enum.PartType.Ball else Enum.PartType.Block
-	part.Size = def.PlaceholderSize
-	part.Color = def.PlaceholderColor
-	part.Material = Enum.Material.SmoothPlastic
-	part.CFrame = CFrame.new()
-	part.Parent = viewport
-	local camera = Instance.new("Camera")
-	local distance = def.PlaceholderSize.Magnitude * 1.4
-	camera.CFrame = CFrame.lookAt(Vector3.new(0, distance * 0.35, distance), Vector3.zero)
-	camera.Parent = viewport
-	viewport.CurrentCamera = camera
-	return part
+	return RifterViewport.fill(viewport, def)
 end
 
 local function rebuildCards()
@@ -323,7 +308,7 @@ function RiftersController:Start()
 		end
 		for _, card in cards do
 			if card.spinner then
-				card.spinner.CFrame = CFrame.Angles(0, os.clock() * 1.2, 0)
+				card.spinner:PivotTo(CFrame.Angles(0, os.clock() * 1.2, 0))
 			end
 		end
 		elapsed += dt
