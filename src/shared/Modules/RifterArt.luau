@@ -6,8 +6,10 @@
 	ReplicatedStorage.RifterArt.<Id> (fora do Rojo). Se o modelo não existir,
 	quem chama usa o placeholder.
 
-	RifterArt.getTemplate(id) --> Model?
-	RifterArt.build(id) --> (Model?, Vector3?)  clone pronto + tamanho
+	Ovos usam o mesmo caminho em ReplicatedStorage.EggArt.<EggId> (folderName "EggArt").
+
+	RifterArt.getTemplate(id, folderName?) --> Model?
+	RifterArt.build(id, folderName?) --> (Model?, Vector3?)  clone pronto + tamanho
 		- todas as peças ancoradas e sem colisão
 		- cria a peça "Hitbox" (invisível, do tamanho do modelo, no centro) e a
 		  usa como PrimaryPart: barras, nomes e cliques continuam funcionando
@@ -19,8 +21,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local RifterArt = {}
 
-function RifterArt.getTemplate(id: string): Model?
-	local folder = ReplicatedStorage:FindFirstChild("RifterArt")
+function RifterArt.getTemplate(id: string, folderName: string?): Model?
+	local folder = ReplicatedStorage:FindFirstChild(folderName or "RifterArt")
 	local template = folder and folder:FindFirstChild(id)
 	if template and template:IsA("Model") then
 		return template
@@ -58,8 +60,8 @@ function RifterArt.visibleBounds(model: Model, frame: CFrame): (CFrame, Vector3)
 	return CFrame.new(center) * frame.Rotation, maxV - minV
 end
 
-function RifterArt.build(id: string): (Model?, Vector3?)
-	local template = RifterArt.getTemplate(id)
+function RifterArt.build(id: string, folderName: string?): (Model?, Vector3?)
+	local template = RifterArt.getTemplate(id, folderName)
 	if template == nil then
 		return nil, nil
 	end

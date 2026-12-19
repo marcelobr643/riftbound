@@ -25,6 +25,7 @@ local CreatureConfig = require(Shared.Config.CreatureConfig)
 local EggConfig = require(Shared.Config.EggConfig)
 local RarityConfig = require(Shared.Config.RarityConfig)
 local NumberFormatter = require(Shared.Modules.NumberFormatter)
+local RifterArt = require(Shared.Modules.RifterArt)
 local Remotes = require(Shared.Remotes)
 local PlayerDataService = require(ServerScriptService.Server.Services.PlayerDataService)
 local PlotService = require(ServerScriptService.Server.Services.PlotService)
@@ -131,7 +132,7 @@ function EggService:OnHatched(callback: (Player, ProfileTemplate.OwnedRifter) ->
 	table.insert(hatchedCallbacks, callback)
 end
 
--- Mostra no EggSpot o próximo ovo do dono da ilha (placeholder até a arte final).
+-- Mostra no EggSpot o próximo ovo do dono da ilha (modelo final se existir).
 refreshEggSpot = function(index: number)
 	local plot = PlotService:GetPlot(index)
 	local spot = plot and plot:FindFirstChild("EggSpot") :: BasePart?
@@ -151,16 +152,30 @@ refreshEggSpot = function(index: number)
 		return
 	end
 
-	local eggPart = Instance.new("Part")
-	eggPart.Name = EGG_MODEL_NAME
-	eggPart.Shape = Enum.PartType.Ball
-	eggPart.Size = Vector3.new(5, 6, 5)
-	eggPart.Anchored = true
-	eggPart.CanCollide = false
-	eggPart.Material = Enum.Material.SmoothPlastic
-	eggPart.Color = Color3.fromRGB(255, 240, 200)
-	eggPart.CFrame = spot.CFrame * CFrame.new(0, 3.5, 0)
-	eggPart:SetAttribute("EggId", egg.Id)
+	-- Modelo final do ovo (ReplicatedStorage.EggArt.<Id>) ou placeholder
+	local eggModel: Instance
+	local promptParent: BasePart
+	local art, artSize = RifterArt.build(egg.Id, "EggArt")
+	if art and artSize and art.PrimaryPart then
+		art.Name = EGG_MODEL_NAME
+		art:PivotTo(spot.CFrame * CFrame.new(0, spot.Size.Y / 2 + artSize.Y / 2, 0))
+		art:SetAttribute("EggId", egg.Id)
+		eggModel = art
+		promptParent = art.PrimaryPart
+	else
+		local eggPart = Instance.new("Part")
+		eggPart.Name = EGG_MODEL_NAME
+		eggPart.Shape = Enum.PartType.Ball
+		eggPart.Size = Vector3.new(5, 6, 5)
+		eggPart.Anchored = true
+		eggPart.CanCollide = false
+		eggPart.Material = Enum.Material.SmoothPlastic
+		eggPart.Color = Color3.fromRGB(255, 240, 200)
+		eggPart.CFrame = spot.CFrame * CFrame.new(0, 3.5, 0)
+		eggPart:SetAttribute("EggId", egg.Id)
+		eggModel = eggPart
+		promptParent = eggPart
+	end
 
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.ActionText = if egg.Price > 0 then `Open ({NumberFormatter.format(egg.Price)} Energy)` else "Open (Free)"
@@ -168,7 +183,7 @@ refreshEggSpot = function(index: number)
 	prompt.HoldDuration = 0.3
 	prompt.MaxActivationDistance = 12
 	prompt.RequiresLineOfSight = false
-	prompt.Parent = eggPart
+	prompt.Parent = promptParent
 	prompt.Triggered:Connect(function(player)
 		-- Só o dono da ilha abre os ovos dela.
 		if PlotService:GetPlotIndex(player) ~= index then
@@ -182,7 +197,7 @@ refreshEggSpot = function(index: number)
 			})
 		end
 	end)
-	eggPart.Parent = plot
+	eggModel.Parent = plot
 end
 
 function EggService:RefreshForPlayer(player: Player)

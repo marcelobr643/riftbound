@@ -94,6 +94,28 @@ local function revealModel(rifterId: string): Model
 	return model
 end
 
+-- Ovo da cena: modelo final (EggArt) se existir; senão placeholder.
+local function sceneEgg(eggId: string): Model
+	local art = RifterArt.build(eggId, "EggArt")
+	if art then
+		art.Name = "SceneEgg"
+		return art
+	end
+	local model = Instance.new("Model")
+	model.Name = "SceneEgg"
+	local part = Instance.new("Part")
+	part.Shape = Enum.PartType.Ball
+	part.Size = Vector3.new(5, 5, 5)
+	part.Color = EGG_COLOR
+	part.Material = Enum.Material.SmoothPlastic
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanQuery = false
+	part.Parent = model
+	model.PrimaryPart = part
+	return model
+end
+
 -- Escala o modelo inteiro (ScaleTo) com tween.
 local function tweenScale(model: Model, from: number, to: number, time: number, style: Enum.EasingStyle?)
 	local value = Instance.new("NumberValue")
@@ -182,12 +204,19 @@ local function hideRealEgg(hidden: boolean)
 	local spot = findOwnEggSpot()
 	local plot = spot and spot.Parent
 	local egg = plot and plot:FindFirstChild("Egg")
-	if egg and egg:IsA("BasePart") then
-		egg.LocalTransparencyModifier = if hidden then 1 else 0
-		local prompt = egg:FindFirstChildOfClass("ProximityPrompt")
-		if prompt then
-			prompt.Enabled = not hidden
+	if egg == nil then
+		return
+	end
+	local parts: { Instance } = egg:GetDescendants()
+	table.insert(parts, egg)
+	for _, part in parts do
+		if part:IsA("BasePart") then
+			part.LocalTransparencyModifier = if hidden then 1 else 0
 		end
+	end
+	local prompt = egg:FindFirstChildWhichIsA("ProximityPrompt", true)
+	if prompt then
+		prompt.Enabled = not hidden
 	end
 end
 
@@ -241,16 +270,8 @@ local function playWorld(info: HatchInfo, spot: BasePart)
 
 	hideRealEgg(true)
 	setControls(false)
-	local egg = Instance.new("Part")
-	egg.Name = "SceneEgg"
-	egg.Shape = Enum.PartType.Ball
-	egg.Size = Vector3.new(5, 5, 5)
-	egg.Color = EGG_COLOR
-	egg.Material = Enum.Material.SmoothPlastic
-	egg.Anchored = true
-	egg.CanCollide = false
-	egg.CanQuery = false
-	egg.CFrame = eggCFrame
+	local egg = sceneEgg(info.eggId)
+	egg:PivotTo(eggCFrame)
 	egg.Parent = folder
 
 	-- Câmera chega perto, olhando o ovo de frente (do lado do spawn)
@@ -287,10 +308,10 @@ local function playWorld(info: HatchInfo, spot: BasePart)
 		popText(label)
 		-- ovo treme
 		for _ = 1, 3 do
-			egg.CFrame = eggCFrame * CFrame.Angles(0, 0, math.rad(math.random(-10, 10)))
+			egg:PivotTo(eggCFrame * CFrame.Angles(0, 0, math.rad(math.random(-10, 10))))
 			task.wait(duration / 4)
 		end
-		egg.CFrame = eggCFrame
+		egg:PivotTo(eggCFrame)
 		task.wait(duration / 4)
 		label:Destroy()
 	end
@@ -298,7 +319,7 @@ local function playWorld(info: HatchInfo, spot: BasePart)
 	-- Casca racha: ovo some, Rifter aparece
 	local color = rarityColor(info.rarity)
 	ImpactFrame.play(egg, "strong", color)
-	tween(egg, 0.15, { Size = Vector3.new(0.2, 0.2, 0.2) })
+	tweenScale(egg, 1, 0.05, 0.15)
 	local rifter = revealModel(info.rifterId)
 	-- De frente para a câmera
 	rifter:PivotTo(CFrame.lookAt(eggCFrame.Position, eggCFrame.Position + direction))
@@ -376,18 +397,30 @@ local function playScreen(info: HatchInfo)
 	})
 	gradient.Parent = rift
 
-	-- Ovo (placeholder em 2D: oval claro)
-	local egg = Instance.new("Frame")
+	-- Ovo: modelo final num ViewportFrame; sem modelo, oval claro em 2D
+	local eggTemplate = RifterArt.getTemplate(info.eggId, "EggArt")
+	local egg: GuiObject
+	if eggTemplate then
+		local viewport = Instance.new("ViewportFrame")
+		viewport.BackgroundTransparency = 1
+		viewport.Ambient = Color3.fromRGB(200, 200, 210)
+		viewport.LightDirection = Vector3.new(-1, -1, -1)
+		RifterViewport.fillTemplate(viewport, eggTemplate)
+		egg = viewport
+	else
+		local frame = Instance.new("Frame")
+		frame.BackgroundColor3 = EGG_COLOR
+		frame.BorderSizePixel = 0
+		local eggCorner = Instance.new("UICorner")
+		eggCorner.CornerRadius = UDim.new(0.5, 0)
+		eggCorner.Parent = frame
+		egg = frame
+	end
 	egg.Name = "Egg"
 	egg.AnchorPoint = Vector2.new(0.5, 0.5)
 	egg.Position = UDim2.fromScale(0.5, 0.52)
-	egg.Size = UDim2.fromOffset(120, 150)
-	egg.BackgroundColor3 = EGG_COLOR
-	egg.BorderSizePixel = 0
+	egg.Size = if eggTemplate then UDim2.fromOffset(190, 190) else UDim2.fromOffset(120, 150)
 	egg.Parent = backdrop
-	local eggCorner = Instance.new("UICorner")
-	eggCorner.CornerRadius = UDim.new(0.5, 0)
-	eggCorner.Parent = egg
 	local eggScale = Instance.new("UIScale")
 	eggScale.Parent = egg
 	eggScale.Scale = 0.2
