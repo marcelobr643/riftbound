@@ -28,6 +28,7 @@ local Remotes = require(Shared.Remotes)
 local ImpactFrame = require(script.Parent.Parent.Modules.ImpactFrame)
 local RifterAnimator = require(script.Parent.Parent.Modules.RifterAnimator)
 local RifterArt = require(Shared.Modules.RifterArt)
+local RifterViewport = require(script.Parent.Parent.Modules.RifterViewport)
 
 local EggController = {}
 
@@ -299,7 +300,8 @@ local function playWorld(info: HatchInfo, spot: BasePart)
 	ImpactFrame.play(egg, "strong", color)
 	tween(egg, 0.15, { Size = Vector3.new(0.2, 0.2, 0.2) })
 	local rifter = revealModel(info.rifterId)
-	rifter:PivotTo(eggCFrame)
+	-- De frente para a câmera
+	rifter:PivotTo(CFrame.lookAt(eggCFrame.Position, eggCFrame.Position + direction))
 	rifter:ScaleTo(0.2)
 	rifter.Parent = folder
 	tweenScale(rifter, 0.2, 1, 0.35, Enum.EasingStyle.Back)
@@ -414,17 +416,24 @@ local function playScreen(info: HatchInfo)
 	local color = rarityColor(info.rarity)
 	ImpactFrame.play(nil, "strong", color)
 	tween(eggScale, 0.15, { Scale = 0 })
-	local reveal = Instance.new("Frame")
+	local def = CreatureConfig[info.rifterId]
+	local reveal = Instance.new("ViewportFrame")
 	reveal.AnchorPoint = Vector2.new(0.5, 0.5)
 	reveal.Position = UDim2.fromScale(0.5, 0.52)
-	reveal.Size = UDim2.fromOffset(150, 150)
-	local def = CreatureConfig[info.rifterId]
-	reveal.BackgroundColor3 = if def then def.PlaceholderColor else color
-	reveal.BorderSizePixel = 0
+	reveal.Size = UDim2.fromOffset(220, 220)
+	reveal.BackgroundTransparency = 1
+	reveal.Ambient = Color3.fromRGB(200, 200, 210)
+	reveal.LightDirection = Vector3.new(-1, -1, -1)
 	reveal.Parent = backdrop
-	local revealCorner = Instance.new("UICorner")
-	revealCorner.CornerRadius = if def and def.Role == "Collector" then UDim.new(0.5, 0) else UDim.new(0, 18)
-	revealCorner.Parent = reveal
+	local spinner = RifterViewport.fill(reveal, def)
+	if spinner then
+		task.spawn(function()
+			while reveal.Parent do
+				spinner:PivotTo(CFrame.Angles(0, math.sin(os.clock() * 1.5) * 0.5, 0))
+				RunService.RenderStepped:Wait()
+			end
+		end)
+	end
 	local revealScale = Instance.new("UIScale")
 	revealScale.Scale = 0.2
 	revealScale.Parent = reveal

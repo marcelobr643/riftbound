@@ -18,6 +18,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
+local Workspace = game:GetService("Workspace")
 
 local CreatureConfig = require(ReplicatedStorage.Shared.Config.CreatureConfig)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
@@ -69,14 +70,41 @@ local function getRiftersFolder(index: number): Folder?
 	return folder :: Folder
 end
 
--- Posição em volta de uma área, espalhando os Rifters em círculo.
+-- Altura do chão embaixo da área (raio para baixo, ignorando a própria área e
+-- os modelos). Sem chão, usa a base da peça da área.
+local function groundY(area: BasePart, x: number, z: number): number
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	local ignore: { Instance } = { area }
+	if area.Parent then
+		for _, name in { "Rifters", "Enemies" } do
+			local folder = area.Parent:FindFirstChild(name)
+			if folder then
+				table.insert(ignore, folder)
+			end
+		end
+	end
+	for _, player in Players:GetPlayers() do
+		if player.Character then
+			table.insert(ignore, player.Character)
+		end
+	end
+	params.FilterDescendantsInstances = ignore
+	local origin = Vector3.new(x, area.Position.Y + area.Size.Y / 2 + 10, z)
+	local hit = Workspace:Raycast(origin, Vector3.new(0, -60, 0), params)
+	return if hit then hit.Position.Y else area.Position.Y - area.Size.Y / 2
+end
+
+-- Posição em volta de uma área, espalhando os Rifters em círculo, com a base no chão.
 local function slotCFrame(area: BasePart, slot: number, total: number, height: number): CFrame
 	local radius = math.min(area.Size.X, area.Size.Z) * 0.3
 	local angle = (slot / math.max(total, 1)) * math.pi * 2
 	local offset = if total <= 1
 		then Vector3.zero
 		else Vector3.new(math.cos(angle) * radius, 0, math.sin(angle) * radius)
-	return CFrame.new(area.Position + offset + Vector3.new(0, height, 0))
+	local x = area.Position.X + offset.X
+	local z = area.Position.Z + offset.Z
+	return CFrame.new(x, groundY(area, x, z) + height, z)
 end
 
 -- Modelo final (Etapa 15) se existir no place; senão o placeholder.

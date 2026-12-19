@@ -23,7 +23,7 @@ local CreatureConfig = require(Shared.Config.CreatureConfig)
 local RarityConfig = require(Shared.Config.RarityConfig)
 local Remotes = require(Shared.Remotes)
 local PanelManager = require(script.Parent.Parent.Modules.PanelManager)
-local RifterArt = require(Shared.Modules.RifterArt)
+local RifterViewport = require(script.Parent.Parent.Modules.RifterViewport)
 
 local RiftersController = {}
 
@@ -119,41 +119,7 @@ local function buildViewport(parent: Instance, def: CreatureConfig.CreatureDef?)
 	viewport.LightDirection = Vector3.new(-1, -1, -1)
 	viewport.Parent = parent
 	corner(viewport, 10)
-	if def == nil then
-		return nil
-	end
-	-- Modelo final se existir no place; senão o placeholder
-	local spinner: PVInstance
-	local size: Vector3
-	local art = RifterArt.getTemplate(def.Id)
-	if art then
-		local model = art:Clone()
-		local boxCFrame, boxSize = RifterArt.visibleBounds(model, model:GetPivot())
-		-- Centraliza na origem para girar no lugar
-		model.PrimaryPart = nil -- senão o pivot é o da RootPart importada
-		model.WorldPivot = boxCFrame
-		model:PivotTo(CFrame.new())
-		model.Parent = viewport
-		spinner = model
-		size = boxSize
-	else
-		local part = Instance.new("Part")
-		part.Anchored = true
-		part.Shape = if def.Role == "Collector" then Enum.PartType.Ball else Enum.PartType.Block
-		part.Size = def.PlaceholderSize
-		part.Color = def.PlaceholderColor
-		part.Material = Enum.Material.SmoothPlastic
-		part.CFrame = CFrame.new()
-		part.Parent = viewport
-		spinner = part
-		size = def.PlaceholderSize
-	end
-	local camera = Instance.new("Camera")
-	local distance = size.Magnitude * 1.4
-	camera.CFrame = CFrame.lookAt(Vector3.new(0, distance * 0.35, distance), Vector3.zero)
-	camera.Parent = viewport
-	viewport.CurrentCamera = camera
-	return spinner
+	return RifterViewport.fill(viewport, def)
 end
 
 local function rebuildCards()
