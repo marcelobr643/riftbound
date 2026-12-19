@@ -27,6 +27,7 @@
 		"RollDrops", userId, times        --> sorteia N drops do Rift Mite sem guardar (confere as chances)
 		"PreviewHatch", userId, rifterId, rarity, eggId --> só a animação de abertura no cliente
 		                                      (não muda o perfil), ex.: "Ember", "Secret", "FighterEgg"
+		"SetTutorialStep", userId, step   --> volta/avança o tutorial (1 = primeiro passo)
 		"SimulateOffline", userId, seconds --> dá o ganho offline de N segundos (1%), como ao voltar
 		"BurstInfo", userId               --> JSON { instability, eventActive, multiplier, buffLeft, eps }
 		"AddInstability", userId, amount  --> soma % na barra (100 = começa o Energy Burst)
@@ -61,6 +62,7 @@ local CombatService = require(Services.CombatService)
 local DropService = require(Services.DropService)
 local EventService = require(Services.EventService)
 local OfflineService = require(Services.OfflineService)
+local TutorialService = require(Services.TutorialService)
 local EnemyConfig = require(game:GetService("ReplicatedStorage").Shared.Config.EnemyConfig)
 local PlotService = require(Services.PlotService)
 local RiftService = require(Services.RiftService)
@@ -278,6 +280,11 @@ local commands: { [string]: (Player, ...any) -> any } = {
 			rarityRank = RarityConfig.rank(rarity),
 		})
 		return "ok"
+	end,
+	SetTutorialStep = function(player, step)
+		assert(typeof(step) == "number", "step deve ser número")
+		TutorialService:SetStep(player, step)
+		return TutorialService:GetStep(player)
 	end,
 	SimulateOffline = function(player, seconds)
 		assert(typeof(seconds) == "number" and seconds > 0, "seconds deve ser número > 0")
