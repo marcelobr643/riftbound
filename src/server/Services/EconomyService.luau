@@ -303,6 +303,10 @@ local function setupPlayer(player: Player)
 		return
 	end
 	ledgers[player] = OrbLedger.new(EconomyConfig.MaxVisibleOrbs)
+	local data = PlayerDataService:GetData(player)
+	if data then
+		data.Energy = roundEnergy(data.Energy) -- limpa erro de ponto flutuante de saves antigos
+	end
 	reconcile(player)
 	pushState(player, true)
 end
