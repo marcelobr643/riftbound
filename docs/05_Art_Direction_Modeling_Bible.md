@@ -22,8 +22,11 @@ Recomendo testar as três no Slimey e no inimigo do 0.1 antes de decidir. Decis�
 - Estilo: **cel shading + studs**. Proposta técnica: cores chapadas com 2–3 tons pintados na textura, contorno preto por inverted hull, e a textura de studs do Roblox aplicada como camada (decal/normal) nas superfícies grandes de mapa e em detalhes das criaturas. Testar no Slimey primeiro.
 - Blender 5.3 instalado no PC do Arthur.
 
+## 1.2 Impact frames [DEFINIDO, D-066]
+Regra permanente: todo momento de destaque deve ser avaliado para receber impact frame (flash de alto contraste, silhueta, pausa curta de 2–4 frames, câmera tremendo). Exemplos: cada troca de raridade na abertura de ovo, acerto Perfect no Energy Burst, golpe final em inimigo, drop raro.
+
 ## 2. Paleta
-- Raridades [RECOMENDAÇÃO, aguarda aprovação]: Common = cinza claro/branco · Rare = azul neon · Epic = roxo neon · Legendary = dourado/laranja neon.
+- Raridades [D-064; cores são RECOMENDAÇÃO]: Common = branco/cinza · Rare = azul neon · Epic = roxo neon · Rift = ciano/verde dimensional · Singularity = dourado/laranja · Secret = preto com brilho arco-íris.
 - Verdant Rift: verdes saturados, cristais em ciano/azul (ligam com o cristal do Rift Guardian).
 
 ## 3. Pipeline Blender → Roblox [RECOMENDAÇÃO]

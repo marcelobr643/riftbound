@@ -9,6 +9,7 @@ Legenda: **[DEFINIDO]** veio do briefing como decisão · **[PROPOSTA]** do brie
 - **Nome:** RIFTBOUND [DEFINIDO]
 - **Slogan:** "Build creatures. Break dimensions. Become legendary." [DEFINIDO]
 - **Plataforma:** Roblox (Roblox Studio / Luau) [DEFINIDO]
+- **Idioma do jogo:** inglês; tradução depois [DEFINIDO, D-065]
 - **Gêneros:** incremental + exploração + combate automático + coleção [DEFINIDO]
 
 ## 2. Conceito

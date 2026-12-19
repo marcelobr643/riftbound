@@ -95,7 +95,7 @@ Outras respostas da rodada 4:
 ## Rodada 6
 | ID | Pergunta | Resposta do Arthur |
 |---|---|---|
-| V-24 | 🧠 Nomes temáticos de raridade (proposta do Claude, ligados ao tema de fendas): **Spark** (comum) → **Fracture** (rara) → **Breach** (épica) → **Rift** (lendária) → **Singularity** (secreta). Na abertura, a fenda "evolui" por esses nomes. | |
+| V-24 | 🧠 Nomes temáticos de raridade (proposta do Claude, ligados ao tema de fendas): **Spark** (comum) → **Fracture** (rara) → **Breach** (épica) → **Rift** (lendária) → **Singularity** (secreta). Na abertura, a fenda "evolui" por esses nomes. | Common, Rare, Epic, Rift, Singularity, Secret (D-064). |
 
 ## Próximas rodadas (prévia)
 Rodada 2: personalidade e animações do Slimey; o inimigo do 0.1; sons e feedback.

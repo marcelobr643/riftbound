@@ -72,11 +72,14 @@
 | D-061 | Visitantes podem entrar na dimensão de outro jogador e ajudar clicando; o clique em Rifters vale para qualquer jogador (validado no servidor) | Arthur | 2026-12-19 |
 | D-062 | Inimigos atacam apenas Rifters | Arthur | 2026-12-19 |
 | D-063 | Ganho offline: 1% da produção, sem limite de tempo (fecha Q-09) | Arthur | 2026-12-19 |
+| D-064 | Raridades (6, da mais comum à mais rara): Common, Rare, Epic, Rift, Singularity, Secret. Substitui D-060 e fecha Q-01 | V-24, Arthur | 2026-12-19 |
+| D-065 | O jogo é feito em inglês (textos e UI); tradução fica para depois | Arthur | 2026-12-19 |
+| D-066 | Regra permanente: sempre considerar impact frames em momentos de destaque (abertura de ovo, Energy Burst, golpes fortes, drops raros) | Arthur | 2026-12-19 |
 
 ### A.2 Questões abertas (precisam da aprovação do Arthur)
 | ID | Questão | Recomendação do Claude | Bloqueia | Status |
 |---|---|---|---|---|
-| Q-01 | **Conflito:** escopo de lançamento diz 3 raridades, a tabela de criaturas tem 4 (Common, Rare, Epic, Legendary). | Manter as 4 e corrigir o escopo; Voidling Legendary dá um objetivo de longo prazo. | Fase 2 | ABERTO |
+| Q-01 | **Conflito:** escopo de lançamento diz 3 raridades, a tabela de criaturas tem 4 (Common, Rare, Epic, Legendary). | Manter as 4 e corrigir o escopo; Voidling Legendary dá um objetivo de longo prazo. | Fase 2 | DECIDIDO (D-064) |
 | Q-02 | **Conflito:** "2 tipos de eventos ativos" no lançamento vs. 4 eventos no Dimensional Overload. Quais 2? | Energy Burst + Rift Surge como ativos; Anomaly e Boss Breach como eventos passivos/automáticos. | Fase 1 | ABERTO |
 | Q-03 | Passiva do Slimey: "+15% de energia" vale para ele ou para a equipe? Duração do +5% após Energy Burst? | +15% só para o Slimey; +5% por 30 s. | P-04 | DECIDIDO (D-011) |
 | Q-04 | A Energy entra direto no saldo ou precisa ser coletada (existe Auto Collector)? | 0.1: entra direto. Coleta manual só se trouxer decisão interessante; senão, trocar Auto Collector por outro upgrade. | P-04, P-10 | DECIDIDO (D-012) |
@@ -139,6 +142,7 @@ Aprovado por: Arthur
 
 ## [docs 0.1] — 2026-12-17
 ### Adicionado
+- 2026-12-19: D-064 a D-066.
 - 2026-12-19: D-059 a D-063.
 - 2026-12-19: D-056 a D-058 (rodada 5); plano 13 v2.
 - 2026-12-18: D-051 a D-055 (rodada 4); ideias de abertura de ovo.

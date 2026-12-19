@@ -15,7 +15,7 @@
 Produtor (Energy) · Dano · Coletor (recolhe Energy e drops; substitui o Auto Collector, D-017) · Suporte (multiplicadores, sorte, instabilidade). Qual Rifter é coletor: **Q-25**.
 
 ## 2. Raridades
-Common · Rare · Epic · Legendary (como usadas na tabela do briefing). **Conflito:** o escopo de lançamento fala em 3 raridades. Q-01.
+Common · Rare · Epic · Rift · Singularity · Secret [DEFINIDO, D-064]. Voidling ("Legendary" no briefing) precisa ser reclassificado.
 Cores neon por raridade: [ABERTO] — proposta em 05.
 
 ## 3. Evolução [DEFINIDO]

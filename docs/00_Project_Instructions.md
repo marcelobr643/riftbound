@@ -27,7 +27,8 @@ Não implemente com decisões importantes em aberto.
 - Servidor autoritativo para economia, combate, recompensas, compras e save.
 - Valide RemoteEvents no servidor e aplique rate limiting.
 - Teste cada sistema antes de avançar. Conflito entre documentos: sinalize e proponha resolução.
-- Nomes próprios e termos de gameplay em inglês; conversa e documentação em português.
+- O jogo é em inglês (todo texto visível ao jogador); conversa e documentação em português. Tradução fica para depois.
+- Sempre considere impact frames em momentos de destaque (abertura de ovo, Energy Burst, golpes fortes, drops raros).
 
 ## 5. Formato de execução
 Objetivo · documentos consultados · plano · arquivos/objetos afetados · entrega · testes · riscos e pendências.

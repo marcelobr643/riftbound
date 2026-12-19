@@ -86,7 +86,7 @@ Ordem ajustada em relação à v1: como os orbes agora só existem na dimensão,
 
 ## 7. Pontos em aberto
 - Decididos em 2026-12-19: arte final de Slimey, Ember, ovo e ilha no 0.1 (D-059); raridades provisórias (D-060); visitantes entram na dimensão alheia e podem clicar nos Rifters de outros (D-061); inimigos atacam só Rifters (D-062); offline 1% sem limite (D-063).
-- 🧠 Nomes temáticos de raridade (V-24).
+- Raridades: Common, Rare, Epic, Rift, Singularity, Secret (D-064). Jogo em inglês (D-065). Impact frames em todo momento de destaque (D-066).
 
 ## 8. Riscos
 | Risco | Mitigação |
