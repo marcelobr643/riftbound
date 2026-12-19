@@ -10,6 +10,9 @@
 		"TryOpenEgg", userId, eggId       --> { ok, reason }
 		"ResetProfile", userId            --> volta o perfil ao template (apaga progresso!)
 		"Respawn", userId                 --> recria os Rifters na dimensão
+		"GetOrbs", userId                 --> JSON { count, total, pending, energy }
+		"Produce", userId, seconds        --> simula N segundos de produção (gera orbes)
+		"GoToCollectors", userId          --> leva o personagem até o 1º Rifter coletor (testa o ímã)
 
 	Em servidores publicados este script não faz nada.
 ]]
@@ -28,6 +31,9 @@ local Services = ServerScriptService.Server.Services
 local PlayerDataService = require(Services.PlayerDataService)
 local EggService = require(Services.EggService)
 local CreatureService = require(Services.CreatureService)
+local EconomyService = require(Services.EconomyService)
+local PlotService = require(Services.PlotService)
+local RiftService = require(Services.RiftService)
 local ProfileTemplate = require(ServerScriptService.Server.Data.ProfileTemplate)
 
 local function deepCopy(value: any): any
@@ -50,6 +56,7 @@ local commands: { [string]: (Player, ...any) -> any } = {
 		assert(data, "dados não carregados")
 		assert(typeof(amount) == "number", "amount deve ser número")
 		data.Energy = amount
+		EconomyService:PushState(player)
 		return data.Energy
 	end,
 	TryOpenEgg = function(player, eggId)
@@ -72,6 +79,28 @@ local commands: { [string]: (Player, ...any) -> any } = {
 	Respawn = function(player)
 		CreatureService:SpawnAll(player)
 		return "ok"
+	end,
+	GetOrbs = function(player)
+		return HttpService:JSONEncode(EconomyService:GetOrbInfo(player))
+	end,
+	GoToCollectors = function(player)
+		local character = player.Character
+		local index = PlotService:GetPlotIndex(player)
+		assert(character and index, "personagem ou ilha não carregados")
+		for _, model in CreatureService:GetRifterModels(player) do
+			if model:GetAttribute("Role") == "Collector" then
+				RiftService:SendToRift(player, index)
+				local pivot = model:GetPivot()
+				character:PivotTo(CFrame.new(pivot.Position + Vector3.new(4, 3, 0)))
+				return "ok"
+			end
+		end
+		return "sem coletores"
+	end,
+	Produce = function(player, seconds)
+		assert(typeof(seconds) == "number" and seconds > 0, "seconds deve ser número > 0")
+		EconomyService:Produce(player, seconds)
+		return HttpService:JSONEncode(EconomyService:GetOrbInfo(player))
 	end,
 }
 

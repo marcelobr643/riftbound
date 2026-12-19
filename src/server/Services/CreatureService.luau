@@ -12,6 +12,7 @@
 		CreatureService:GetRifterModels(player) --> { Model }
 		CreatureService:GetRifterModel(uid) --> Model?
 		CreatureService:GetDefinition(rifterId) --> CreatureDef?
+		CreatureService:OnSpawned(callback(player)) -- depois que os modelos são (re)criados
 ]]
 
 local Players = game:GetService("Players")
@@ -34,6 +35,11 @@ local CreatureService = {
 
 local modelsByUid: { [string]: Model } = {}
 local modelsByPlayer: { [Player]: { Model } } = {}
+local spawnedCallbacks: { (Player) -> () } = {}
+
+function CreatureService:OnSpawned(callback: (Player) -> ())
+	table.insert(spawnedCallbacks, callback)
+end
 
 function CreatureService:GetDefinition(rifterId: string): CreatureConfig.CreatureDef?
 	return CreatureConfig[rifterId]
@@ -172,6 +178,9 @@ function CreatureService:SpawnAll(player: Player)
 	place(collectors, rifterArea)
 	place(fighters, enemyArea)
 	modelsByPlayer[player] = list
+	for _, callback in spawnedCallbacks do
+		task.spawn(callback, player)
+	end
 end
 
 function CreatureService:Start()

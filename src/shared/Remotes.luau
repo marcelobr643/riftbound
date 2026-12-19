@@ -20,11 +20,14 @@ local Remotes = {}
 -- Nome -> descrição (direção e argumentos esperados). Adicione aqui antes de usar.
 Remotes.Definitions = {
 	-- Servidor -> cliente
-	StateUpdate = "S->C: estado do jogador (saldo, EPS, orbes novos, etc.)",
+	StateUpdate = "S->C: { Energy, EnergyPerSecond } saldo atual",
 	EggHatched = "S->C: { eggId, rifterId, rarity }",
 	Notify = "S->C: { text, kind } aviso rápido na tela",
+	OrbSpawn = "S->C: { orbs = { { id, value, position, from? } }, instant: boolean? } orbes novos",
+	OrbUpdate = "S->C: { { id, value } } orbes que receberam valor somado (limite cheio)",
+	OrbClear = "S->C: apaga todos os orbes do cliente",
 	-- Cliente -> servidor
-	CollectOrbs = "C->S: { orbIds: {string} }",
+	CollectOrbs = "C->S: { number } ids dos orbes puxados pelo ímã",
 	RifterClick = "C->S: rifterId: string",
 	UpgradeRequest = "C->S: upgradeId: string",
 	PunchRequest = "C->S: enemyId: string",
