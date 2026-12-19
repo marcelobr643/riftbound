@@ -14,6 +14,7 @@
 		"Produce", userId, seconds        --> simula N segundos de produção (gera orbes)
 		"BuyUpgrade", userId, upgradeId   --> { ok, reason } pela mesma validação do botão Buy
 		"SetOre", userId, ore, amount     --> define minérios (ex.: "Copper", 50)
+		"SetUpgrade", userId, id, level   --> define o nível de um upgrade (sem custo)
 		"SetUnlock", userId, key, bool    --> marca Unlocks (ex.: "EnergyBurst", true)
 		"GoToCollectors", userId          --> leva o personagem até o 1º Rifter coletor (testa o ímã)
 		"ClickCollector", userId, times   --> N cliques seguidos no 1º coletor, pela mesma validação
@@ -144,6 +145,14 @@ local commands: { [string]: (Player, ...any) -> any } = {
 		data.Ores[ore] = amount
 		UpgradeService:PushState(player)
 		return amount
+	end,
+	SetUpgrade = function(player, upgradeId, level)
+		local data = PlayerDataService:GetData(player) :: any
+		assert(data and data.Upgrades[upgradeId] ~= nil, "upgrade desconhecido")
+		assert(typeof(level) == "number" and level >= 0, "level deve ser número >= 0")
+		data.Upgrades[upgradeId] = level
+		UpgradeService:PushState(player)
+		return level
 	end,
 	SetUnlock = function(player, key, value)
 		local data = PlayerDataService:GetData(player)
