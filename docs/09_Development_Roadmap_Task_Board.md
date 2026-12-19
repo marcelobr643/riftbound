@@ -29,12 +29,12 @@ Observação: o Prototype 0.1 é um subconjunto da Fase 1. Proposta: tratá-lo c
 ## Prototype 0.1 (v2, segue o plano 13 §5)
 | ID | Etapa | Depende de | P | Status |
 |---|---|---|---|---|
-| E-01 | Base (NumberFormatter, RateLimiter, Remotes) | — | P0 | TODO (estrutura já no repo) |
-| E-02 | Dados (ProfileStore) | E-01 | P0 | TODO |
-| E-03 | Mundo greybox (6 ilhas, central, portais, dimensões) | E-01 | P0 | TODO |
-| E-04 | Rifters e ovos (lógica) | E-02, E-03 | P0 | TODO |
-| E-05 | Energy e orbes | E-04 | P0 | TODO |
-| E-06 | Clique nos Rifters | E-05 | P1 | TODO |
+| E-01 | Base (NumberFormatter, RateLimiter, Remotes) | — | P0 | DONE (PR #1) |
+| E-02 | Dados (ProfileStore) | E-01 | P0 | DONE (PR #2) |
+| E-03 | Mundo greybox (6 ilhas, central, portais, dimensões) | E-01 | P0 | DONE (PR #3) |
+| E-04 | Rifters e ovos (lógica) | E-02, E-03 | P0 | MERGED (PR #4), testado no Studio pelo Claude; falta a conferência do Arthur |
+| E-05 | Energy e orbes | E-04 | P0 | REVIEW (PR #5) |
+| E-06 | Clique nos Rifters | E-05 | P1 | DOING |
 | E-07 | Upgrades globais | E-05 | P0 | TODO |
 | E-08 | Ovo 2 e combate | E-04, E-07 | P0 | TODO |
 | E-09 | Drops e altar | E-08 | P0 | TODO |
@@ -49,4 +49,4 @@ Observação: o Prototype 0.1 é um subconjunto da Fase 1. Proposta: tratá-lo c
 Critérios de conclusão de cada etapa: coluna "Entrega testável" do plano 13 §5. DONE só após teste do Arthur no Studio e merge do PR.
 
 ## Próximo passo
-Arthur revisa o plano 13 v2. Depois, Etapa 1.
+Arthur pediu para seguir as etapas sem parar (2026-12-19, 21:55). Cada etapa vira um PR, é testada no Studio do PC dele pela sessão Remote Control e entra no main. Arthur confere tudo quando voltar.
