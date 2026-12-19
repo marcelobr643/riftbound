@@ -1,24 +1,48 @@
 --!strict
--- Bootstrap do servidor: carrega todos os Services, chama Init() em todos e depois Start().
+-- Bootstrap do servidor: cria os Remotes, carrega todos os Services,
+-- chama Init() em todos (em ordem de LoadOrder) e depois Start().
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Remotes = require(ReplicatedStorage.Shared.Remotes)
+Remotes.createAll()
+
 local ServicesFolder = script.Parent:WaitForChild("Services")
 
-local services = {}
+type Service = {
+	LoadOrder: number?,
+	Init: ((any) -> ())?,
+	Start: ((any) -> ())?,
+}
+
+local entries: { { name: string, service: Service } } = {}
 for _, module in ServicesFolder:GetChildren() do
 	if module:IsA("ModuleScript") then
-		services[module.Name] = require(module) :: any
+		table.insert(entries, { name = module.Name, service = require(module) :: any })
 	end
 end
 
-for name, service in services do
-	if service.Init then
-		service:Init()
+-- Menor LoadOrder inicia primeiro (padrão 100); empate em ordem alfabética.
+table.sort(entries, function(a, b)
+	local orderA = a.service.LoadOrder or 100
+	local orderB = b.service.LoadOrder or 100
+	if orderA ~= orderB then
+		return orderA < orderB
 	end
-	print(`[Server] Init {name}`)
+	return a.name < b.name
+end)
+
+for _, entry in entries do
+	local init = entry.service.Init
+	if init then
+		init(entry.service)
+	end
+	print(`[Server] Init {entry.name}`)
 end
 
-for name, service in services do
-	if service.Start then
-		task.spawn(service.Start, service)
+for _, entry in entries do
+	local start = entry.service.Start
+	if start then
+		task.spawn(start, entry.service)
 	end
-	print(`[Server] Start {name}`)
+	print(`[Server] Start {entry.name}`)
 end
