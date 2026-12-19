@@ -26,10 +26,11 @@ Remotes.Definitions = {
 	OrbSpawn = "S->C: { orbs = { { id, value, position, from? } }, instant: boolean? } orbes novos",
 	OrbUpdate = "S->C: { { id, value } } orbes que receberam valor somado (limite cheio)",
 	OrbClear = "S->C: apaga todos os orbes do cliente",
+	UpgradeState = "S->C: { menu, upgrades = { [id] = { level, unlocked } }, ores }",
 	-- Cliente -> servidor
 	CollectOrbs = "C->S: { number } ids dos orbes puxados pelo ímã",
 	RifterClick = "C->S: uid: string do Rifter clicado (qualquer jogador, D-061)",
-	UpgradeRequest = "C->S: upgradeId: string",
+	UpgradeRequest = "C->S: upgradeId: string (compra 1 nível)",
 	PunchRequest = "C->S: enemyId: string",
 	EventInteraction = "C->S: eventId: string",
 	EggRequest = "C->S: eggId: string",

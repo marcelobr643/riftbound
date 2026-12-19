@@ -53,6 +53,33 @@ Stability Core usa ganho linear porque multiplicar um multiplicador de evento po
 
 Bônus: multiplicam entre categorias, somam dentro da mesma [DEFINIDO, D-021].
 
+### 3.2 Tabela de retorno do 0.1 (D-020) [ILUSTRATIVO, implementado na Etapa 7]
+Valores em `src/shared/Config/UpgradeConfig.luau`. Base: 1 Slimey (5 Energy/s), sem clique.
+"Retorno" = custo ÷ Energy extra por segundo que o nível dá. "Juntar" = custo ÷ produção atual.
+
+**Energy Generator** (custo 50 × 1.45^L; efeito ×1.15 por nível; minérios a partir do nível 6):
+| Nível | Energy | Minérios | Produção | Ganho extra | Retorno | Juntar |
+|---|---|---|---|---|---|---|
+| 0→1 | 50 | — | ×1.00 → ×1.15 | +0.75/s | 67 s | 10 s |
+| 1→2 | 73 | — | ×1.15 → ×1.32 | +0.86/s | 84 s | 13 s |
+| 2→3 | 105 | — | ×1.32 → ×1.52 | +0.99/s | 106 s | 16 s |
+| 3→4 | 152 | — | ×1.52 → ×1.75 | +1.14/s | 134 s | 20 s |
+| 4→5 | 221 | — | ×1.75 → ×2.01 | +1.31/s | 168 s | 25 s |
+| 5→6 | 320 | 5 Copper | ×2.01 → ×2.31 | +1.51/s | 212 s | 32 s |
+| 6→7 | 465 | 8 Copper | ×2.31 → ×2.66 | +1.73/s | 268 s | 40 s |
+| 7→8 | 674 | 13 Copper | ×2.66 → ×3.06 | +2.00/s | 338 s | 51 s |
+| 8→9 | 977 | 21 Copper + 3 Iron | ×3.06 → ×3.52 | +2.29/s | 426 s | 64 s |
+| 9→10 | 1.417 | 33 Copper + 5 Iron | ×3.52 → ×4.05 | +2.64/s | 537 s | 81 s |
+
+O retorno sobe ~26% por nível (de 67 s para 537 s), então nenhum nível paga o próximo sozinho (D-020).
+**Power Core** (75 × 1.45^L, ×1.15 de dano por nível, minérios a partir do nível 5) e **Stability Core** (200 × 1.6^L, +10% de janela do Energy Burst por nível, linear, minérios a partir do nível 4) seguem a mesma ideia.
+Minérios só caem a partir da Etapa 9, então até lá os upgrades param no nível 5 (Energy Generator), 4 (Power Core) e 3 (Stability Core).
+
+Liberação (D-051): Energy Generator desde o começo, com o botão Upgrades aparecendo ao juntar 50 Energy pela primeira vez (plano 13 §3, passo 6); Power Core com o primeiro lutador; Stability Core depois do primeiro Energy Burst.
+
+🧠 **Para o Arthur conferir:** com 1 Slimey o jogador junta o nível 5 do Energy Generator em ~1,5 min. Está rápido demais ou bom para os primeiros 5 minutos?
+🧠 **Stability Core:** o plano 13 diz "amplia a janela" e a seção 3.1 diz "aumenta o multiplicador do Perfect". Implementei a janela (+10% por nível), como no plano 13. Confirma?
+
 ## 4. Valores iniciais para teste do 0.1 [ILUSTRATIVO]
 - Slimey: 10 Energy/s base (briefing).
 - BaseCost dos upgrades: a definir no primeiro teste. Meta: o primeiro upgrade comprável em ~30–60 s.

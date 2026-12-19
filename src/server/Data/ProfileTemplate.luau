@@ -38,6 +38,7 @@ export type PlayerData = {
 	EggsOpened: number,
 	OpenedEggs: { [string]: number }, -- quantas vezes cada ovo foi aberto
 	TutorialStep: number,
+	Unlocks: { [string]: boolean }, -- marcos já liberados (ex.: UpgradesMenu, EnergyBurst)
 	LastOnline: number, -- os.time() da última saída, para o ganho offline (D-063)
 }
 
@@ -60,6 +61,7 @@ local ProfileTemplate: PlayerData = {
 	EggsOpened = 0,
 	OpenedEggs = {},
 	TutorialStep = 0,
+	Unlocks = {},
 	LastOnline = 0,
 }
 

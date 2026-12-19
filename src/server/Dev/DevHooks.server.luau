@@ -12,6 +12,10 @@
 		"Respawn", userId                 --> recria os Rifters na dimensão
 		"GetOrbs", userId                 --> JSON { count, total, pending, energy }
 		"Produce", userId, seconds        --> simula N segundos de produção (gera orbes)
+		"BuyUpgrade", userId, upgradeId   --> { ok, reason } pela mesma validação do botão Buy
+		"SetOre", userId, ore, amount     --> define minérios (ex.: "Copper", 50)
+		"SetUpgrade", userId, id, level   --> define o nível de um upgrade (sem custo)
+		"SetUnlock", userId, key, bool    --> marca Unlocks (ex.: "EnergyBurst", true)
 		"GoToCollectors", userId          --> leva o personagem até o 1º Rifter coletor (testa o ímã)
 		"ClickCollector", userId, times   --> N cliques seguidos no 1º coletor, pela mesma validação
 		                                      do RifterClick; JSON { ok, reasons, boost, eps }
@@ -35,6 +39,7 @@ local EggService = require(Services.EggService)
 local CreatureService = require(Services.CreatureService)
 local EconomyService = require(Services.EconomyService)
 local ClickBoostService = require(Services.ClickBoostService)
+local UpgradeService = require(Services.UpgradeService)
 local PlotService = require(Services.PlotService)
 local RiftService = require(Services.RiftService)
 local ProfileTemplate = require(ServerScriptService.Server.Data.ProfileTemplate)
@@ -128,6 +133,33 @@ local commands: { [string]: (Player, ...any) -> any } = {
 			boost = ClickBoostService:GetBoost(uid),
 			eps = EconomyService:GetEnergyPerSecond(player),
 		})
+	end,
+	BuyUpgrade = function(player, upgradeId)
+		local ok, reason = UpgradeService:TryBuy(player, upgradeId)
+		return { ok = ok, reason = reason, level = UpgradeService:GetLevel(player, upgradeId) }
+	end,
+	SetOre = function(player, ore, amount)
+		local data = PlayerDataService:GetData(player) :: any
+		assert(data and data.Ores[ore] ~= nil, "minério desconhecido")
+		assert(typeof(amount) == "number", "amount deve ser número")
+		data.Ores[ore] = amount
+		UpgradeService:PushState(player)
+		return amount
+	end,
+	SetUpgrade = function(player, upgradeId, level)
+		local data = PlayerDataService:GetData(player) :: any
+		assert(data and data.Upgrades[upgradeId] ~= nil, "upgrade desconhecido")
+		assert(typeof(level) == "number" and level >= 0, "level deve ser número >= 0")
+		data.Upgrades[upgradeId] = level
+		UpgradeService:PushState(player)
+		return level
+	end,
+	SetUnlock = function(player, key, value)
+		local data = PlayerDataService:GetData(player)
+		assert(data and typeof(key) == "string", "key deve ser string")
+		data.Unlocks[key] = if value == false then nil else true
+		UpgradeService:PushState(player)
+		return data.Unlocks[key] == true
 	end,
 	Produce = function(player, seconds)
 		assert(typeof(seconds) == "number" and seconds > 0, "seconds deve ser número > 0")

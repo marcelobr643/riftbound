@@ -148,6 +148,8 @@ Aprovado por: Arthur
 - Etapa 3 (PR #3): mapa greybox (6 ilhas, ilha central, pontes, 6 VerdantRift), PlotService e RiftService.
 - Etapa 4 (PR #4): ovos (Starter grátis → Slimey; Fighter 100 Energy → Ember), CreatureService, aviso "Not enough Energy", DevHooks de teste (só no Studio).
 - Etapa 5 (PR #5): produção de Energy por coletor, orbes (até 150, soma nos existentes), ímã com curva do TweenService, coleta validada no servidor, PendingEnergy salva e orbes recriados ao entrar, contador de Energy provisório. Orbes só aparecem para o dono, dentro da própria dimensão.
+- Etapa 6 (PR #6): clique nos Rifters (+5% por clique, teto +100%, decai depois de 1,5 s), qualquer jogador na mesma dimensão, anti-autoclicker (10/s).
+- Etapa 7 (PR #7): upgrades globais Energy Generator, Power Core e Stability Core com liberação aos poucos, custo em Energy e minérios nos níveis altos, painel com cards. Tabela de retorno em 08 §3.2.
 
 ## [docs 0.1] — 2026-12-17
 ### Adicionado

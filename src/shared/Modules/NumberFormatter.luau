@@ -12,6 +12,7 @@
 	Uso:
 		NumberFormatter.format(1234)      --> "1.23K"
 		NumberFormatter.formatRate(125)   --> "+125/s"
+		NumberFormatter.formatRate(5.75)  --> "+5.75/s" (abaixo de 100 mostra as casas)
 ]]
 
 local NumberFormatter = {}
@@ -84,8 +85,13 @@ function NumberFormatter.format(value: number): string
 end
 
 function NumberFormatter.formatRate(perSecond: number): string
-	local sign = if perSecond >= 0 then "+" else ""
-	return sign .. NumberFormatter.format(perSecond) .. "/s"
+	local sign = if perSecond >= 0 then "+" else "-"
+	local absolute = math.abs(perSecond)
+	-- Taxas pequenas mostram as casas (5.75/s), senão um upgrade de +15% some da tela.
+	if absolute < 100 and absolute ~= math.floor(absolute) then
+		return sign .. truncate(absolute, if absolute >= 10 then 1 else 2) .. "/s"
+	end
+	return sign .. NumberFormatter.format(absolute) .. "/s"
 end
 
 return NumberFormatter
