@@ -35,18 +35,30 @@ Observação: o Prototype 0.1 é um subconjunto da Fase 1. Proposta: tratá-lo c
 | E-04 | Rifters e ovos (lógica) | E-02, E-03 | P0 | MERGED (PR #4), testado no Studio pelo Claude; falta a conferência do Arthur |
 | E-05 | Energy e orbes | E-04 | P0 | MERGED (PR #5), testado no Studio pelo Claude; falta a conferência do Arthur |
 | E-06 | Clique nos Rifters | E-05 | P1 | MERGED (PR #6), testado no Studio pelo Claude; falta a conferência do Arthur |
-| E-07 | Upgrades globais | E-05 | P0 | REVIEW (PR #7) |
-| E-08 | Ovo 2 e combate | E-04, E-07 | P0 | TODO |
-| E-09 | Drops e altar | E-08 | P0 | TODO |
-| E-10 | Instabilidade e Energy Burst | E-08 | P0 | TODO |
-| E-11 | Abertura Rift | E-04 | P1 | TODO |
-| E-12 | HUD e HUD Rifters | E-05 | P1 | TODO |
-| E-13 | Tutorial | E-04…E-10 | P1 | TODO |
-| E-14 | Offline (1%, sem limite) | E-05 | P2 | TODO |
-| E-15 | Arte da primeira impressão | decisão de arte (13 §7) | P1 | TODO |
+| E-07 | Upgrades globais | E-05 | P0 | MERGED (PR #7), testado no Studio pelo Claude; falta a conferência do Arthur |
+| E-08 | Ovo 2 e combate | E-04, E-07 | P0 | REVIEW (PR #8), falta teste no Studio |
+| E-09 | Drops e altar | E-08 | P0 | REVIEW (PR #9), falta teste no Studio |
+| E-10 | Instabilidade e Energy Burst | E-08 | P0 | REVIEW (PR #10), falta teste no Studio |
+| E-11 | Abertura Rift | E-04 | P1 | REVIEW (PR #11), falta teste no Studio |
+| E-12 | HUD e HUD Rifters | E-05 | P1 | REVIEW (PR #13), falta teste no Studio |
+| E-13 | Tutorial | E-04…E-10 | P1 | REVIEW (PR #14), falta teste no Studio |
+| E-14 | Offline (1%, sem limite) | E-05 | P2 | REVIEW (PR #12), falta teste no Studio |
+| E-15 | Arte da primeira impressão | decisão de arte (13 §7) | P1 | TODO (precisa do Blender MCP ligado pelo Arthur) |
 | E-16 | Teste de jogo | todas | P0 | TODO |
 
 Critérios de conclusão de cada etapa: coluna "Entrega testável" do plano 13 §5. DONE só após teste do Arthur no Studio e merge do PR.
 
+## Para o Arthur conferir (feito enquanto você estava fora, 2026-12-19)
+Tudo abaixo está no código com números ILUSTRATIVOS em `src/shared/Config`. Mudar um número é só editar o config.
+- 🧠 **Ritmo dos upgrades** (08 §3.2): com 1 Slimey o Energy Generator chega ao nível 5 em ~1,5 min. Rápido demais?
+- 🧠 **Stability Core:** implementado como "janela maior no Energy Burst" (+10% por nível), como no plano 13. O doc 08 §3.1 falava em multiplicador do Perfect.
+- 🧠 **Nome do inimigo 1:** "Rift Mite" (provisório). 60 de vida, 4 de dano a cada 2 s; Ember mata em ~3 golpes.
+- **Combate:** até 3 inimigos por vez, um novo a cada 5 s depois do primeiro lutador; o soco do jogador dá 10 de dano (alcance 10 studs).
+- **Drops do Rift Mite:** Copper 70% (1–2), Iron 22%, Gold 6%, Diamond 1,5%, Ruby 0,3%. Gold ou melhor conta como drop raro (aviso + impact frame).
+- **Energy Burst:** a barra enche 2%/s na própria dimensão e +8% por inimigo; o anel leva 1,6 s até o alvo; Perfect ±0,07 s (×3 por 10 s), Good ±0,18 s (×1,5).
+- **Ganho offline:** 1% sem limite (D-063), entregue como orbes em volta dos coletores (a Energy continua coletável, D-017), com aviso "Welcome back!". Ou prefere direto no saldo?
+- **Impact frames** (D-066): golpe final em inimigo (forte se foi o seu soco, leve se foi um Rifter perto), troca de raridade na abertura de ovo, revelação do Rifter, Perfect/Good no Energy Burst, drop raro.
+- **Tutorial:** 9 dicas curtas em inglês (TutorialConfig), com seta no mundo e brilho no botão Upgrades.
+
 ## Próximo passo
-Arthur pediu para seguir as etapas sem parar (2026-12-19, 21:55). Cada etapa vira um PR, é testada no Studio do PC dele pela sessão Remote Control e entra no main. Arthur confere tudo quando voltar.
+Arthur pediu para seguir as etapas sem parar (2026-12-19, 21:55). Cada etapa vira um PR, é testada no Studio do PC dele pela sessão Remote Control e entra no main. As Etapas 8 a 14 estão em PRs empilhados (cada um sobre o anterior) esperando teste: o Play do Studio travou e precisa de um clique manual em Play/Stop. Etapa 15 precisa do Blender MCP ligado; Etapa 16 precisa do Arthur jogando.

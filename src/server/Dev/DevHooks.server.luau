@@ -16,6 +16,11 @@
 		"SetOre", userId, ore, amount     --> define minérios (ex.: "Copper", 50)
 		"SetUpgrade", userId, id, level   --> define o nível de um upgrade (sem custo)
 		"SetUnlock", userId, key, bool    --> marca Unlocks (ex.: "EnergyBurst", true)
+		"CombatInfo", userId              --> JSON { active, enemies, rifters }
+		"SpawnEnemy", userId              --> surge um inimigo agora (se houver vaga)
+		"GoToEnemy", userId               --> leva o personagem para perto do 1º inimigo
+		"Punch", userId                   --> soca o inimigo mais perto pela mesma validação
+		"DamageRifter", userId, rifterId, amount --> tira vida do 1º Rifter da espécie (ex.: "Slimey")
 		"GoToCollectors", userId          --> leva o personagem até o 1º Rifter coletor (testa o ímã)
 		"ClickCollector", userId, times   --> N cliques seguidos no 1º coletor, pela mesma validação
 		                                      do RifterClick; JSON { ok, reasons, boost, eps }
@@ -40,6 +45,7 @@ local CreatureService = require(Services.CreatureService)
 local EconomyService = require(Services.EconomyService)
 local ClickBoostService = require(Services.ClickBoostService)
 local UpgradeService = require(Services.UpgradeService)
+local CombatService = require(Services.CombatService)
 local PlotService = require(Services.PlotService)
 local RiftService = require(Services.RiftService)
 local ProfileTemplate = require(ServerScriptService.Server.Data.ProfileTemplate)
@@ -153,6 +159,71 @@ local commands: { [string]: (Player, ...any) -> any } = {
 		data.Upgrades[upgradeId] = level
 		UpgradeService:PushState(player)
 		return level
+	end,
+	CombatInfo = function(player)
+		local enemies = {}
+		for _, info in CombatService:GetEnemyInfo(player) do
+			table.insert(enemies, {
+				uid = info.uid,
+				health = info.health,
+				x = math.floor(info.position.X),
+				z = math.floor(info.position.Z),
+			})
+		end
+		local rifters = {}
+		for _, model in CreatureService:GetRifterModels(player) do
+			local pivot = model:GetPivot().Position
+			table.insert(rifters, {
+				id = model:GetAttribute("RifterId"),
+				health = model:GetAttribute("Health"),
+				deadUntil = model:GetAttribute("DeadUntil"),
+				x = math.floor(pivot.X),
+				z = math.floor(pivot.Z),
+			})
+		end
+		return HttpService:JSONEncode({ active = CombatService:IsActive(player), enemies = enemies, rifters = rifters })
+	end,
+	SpawnEnemy = function(player)
+		CombatService:ForceSpawn(player)
+		return CombatService:GetEnemyCount(player)
+	end,
+	GoToEnemy = function(player)
+		local character = player.Character
+		local index = PlotService:GetPlotIndex(player)
+		assert(character and index, "personagem ou ilha não carregados")
+		local first = CombatService:GetEnemyInfo(player)[1]
+		if first == nil then
+			return "sem inimigos"
+		end
+		RiftService:SendToRift(player, index)
+		character:PivotTo(CFrame.new(first.position + Vector3.new(4, 3, 0)))
+		return "ok"
+	end,
+	Punch = function(player)
+		local character = player.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+		assert(root, "personagem não carregado")
+		local best, bestDistance = nil, math.huge
+		for _, info in CombatService:GetEnemyInfo(player) do
+			local distance = (info.position - root.Position).Magnitude
+			if distance < bestDistance then
+				best, bestDistance = info, distance
+			end
+		end
+		if best == nil then
+			return { ok = false, reason = "NoEnemy" }
+		end
+		local ok, reason = CombatService:HandlePunch(player, best.uid)
+		return { ok = ok, reason = reason, distance = bestDistance }
+	end,
+	DamageRifter = function(player, rifterId, amount)
+		for _, model in CreatureService:GetRifterModels(player) do
+			if model:GetAttribute("RifterId") == rifterId then
+				CombatService:DamageRifter(model, amount)
+				return model:GetAttribute("Health")
+			end
+		end
+		return "não achei"
 	end,
 	SetUnlock = function(player, key, value)
 		local data = PlayerDataService:GetData(player)
