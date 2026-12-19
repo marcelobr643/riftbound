@@ -75,6 +75,7 @@
 | D-064 | Raridades (6, da mais comum à mais rara): Common, Rare, Epic, Rift, Singularity, Secret. Substitui D-060 e fecha Q-01 | V-24, Arthur | 2026-12-19 |
 | D-065 | O jogo é feito em inglês (textos e UI); tradução fica para depois | Arthur | 2026-12-19 |
 | D-066 | Regra permanente: sempre considerar impact frames em momentos de destaque (abertura de ovo, Energy Burst, golpes fortes, drops raros) | Arthur | 2026-12-19 |
+| D-067 | Dimensões são lugares fechados com ambientação própria (céu próprio, ou paredes e teto), sem ver as dimensões dos outros. Aplicar na etapa de arte; greybox atual é só para lógica | Arthur | 2026-12-19 |
 
 ### A.2 Questões abertas (precisam da aprovação do Arthur)
 | ID | Questão | Recomendação do Claude | Bloqueia | Status |
@@ -139,6 +140,14 @@ Aprovado por: Arthur
 ### Corrigido
 ### Removido
 ```
+
+## [0.1-dev] — 2026-12-19
+### Adicionado
+- Etapa 1 (PR #1): NumberFormatter, RateLimiter, Remotes criados pelo servidor, bootstrap de Services/Controllers, SelfTest.
+- Etapa 2 (PR #2): save com ProfileStore 1.0.3 (session lock, Reconcile).
+- Etapa 3 (PR #3): mapa greybox (6 ilhas, ilha central, pontes, 6 VerdantRift), PlotService e RiftService.
+- Etapa 4 (PR #4): ovos (Starter grátis → Slimey; Fighter 100 Energy → Ember), CreatureService, aviso "Not enough Energy", DevHooks de teste (só no Studio).
+- Etapa 5 (PR #5): produção de Energy por coletor, orbes (até 150, soma nos existentes), ímã com curva do TweenService, coleta validada no servidor, PendingEnergy salva e orbes recriados ao entrar, contador de Energy provisório. Orbes só aparecem para o dono, dentro da própria dimensão.
 
 ## [docs 0.1] — 2026-12-17
 ### Adicionado

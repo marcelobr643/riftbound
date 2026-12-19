@@ -28,7 +28,7 @@ Remotes.Definitions = {
 	OrbClear = "S->C: apaga todos os orbes do cliente",
 	-- Cliente -> servidor
 	CollectOrbs = "C->S: { number } ids dos orbes puxados pelo ímã",
-	RifterClick = "C->S: rifterId: string",
+	RifterClick = "C->S: uid: string do Rifter clicado (qualquer jogador, D-061)",
 	UpgradeRequest = "C->S: upgradeId: string",
 	PunchRequest = "C->S: enemyId: string",
 	EventInteraction = "C->S: eventId: string",

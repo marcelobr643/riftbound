@@ -13,6 +13,8 @@
 		"GetOrbs", userId                 --> JSON { count, total, pending, energy }
 		"Produce", userId, seconds        --> simula N segundos de produção (gera orbes)
 		"GoToCollectors", userId          --> leva o personagem até o 1º Rifter coletor (testa o ímã)
+		"ClickCollector", userId, times   --> N cliques seguidos no 1º coletor, pela mesma validação
+		                                      do RifterClick; JSON { ok, reasons, boost, eps }
 
 	Em servidores publicados este script não faz nada.
 ]]
@@ -32,6 +34,7 @@ local PlayerDataService = require(Services.PlayerDataService)
 local EggService = require(Services.EggService)
 local CreatureService = require(Services.CreatureService)
 local EconomyService = require(Services.EconomyService)
+local ClickBoostService = require(Services.ClickBoostService)
 local PlotService = require(Services.PlotService)
 local RiftService = require(Services.RiftService)
 local ProfileTemplate = require(ServerScriptService.Server.Data.ProfileTemplate)
@@ -96,6 +99,35 @@ local commands: { [string]: (Player, ...any) -> any } = {
 			end
 		end
 		return "sem coletores"
+	end,
+	ClickCollector = function(player, times)
+		assert(typeof(times) == "number" and times >= 1, "times deve ser número >= 1")
+		local target: Model? = nil
+		for _, model in CreatureService:GetRifterModels(player) do
+			if model:GetAttribute("Role") == "Collector" then
+				target = model
+				break
+			end
+		end
+		assert(target, "sem coletores")
+		local uid = target:GetAttribute("Uid") :: string
+		local okCount = 0
+		local reasons: { [string]: number } = {}
+		for _ = 1, times do
+			local ok, reason = ClickBoostService:HandleClick(player, uid)
+			if ok then
+				okCount += 1
+			else
+				local key = reason or "?"
+				reasons[key] = (reasons[key] or 0) + 1
+			end
+		end
+		return HttpService:JSONEncode({
+			ok = okCount,
+			reasons = reasons,
+			boost = ClickBoostService:GetBoost(uid),
+			eps = EconomyService:GetEnergyPerSecond(player),
+		})
 	end,
 	Produce = function(player, seconds)
 		assert(typeof(seconds) == "number" and seconds > 0, "seconds deve ser número > 0")
