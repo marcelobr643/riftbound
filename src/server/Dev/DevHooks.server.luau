@@ -21,6 +21,10 @@
 		"GoToEnemy", userId               --> leva o personagem para perto do 1º inimigo
 		"Punch", userId                   --> soca o inimigo mais perto pela mesma validação
 		"DamageRifter", userId, rifterId, amount --> tira vida do 1º Rifter da espécie (ex.: "Slimey")
+		"GetRewards", userId              --> JSON { storage (altar), ores (coletados) }
+		"AddReward", userId, ore, amount  --> põe minério no altar (como um drop)
+		"CollectAltar", userId            --> coleta o altar (mesma função do prompt)
+		"RollDrops", userId, times        --> sorteia N drops do Rift Mite sem guardar (confere as chances)
 		"GoToCollectors", userId          --> leva o personagem até o 1º Rifter coletor (testa o ímã)
 		"ClickCollector", userId, times   --> N cliques seguidos no 1º coletor, pela mesma validação
 		                                      do RifterClick; JSON { ok, reasons, boost, eps }
@@ -46,6 +50,8 @@ local EconomyService = require(Services.EconomyService)
 local ClickBoostService = require(Services.ClickBoostService)
 local UpgradeService = require(Services.UpgradeService)
 local CombatService = require(Services.CombatService)
+local DropService = require(Services.DropService)
+local EnemyConfig = require(game:GetService("ReplicatedStorage").Shared.Config.EnemyConfig)
 local PlotService = require(Services.PlotService)
 local RiftService = require(Services.RiftService)
 local ProfileTemplate = require(ServerScriptService.Server.Data.ProfileTemplate)
@@ -224,6 +230,34 @@ local commands: { [string]: (Player, ...any) -> any } = {
 			end
 		end
 		return "não achei"
+	end,
+	GetRewards = function(player)
+		local data = PlayerDataService:GetData(player)
+		assert(data, "dados não carregados")
+		return HttpService:JSONEncode({ storage = data.RewardStorage, ores = data.Ores })
+	end,
+	AddReward = function(player, ore, amount)
+		assert(typeof(ore) == "string" and typeof(amount) == "number", "ore string, amount número")
+		DropService:AddRewards(player, { [ore] = amount })
+		return "ok"
+	end,
+	CollectAltar = function(player)
+		return HttpService:JSONEncode(DropService:Collect(player) or {})
+	end,
+	RollDrops = function(_player, times)
+		assert(typeof(times) == "number" and times >= 1, "times deve ser número >= 1")
+		local totals: { [string]: number } = {}
+		local kills = { withDrop = 0 }
+		for _ = 1, times do
+			local drops = DropService:Roll(EnemyConfig.RiftMite)
+			if next(drops) then
+				kills.withDrop += 1
+			end
+			for ore, amount in drops do
+				totals[ore] = (totals[ore] or 0) + amount
+			end
+		end
+		return HttpService:JSONEncode({ times = times, withDrop = kills.withDrop, totals = totals })
 	end,
 	SetUnlock = function(player, key, value)
 		local data = PlayerDataService:GetData(player)

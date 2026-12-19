@@ -26,6 +26,8 @@ Remotes.Definitions = {
 	OrbSpawn = "S->C: { orbs = { { id, value, position, from? } }, instant: boolean? } orbes novos",
 	OrbUpdate = "S->C: { { id, value } } orbes que receberam valor somado (limite cheio)",
 	OrbClear = "S->C: apaga todos os orbes do cliente",
+	RewardState = "S->C: { [ore] = quantidade } guardada no altar do jogador",
+	RewardDrop = "S->C: { position, drops = { [ore] = n }, rare: boolean } drop de um inimigo",
 	UpgradeState = "S->C: { menu, upgrades = { [id] = { level, unlocked } }, ores }",
 	-- Cliente -> servidor
 	CollectOrbs = "C->S: { number } ids dos orbes puxados pelo ímã",

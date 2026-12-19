@@ -13,6 +13,7 @@ local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local EconomyConfig = require(Shared.Config.EconomyConfig)
+local OreConfig = require(Shared.Config.OreConfig)
 local NumberFormatter = require(Shared.Modules.NumberFormatter)
 local Remotes = require(Shared.Remotes)
 
@@ -72,6 +73,8 @@ end
 local energyLabel: TextLabel? = nil
 local rateLabel: TextLabel? = nil
 local energyScale: UIScale? = nil
+local counterFrame: Frame? = nil
+local oresLabel: TextLabel? = nil
 local shownEnergy = 0
 
 local function buildEnergyCounter()
@@ -86,6 +89,7 @@ local function buildEnergyCounter()
 	frame.AnchorPoint = Vector2.new(0.5, 0)
 	frame.Position = UDim2.new(0.5, 0, 0, 8)
 	frame.Size = UDim2.fromOffset(220, 58)
+	counterFrame = frame
 	frame.BackgroundColor3 = Color3.fromRGB(20, 24, 40)
 	frame.BackgroundTransparency = 0.25
 	frame.Parent = gui
@@ -120,6 +124,20 @@ local function buildEnergyCounter()
 	rate.Text = ""
 	rate.Parent = frame
 	rateLabel = rate
+
+	-- Minérios (só aparece quando o jogador tem algum)
+	local ores = Instance.new("TextLabel")
+	ores.Name = "Ores"
+	ores.BackgroundTransparency = 1
+	ores.Position = UDim2.fromOffset(10, 56)
+	ores.Size = UDim2.new(1, -20, 0, 16)
+	ores.Font = Enum.Font.FredokaOne
+	ores.TextScaled = true
+	ores.TextColor3 = Color3.fromRGB(230, 190, 150)
+	ores.Text = ""
+	ores.Visible = false
+	ores.Parent = frame
+	oresLabel = ores
 end
 
 function UIController:SetEnergy(energy: number, energyPerSecond: number)
@@ -138,7 +156,29 @@ function UIController:SetEnergy(energy: number, energyPerSecond: number)
 	shownEnergy = energy
 end
 
+function UIController:SetOres(ores: { [string]: number })
+	if counterFrame == nil then
+		buildEnergyCounter()
+	end
+	local parts = {}
+	for _, ore in OreConfig.Order do
+		local amount = ores[ore]
+		if typeof(amount) == "number" and amount > 0 then
+			table.insert(parts, `{NumberFormatter.format(amount)} {ore}`)
+		end
+	end
+	local label = oresLabel :: TextLabel
+	label.Text = table.concat(parts, " · ")
+	label.Visible = #parts > 0
+	(counterFrame :: Frame).Size = UDim2.fromOffset(220, if #parts > 0 then 78 else 58)
+end
+
 function UIController:Start()
+	Remotes.get("UpgradeState").OnClientEvent:Connect(function(state: any)
+		if typeof(state) == "table" and typeof(state.ores) == "table" then
+			self:SetOres(state.ores)
+		end
+	end)
 	Remotes.get("StateUpdate").OnClientEvent:Connect(function(state: any)
 		if typeof(state) == "table" and typeof(state.Energy) == "number" then
 			local eps = if typeof(state.EnergyPerSecond) == "number" then state.EnergyPerSecond else 0
