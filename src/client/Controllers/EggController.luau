@@ -1,65 +1,433 @@
 --!strict
 --[[
 	EggController
-	Por enquanto só mostra "You hatched <Rifter>!" na cor da raridade.
-	A cinemática da fenda Rift (D-056) entra na Etapa 11 e substitui isto.
+	Abertura de ovo com tema Rift (Etapa 11; D-056, D-066).
+
+	Uma fenda dimensional se abre atrás do ovo. Ela começa na raridade mais
+	comum e sobe uma raridade por vez até a do Rifter sorteado, com impact
+	frame em cada troca. Quanto mais alta a raridade, mais rápidas as trocas.
+	Depois a casca racha e o Rifter aparece com nome e raridade.
+
+	- Primeiro ovo (StarterEgg): versão no mundo. A câmera chega perto do ovo
+	  da ilha, a fenda abre atrás dele e o Rifter pula para fora e corre até o
+	  portal (plano 13 §3, passos 2 e 3).
+	- Outros ovos: versão na tela, rápida; toque para pular depois da revelação.
+	Os modelos são placeholders até a arte final (Etapa 15).
 ]]
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
+local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local CreatureConfig = require(Shared.Config.CreatureConfig)
 local RarityConfig = require(Shared.Config.RarityConfig)
 local Remotes = require(Shared.Remotes)
+local ImpactFrame = require(script.Parent.Parent.Modules.ImpactFrame)
 
 local EggController = {}
 
-local DISPLAY_TIME = 3
+local EGG_COLOR = Color3.fromRGB(255, 240, 200)
+local FIRST_STEP_TIME = 0.75 -- duração da primeira raridade
+local STEP_SPEEDUP = 0.72 -- cada troca seguinte dura 72% da anterior
 
-local label: TextLabel? = nil
+type HatchInfo = { eggId: string, rifterId: string, rarity: string, rarityRank: number }
 
-local function getLabel(): TextLabel
-	if label and label.Parent then
-		return label
-	end
-	local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
-	local gui = Instance.new("ScreenGui")
-	gui.Name = "HatchNotice"
-	gui.ResetOnSpawn = false
-	gui.IgnoreGuiInset = true
-	gui.Parent = playerGui
-	local newLabel = Instance.new("TextLabel")
-	newLabel.AnchorPoint = Vector2.new(0.5, 0.5)
-	newLabel.Position = UDim2.fromScale(0.5, 0.3)
-	newLabel.Size = UDim2.fromScale(0.6, 0.1)
-	newLabel.BackgroundTransparency = 1
-	newLabel.Font = Enum.Font.FredokaOne
-	newLabel.TextScaled = true
-	newLabel.TextStrokeTransparency = 0
-	newLabel.TextTransparency = 1
-	newLabel.TextStrokeColor3 = Color3.new(0, 0, 0)
-	newLabel.Parent = gui
-	label = newLabel
-	return newLabel
+local playing = false
+local queue: { HatchInfo } = {}
+
+local function rarityColor(rarity: string): Color3
+	return (RarityConfig.Colors :: any)[rarity] or Color3.new(1, 1, 1)
 end
 
-local function showHatch(info: { rifterId: string, rarity: string })
-	local def = CreatureConfig[info.rifterId]
-	local name = if def then def.DisplayName else info.rifterId
-	local text = getLabel()
-	text.Text = `You hatched {name}! ({info.rarity})`
-	text.TextColor3 = (RarityConfig.Colors :: any)[info.rarity] or Color3.new(1, 1, 1)
-	text.TextTransparency = 0
-	text.TextStrokeTransparency = 0
-	task.delay(DISPLAY_TIME, function()
-		TweenService:Create(text, TweenInfo.new(0.5), { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()
+-- Durações de cada degrau da fenda, do Common até a raridade sorteada.
+local function stepTimes(rank: number): { number }
+	local times = {}
+	local duration = FIRST_STEP_TIME
+	for _ = 1, math.max(rank, 1) do
+		table.insert(times, duration)
+		duration *= STEP_SPEEDUP
+	end
+	return times
+end
+
+local function tween(instance: Instance, time: number, goal: { [string]: any }, style: Enum.EasingStyle?): Tween
+	local t = TweenService:Create(instance, TweenInfo.new(time, style or Enum.EasingStyle.Quad), goal)
+	t:Play()
+	return t
+end
+
+local function placeholderRifter(rifterId: string): Part
+	local def = CreatureConfig[rifterId]
+	local part = Instance.new("Part")
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanQuery = false
+	part.Material = Enum.Material.SmoothPlastic
+	if def then
+		part.Shape = if def.Role == "Collector" then Enum.PartType.Ball else Enum.PartType.Block
+		part.Size = def.PlaceholderSize
+		part.Color = def.PlaceholderColor
+	else
+		part.Size = Vector3.new(3, 3, 3)
+	end
+	return part
+end
+
+local function displayName(rifterId: string): string
+	local def = CreatureConfig[rifterId]
+	return if def then def.DisplayName else rifterId
+end
+
+-- Texto grande no centro da tela (nome da raridade em cada troca, e a revelação)
+local screenGui: ScreenGui? = nil
+local function getScreen(): ScreenGui
+	if screenGui and screenGui.Parent then
+		return screenGui
+	end
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "EggHatch"
+	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = true
+	gui.DisplayOrder = 20
+	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	screenGui = gui
+	return gui
+end
+
+local function bigText(parent: Instance, text: string, color: Color3, y: number, height: number): TextLabel
+	local label = Instance.new("TextLabel")
+	label.BackgroundTransparency = 1
+	label.AnchorPoint = Vector2.new(0.5, 0.5)
+	label.Position = UDim2.fromScale(0.5, y)
+	label.Size = UDim2.fromScale(0.8, height)
+	label.Font = Enum.Font.FredokaOne
+	label.TextScaled = true
+	label.TextColor3 = color
+	label.TextStrokeTransparency = 0.1
+	label.Text = text
+	label.Parent = parent
+	local scale = Instance.new("UIScale")
+	scale.Parent = label
+	return label
+end
+
+local function popText(label: TextLabel)
+	local scale = label:FindFirstChildOfClass("UIScale") :: UIScale
+	scale.Scale = 1.5
+	tween(scale, 0.2, { Scale = 1 }, Enum.EasingStyle.Back)
+end
+
+-- Versão no mundo (primeiro ovo) -------------------------------------------
+
+local function findOwnEggSpot(): BasePart?
+	local index = Players.LocalPlayer:GetAttribute("PlotIndex")
+	local plots = Workspace:FindFirstChild("Plots")
+	local plot = plots and typeof(index) == "number" and plots:FindFirstChild("Plot_" .. index)
+	return plot and plot:FindFirstChild("EggSpot") :: BasePart?
+end
+
+local function findOwnPortal(): BasePart?
+	local index = Players.LocalPlayer:GetAttribute("PlotIndex")
+	local plots = Workspace:FindFirstChild("Plots")
+	local plot = plots and typeof(index) == "number" and plots:FindFirstChild("Plot_" .. index)
+	local portal = plot and plot:FindFirstChild("Portal")
+	return portal and portal:FindFirstChild("Gate", true) :: BasePart?
+end
+
+-- Esconde (só aqui) o ovo real da ilha durante a cena, porque o servidor já pôs o próximo.
+local function hideRealEgg(hidden: boolean)
+	local spot = findOwnEggSpot()
+	local plot = spot and spot.Parent
+	local egg = plot and plot:FindFirstChild("Egg")
+	if egg and egg:IsA("BasePart") then
+		egg.LocalTransparencyModifier = if hidden then 1 else 0
+		local prompt = egg:FindFirstChildOfClass("ProximityPrompt")
+		if prompt then
+			prompt.Enabled = not hidden
+		end
+	end
+end
+
+local function setControls(enabled: boolean)
+	pcall(function()
+		local playerScripts = Players.LocalPlayer:WaitForChild("PlayerScripts")
+		local module = require(playerScripts:WaitForChild("PlayerModule") :: ModuleScript) :: any
+		local controls = module:GetControls()
+		if enabled then
+			controls:Enable()
+		else
+			controls:Disable()
+		end
 	end)
 end
 
+local function playWorld(info: HatchInfo, spot: BasePart)
+	local camera = Workspace.CurrentCamera
+	local eggCFrame = spot.CFrame * CFrame.new(0, 3.5, 0)
+	local folder = Instance.new("Folder")
+	folder.Name = "HatchScene"
+	folder.Parent = Workspace
+
+	hideRealEgg(true)
+	setControls(false)
+	local egg = Instance.new("Part")
+	egg.Name = "SceneEgg"
+	egg.Shape = Enum.PartType.Ball
+	egg.Size = Vector3.new(5, 5, 5)
+	egg.Color = EGG_COLOR
+	egg.Material = Enum.Material.SmoothPlastic
+	egg.Anchored = true
+	egg.CanCollide = false
+	egg.CanQuery = false
+	egg.CFrame = eggCFrame
+	egg.Parent = folder
+
+	-- Câmera chega perto, olhando o ovo de frente (do lado do spawn)
+	local previousType = camera.CameraType
+	camera.CameraType = Enum.CameraType.Scriptable
+	local look = (camera.CFrame.Position - eggCFrame.Position) * Vector3.new(1, 0, 1)
+	local direction = if look.Magnitude > 0.1 then look.Unit else Vector3.new(0, 0, 1)
+	local cameraGoal = CFrame.lookAt(eggCFrame.Position + direction * 14 + Vector3.new(0, 3, 0), eggCFrame.Position)
+	tween(camera, 0.7, { CFrame = cameraGoal }, Enum.EasingStyle.Sine)
+	task.wait(0.8)
+
+	-- Fenda atrás do ovo (do ponto de vista da câmera)
+	local rift = Instance.new("Part")
+	rift.Name = "Rift"
+	rift.Material = Enum.Material.Neon
+	rift.Anchored = true
+	rift.CanCollide = false
+	rift.CanQuery = false
+	rift.Size = Vector3.new(0.4, 0.5, 0.3)
+	rift.CFrame = CFrame.lookAt(eggCFrame.Position - direction * 3, eggCFrame.Position)
+		* CFrame.Angles(0, 0, math.rad(12))
+	rift.Parent = folder
+
+	local gui = getScreen()
+	local ranks = RarityConfig.Order :: { string }
+	for step, duration in stepTimes(info.rarityRank) do
+		local rarity = ranks[step]
+		local color = rarityColor(rarity)
+		rift.Color = color
+		tween(rift, duration * 0.5, { Size = Vector3.new(1 + step * 0.6, 6 + step * 2.5, 0.3) }, Enum.EasingStyle.Back)
+		ImpactFrame.play(egg, "strong", color)
+		local label = bigText(gui, string.upper(rarity), color, 0.2, 0.08)
+		popText(label)
+		-- ovo treme
+		for _ = 1, 3 do
+			egg.CFrame = eggCFrame * CFrame.Angles(0, 0, math.rad(math.random(-10, 10)))
+			task.wait(duration / 4)
+		end
+		egg.CFrame = eggCFrame
+		task.wait(duration / 4)
+		label:Destroy()
+	end
+
+	-- Casca racha: ovo some, Rifter aparece
+	local color = rarityColor(info.rarity)
+	ImpactFrame.play(egg, "strong", color)
+	tween(egg, 0.15, { Size = Vector3.new(0.2, 0.2, 0.2) })
+	local rifter = placeholderRifter(info.rifterId)
+	local baseSize = rifter.Size
+	rifter.Size = baseSize * 0.2
+	rifter.CFrame = eggCFrame
+	rifter.Parent = folder
+	tween(rifter, 0.35, { Size = baseSize }, Enum.EasingStyle.Back)
+	tween(rift, 0.6, { Size = Vector3.new(0.2, 0.2, 0.2) })
+	local nameLabel = bigText(gui, `{displayName(info.rifterId)}!`, color, 0.2, 0.1)
+	local rarityLabel = bigText(gui, info.rarity, color, 0.29, 0.05)
+	popText(nameLabel)
+	task.wait(1.6)
+
+	-- O Rifter pula até o portal e entra (ele vive na dimensão, D-044)
+	local portal = findOwnPortal()
+	if portal then
+		local from = rifter.Position
+		local to = Vector3.new(portal.Position.X, from.Y, portal.Position.Z)
+		local start = os.clock()
+		local travel = math.clamp((to - from).Magnitude / 22, 1, 2.5)
+		tween(camera, travel, {
+			CFrame = CFrame.lookAt(camera.CFrame.Position + Vector3.new(0, 4, 0), (from + to) / 2),
+		}, Enum.EasingStyle.Sine)
+		while os.clock() - start < travel do
+			local alpha = (os.clock() - start) / travel
+			local hop = math.abs(math.sin(alpha * math.pi * 5)) * 2.5
+			local position = from:Lerp(to, alpha) + Vector3.new(0, hop, 0)
+			rifter.CFrame = CFrame.lookAt(position, to + Vector3.new(0, hop, 0))
+			RunService.RenderStepped:Wait()
+		end
+		ImpactFrame.play(rifter, "light")
+		tween(rifter, 0.2, { Size = baseSize * 0.1 })
+		task.wait(0.25)
+	end
+
+	nameLabel:Destroy()
+	rarityLabel:Destroy()
+	folder:Destroy()
+	camera.CameraType = previousType
+	hideRealEgg(false)
+	setControls(true)
+end
+
+-- Versão na tela (ovos seguintes) ------------------------------------------
+
+local function playScreen(info: HatchInfo)
+	local gui = getScreen()
+	local backdrop = Instance.new("TextButton")
+	backdrop.Name = "Backdrop"
+	backdrop.Size = UDim2.fromScale(1, 1)
+	backdrop.BackgroundColor3 = Color3.new(0, 0, 0)
+	backdrop.BackgroundTransparency = 1
+	backdrop.AutoButtonColor = false
+	backdrop.Text = ""
+	backdrop.Parent = gui
+	tween(backdrop, 0.25, { BackgroundTransparency = 0.35 })
+
+	-- Fenda (faixa de luz inclinada atrás do ovo)
+	local rift = Instance.new("Frame")
+	rift.Name = "Rift"
+	rift.AnchorPoint = Vector2.new(0.5, 0.5)
+	rift.Position = UDim2.fromScale(0.5, 0.5)
+	rift.Size = UDim2.fromOffset(6, 20)
+	rift.Rotation = 12
+	rift.BorderSizePixel = 0
+	rift.Parent = backdrop
+	local riftCorner = Instance.new("UICorner")
+	riftCorner.CornerRadius = UDim.new(1, 0)
+	riftCorner.Parent = rift
+	local gradient = Instance.new("UIGradient")
+	gradient.Rotation = 90
+	gradient.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.5, 0),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	gradient.Parent = rift
+
+	-- Ovo (placeholder em 2D: oval claro)
+	local egg = Instance.new("Frame")
+	egg.Name = "Egg"
+	egg.AnchorPoint = Vector2.new(0.5, 0.5)
+	egg.Position = UDim2.fromScale(0.5, 0.52)
+	egg.Size = UDim2.fromOffset(120, 150)
+	egg.BackgroundColor3 = EGG_COLOR
+	egg.BorderSizePixel = 0
+	egg.Parent = backdrop
+	local eggCorner = Instance.new("UICorner")
+	eggCorner.CornerRadius = UDim.new(0.5, 0)
+	eggCorner.Parent = egg
+	local eggScale = Instance.new("UIScale")
+	eggScale.Parent = egg
+	eggScale.Scale = 0.2
+	tween(eggScale, 0.3, { Scale = 1 }, Enum.EasingStyle.Back)
+	task.wait(0.35)
+
+	local ranks = RarityConfig.Order :: { string }
+	for step, duration in stepTimes(info.rarityRank) do
+		local rarity = ranks[step]
+		local color = rarityColor(rarity)
+		rift.BackgroundColor3 = color
+		tween(rift, duration * 0.5, { Size = UDim2.fromOffset(18 + step * 10, 160 + step * 70) }, Enum.EasingStyle.Back)
+		ImpactFrame.play(nil, "strong", color)
+		local label = bigText(backdrop, string.upper(rarity), color, 0.18, 0.08)
+		popText(label)
+		for _ = 1, 3 do
+			egg.Rotation = math.random(-12, 12)
+			task.wait(duration / 4)
+		end
+		egg.Rotation = 0
+		task.wait(duration / 4)
+		label:Destroy()
+	end
+
+	-- Revelação
+	local color = rarityColor(info.rarity)
+	ImpactFrame.play(nil, "strong", color)
+	tween(eggScale, 0.15, { Scale = 0 })
+	local reveal = Instance.new("Frame")
+	reveal.AnchorPoint = Vector2.new(0.5, 0.5)
+	reveal.Position = UDim2.fromScale(0.5, 0.52)
+	reveal.Size = UDim2.fromOffset(150, 150)
+	local def = CreatureConfig[info.rifterId]
+	reveal.BackgroundColor3 = if def then def.PlaceholderColor else color
+	reveal.BorderSizePixel = 0
+	reveal.Parent = backdrop
+	local revealCorner = Instance.new("UICorner")
+	revealCorner.CornerRadius = if def and def.Role == "Collector" then UDim.new(0.5, 0) else UDim.new(0, 18)
+	revealCorner.Parent = reveal
+	local revealScale = Instance.new("UIScale")
+	revealScale.Scale = 0.2
+	revealScale.Parent = reveal
+	tween(revealScale, 0.35, { Scale = 1 }, Enum.EasingStyle.Back)
+	local nameLabel = bigText(backdrop, `{displayName(info.rifterId)}!`, color, 0.18, 0.1)
+	bigText(backdrop, info.rarity, color, 0.27, 0.05)
+	bigText(backdrop, "Tap to continue", Color3.fromRGB(220, 220, 230), 0.82, 0.04)
+	popText(nameLabel)
+
+	-- Fecha com toque ou sozinho
+	local closed = false
+	backdrop.Activated:Connect(function()
+		closed = true
+	end)
+	local start = os.clock()
+	while not closed and os.clock() - start < 3 do
+		task.wait(0.05)
+	end
+	tween(backdrop, 0.2, { BackgroundTransparency = 1 })
+	backdrop:Destroy()
+end
+
+local function play(info: HatchInfo)
+	local spot = if info.eggId == "StarterEgg" then findOwnEggSpot() else nil
+	local ok, err = pcall(function()
+		if spot then
+			playWorld(info, spot)
+		else
+			playScreen(info)
+		end
+	end)
+	if not ok then
+		warn(`[EggController] abertura falhou: {err}`)
+		local camera = Workspace.CurrentCamera
+		camera.CameraType = Enum.CameraType.Custom
+		hideRealEgg(false)
+		setControls(true)
+		local scene = Workspace:FindFirstChild("HatchScene")
+		if scene then
+			scene:Destroy()
+		end
+	end
+end
+
+function EggController:IsPlaying(): boolean
+	return playing
+end
+
 function EggController:Start()
-	Remotes.get("EggHatched").OnClientEvent:Connect(showHatch)
+	Remotes.get("EggHatched").OnClientEvent:Connect(function(payload: any)
+		if typeof(payload) ~= "table" or typeof(payload.rifterId) ~= "string" then
+			return
+		end
+		table.insert(queue, {
+			eggId = tostring(payload.eggId),
+			rifterId = payload.rifterId,
+			rarity = tostring(payload.rarity),
+			rarityRank = if typeof(payload.rarityRank) == "number" then payload.rarityRank else 1,
+		})
+		if playing then
+			return
+		end
+		playing = true
+		task.spawn(function()
+			while #queue > 0 do
+				play(table.remove(queue, 1) :: HatchInfo)
+			end
+			playing = false
+		end)
+	end)
 end
 
 return EggController

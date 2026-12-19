@@ -25,6 +25,8 @@
 		"AddReward", userId, ore, amount  --> põe minério no altar (como um drop)
 		"CollectAltar", userId            --> coleta o altar (mesma função do prompt)
 		"RollDrops", userId, times        --> sorteia N drops do Rift Mite sem guardar (confere as chances)
+		"PreviewHatch", userId, rifterId, rarity, eggId --> só a animação de abertura no cliente
+		                                      (não muda o perfil), ex.: "Ember", "Secret", "FighterEgg"
 		"BurstInfo", userId               --> JSON { instability, eventActive, multiplier, buffLeft, eps }
 		"AddInstability", userId, amount  --> soma % na barra (100 = começa o Energy Burst)
 		"StartBurst", userId              --> começa um Energy Burst agora
@@ -264,6 +266,16 @@ local commands: { [string]: (Player, ...any) -> any } = {
 			end
 		end
 		return HttpService:JSONEncode({ times = times, withDrop = kills.withDrop, totals = totals })
+	end,
+	PreviewHatch = function(player, rifterId, rarity, eggId)
+		local RarityConfig = require(game:GetService("ReplicatedStorage").Shared.Config.RarityConfig)
+		game:GetService("ReplicatedStorage").Remotes.EggHatched:FireClient(player, {
+			eggId = eggId or "FighterEgg",
+			rifterId = rifterId,
+			rarity = rarity,
+			rarityRank = RarityConfig.rank(rarity),
+		})
+		return "ok"
 	end,
 	BurstInfo = function(player)
 		local info = EventService:GetInfo(player) :: any

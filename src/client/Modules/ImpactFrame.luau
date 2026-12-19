@@ -3,7 +3,8 @@
 	ImpactFrame — impact frames dos momentos de destaque (D-066, doc 05):
 	flash de alto contraste, silhueta, pausa curta (2–4 frames) e câmera tremendo.
 
-		ImpactFrame.play(target: Model?, strength: "light" | "strong")
+		ImpactFrame.play(target: Instance?, strength: "light" | "strong", color: Color3?)
+		-- color: cor do flash da tela (padrão branco), ex.: cor da raridade
 
 	light  — silhueta branca no alvo por ~2 frames e tremida pequena (golpe final dos Rifters).
 	strong — tela pisca, silhueta preta com contorno branco por ~4 frames e tremida maior
@@ -64,7 +65,7 @@ local function shake(amount: number, duration: number)
 	end)
 end
 
-local function silhouette(target: Model, fill: Color3, outline: Color3, frames: number)
+local function silhouette(target: Instance, fill: Color3, outline: Color3, frames: number)
 	local highlight = Instance.new("Highlight")
 	highlight.FillColor = fill
 	highlight.FillTransparency = 0
@@ -78,9 +79,10 @@ local function silhouette(target: Model, fill: Color3, outline: Color3, frames: 
 	end)
 end
 
-function ImpactFrame.play(target: Model?, strength: "light" | "strong")
+function ImpactFrame.play(target: Instance?, strength: "light" | "strong", color: Color3?)
 	if strength == "strong" then
 		local flash = getFlash()
+		flash.BackgroundColor3 = color or Color3.new(1, 1, 1)
 		flash.BackgroundTransparency = 0.35
 		TweenService:Create(flash, TweenInfo.new(0.15), { BackgroundTransparency = 1 }):Play()
 		if target and target.Parent then
