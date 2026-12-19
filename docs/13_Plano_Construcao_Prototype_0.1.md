@@ -74,7 +74,7 @@ Ordem ajustada em relação à v1: como os orbes agora só existem na dimensão,
 | 12 | HUD e HUD Rifters | UI mínima que cresce com o progresso; ViewportFrame com modelo e status base |
 | 13 | Tutorial | roteiro da seção 3, salvo no perfil |
 | 14 | Offline | 1% da produção, sem limite de tempo (D-063) |
-| 15 | Arte da primeira impressão | Slimey, Ember, ovo e ilha do jogador em cel shading + studs (Blender, rig) |
+| 15 | Arte da primeira impressão | Slimey, Ember, ovo e ilha do jogador em cel shading (Blender, rig) |
 | 16 | Teste de jogo | 15 min com o roteiro; 3 perguntas do critério de sucesso |
 
 ## 6. Números iniciais (ILUSTRATIVOS)

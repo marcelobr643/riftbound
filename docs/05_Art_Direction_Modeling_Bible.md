@@ -19,7 +19,7 @@ Recomendo testar as três no Slimey e no inimigo do 0.1 antes de decidir. Decis�
 - Referências visuais vêm do Arthur (`docs/referencias/`).
 - Rifters: sempre no **Blender**, sempre com **rig** (armature), animações feitas no rig e importadas; nada de mover partes por código.
 - Mapas: Blender + peças do Studio.
-- Estilo: **cel shading + studs**. Proposta técnica: cores chapadas com 2–3 tons pintados na textura, contorno preto por inverted hull, e a textura de studs do Roblox aplicada como camada (decal/normal) nas superfícies grandes de mapa e em detalhes das criaturas. Testar no Slimey primeiro.
+- Estilo: **cel shading** (D-069). Cores chapadas com 2–3 tons pintados na textura e contorno escuro por inverted hull. Formas geométricas suaves e adequadas a cada criatura.
 - Blender 5.3 instalado no PC do Arthur.
 
 ## 1.2 Impact frames [DEFINIDO, D-066]

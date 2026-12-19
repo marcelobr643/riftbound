@@ -50,7 +50,7 @@
 | ~~D-039~~ | (substituída por D-045) Drops do 0.1: moeda (paga upgrades) e gema (mais rara, uso a definir) | V-06, Arthur | 2026-12-18 |
 | D-040 | Hub é uma ilha; Verdant Rift é verde e mágica | V-07, Arthur | 2026-12-18 |
 | D-041 | Billboard de drops agrupado por tipo com total; Stability Core aumenta a janela de timing; altar de coleta ao lado do portal, portal só para entrar | V-08, Arthur | 2026-12-18 |
-| D-042 | Pipeline de arte: referências do Arthur; Rifters no Blender, sempre com rig e animação por rig; mapas em Blender + Studio; estilo cel shading com studs | Arthur | 2026-12-18 |
+| D-042 | Pipeline de arte: referências do Arthur; Rifters no Blender, sempre com rig e animação por rig; mapas em Blender + Studio; estilo cel shading (ver D-069) | Arthur | 2026-12-18 |
 | D-043 | Inimigos, barra de instabilidade e Energy Burst só surgem depois que o jogador compra o primeiro Rifter lutador. O primeiro lutador é mais forte que os inimigos iniciais | V-09/V-14, Arthur | 2026-12-18 |
 | D-044 | Rifters ficam só nas dimensões (não seguem o jogador no hub). Orbes surgem ao redor do Rifter que gera energia. Substitui a parte visual de D-013 e o pilar 4 do briefing | V-10, Arthur | 2026-12-18 |
 | D-045 | Energy é a moeda principal (paga upgrades). Drops dos inimigos: cobre, ferro, ouro, diamante, rubi, nessa ordem de raridade. Substitui D-039 | V-11, Arthur | 2026-12-18 |
@@ -76,6 +76,8 @@
 | D-065 | O jogo é feito em inglês (textos e UI); tradução fica para depois | Arthur | 2026-12-19 |
 | D-066 | Regra permanente: sempre considerar impact frames em momentos de destaque (abertura de ovo, Energy Burst, golpes fortes, drops raros) | Arthur | 2026-12-19 |
 | D-067 | Dimensões são lugares fechados com ambientação própria (céu próprio, ou paredes e teto), sem ver as dimensões dos outros. Aplicar na etapa de arte; greybox atual é só para lógica | Arthur | 2026-12-19 |
+| D-068 | Modelos dos Rifters em ReplicatedStorage.RifterArt; animações publicadas no grupo e tocadas pelo rig no cliente | Arthur (aprovou subir) | 2026-12-19 |
+| D-069 | Estilo visual só cel shading: sem studs (nem textura nem relevo). Formas geométricas adequadas a cada criatura | Arthur | 2026-12-19 |
 
 ### A.2 Questões abertas (precisam da aprovação do Arthur)
 | ID | Questão | Recomendação do Claude | Bloqueia | Status |
