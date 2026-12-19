@@ -23,7 +23,7 @@ export type Ambience = {
 }
 
 local AmbienceConfig: { [string]: Ambience } = {
-	-- Ilhas e hub (céu aberto, dia)
+	-- Ilhas e hub: o cliente usa o Lighting que o place já tem; este é só o reserva
 	Overworld = {
 		ClockTime = 14,
 		Ambient = Color3.fromRGB(110, 110, 120),

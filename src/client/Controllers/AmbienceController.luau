@@ -66,10 +66,30 @@ local function apply(preset: AmbienceConfig.Ambience)
 	setSky(preset.Sky)
 end
 
+-- Clima da ilha = o que o place já tem (não sobrescreve o Lighting do mapa).
+local overworld: AmbienceConfig.Ambience? = nil
+
+local function snapshot(): AmbienceConfig.Ambience
+	local atmosphere = getAtmosphere()
+	return {
+		ClockTime = Lighting.ClockTime,
+		Ambient = Lighting.Ambient,
+		OutdoorAmbient = Lighting.OutdoorAmbient,
+		Brightness = Lighting.Brightness,
+		FogColor = Lighting.FogColor,
+		FogStart = Lighting.FogStart,
+		FogEnd = Lighting.FogEnd,
+		AtmosphereDensity = atmosphere.Density,
+		AtmosphereColor = atmosphere.Color,
+		AtmosphereDecay = atmosphere.Decay,
+		Sky = nil,
+	}
+end
+
 local function refresh()
 	local inRift = Players.LocalPlayer:GetAttribute("InRift")
 	local inside = typeof(inRift) == "number" and inRift > 0
-	apply(if inside then AmbienceConfig.VerdantRift else AmbienceConfig.Overworld)
+	apply(if inside then AmbienceConfig.VerdantRift else (overworld or AmbienceConfig.Overworld))
 end
 
 function AmbienceController:Start()
@@ -78,6 +98,7 @@ function AmbienceController:Start()
 			table.insert(originalSkies, child)
 		end
 	end
+	overworld = snapshot()
 	Players.LocalPlayer:GetAttributeChangedSignal("InRift"):Connect(refresh)
 	refresh()
 end
