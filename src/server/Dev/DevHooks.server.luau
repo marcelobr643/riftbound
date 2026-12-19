@@ -282,7 +282,7 @@ local commands: { [string]: (Player, ...any) -> any } = {
 		assert(typeof(offset) == "number", "offset deve ser número")
 		local event = EventService:GetActiveEvent(player)
 		if event == nil then
-			return { grade = nil, reason = "NoEvent" }
+			return HttpService:JSONEncode({ reason = "NoEvent" })
 		end
 		local tapAt = event.perfectAt + offset
 		local wait = tapAt - workspace:GetServerTimeNow()
@@ -290,7 +290,7 @@ local commands: { [string]: (Player, ...any) -> any } = {
 			task.wait(wait)
 		end
 		local grade, reason = EventService:Submit(player, event.id, workspace:GetServerTimeNow())
-		return { grade = grade, reason = reason }
+		return HttpService:JSONEncode({ grade = grade, reason = reason, info = EventService:GetInfo(player) })
 	end,
 	SetUnlock = function(player, key, value)
 		local data = PlayerDataService:GetData(player)

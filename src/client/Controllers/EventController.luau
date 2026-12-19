@@ -46,7 +46,6 @@ type Event = {
 	goodWindow: number,
 }
 
-local gui: ScreenGui? = nil
 local barFrame: Frame? = nil
 local barFill: Frame? = nil
 local barLabel: TextLabel? = nil
@@ -91,7 +90,6 @@ local function build()
 	screen.DisplayOrder = 8
 	screen.IgnoreGuiInset = true
 	screen.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
-	gui = screen
 
 	-- Barra de instabilidade
 	local frame = Instance.new("Frame")
@@ -299,7 +297,10 @@ function EventController:Start()
 		overlayButton.Visible = false
 		buffEndsAt = if typeof(payload.endsAt) == "number" then payload.endsAt else 0
 		buffMultiplier = if typeof(payload.multiplier) == "number" then payload.multiplier else 1
-		showResult(tostring(payload.grade), buffMultiplier)
+		showResult(
+			tostring(payload.grade),
+			if typeof(payload.gradeMultiplier) == "number" then payload.gradeMultiplier else buffMultiplier
+		)
 	end)
 
 	local overlayButton = overlay :: TextButton

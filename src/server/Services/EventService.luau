@@ -160,8 +160,12 @@ local function finish(player: Player, state: State, grade: string)
 	state.event = nil
 	state.instability = 0
 	local multiplier = (BurstConfig.Multipliers :: any)[grade] or 1
-	state.multiplier = multiplier
-	state.buffEndsAt = if multiplier > 1 then now() + BurstConfig.BuffDuration else 0
+	-- Um resultado pior não apaga um buff melhor que ainda está ativo
+	local keepActive = now() < state.buffEndsAt and state.multiplier > multiplier
+	if not keepActive then
+		state.multiplier = multiplier
+		state.buffEndsAt = if multiplier > 1 then now() + BurstConfig.BuffDuration else 0
+	end
 
 	local data = PlayerDataService:GetData(player)
 	if data and not data.Unlocks.EnergyBurst then
@@ -171,7 +175,8 @@ local function finish(player: Player, state: State, grade: string)
 	Remotes.get("EventResult"):FireClient(player, {
 		id = event.id,
 		grade = grade,
-		multiplier = multiplier,
+		gradeMultiplier = multiplier, -- o que este Burst deu
+		multiplier = if now() < state.buffEndsAt then state.multiplier else 1, -- buff ativo
 		endsAt = state.buffEndsAt,
 	})
 	pushState(player, true)
