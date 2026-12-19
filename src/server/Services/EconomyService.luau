@@ -42,7 +42,13 @@ local EconomyService = {
 	LoadOrder = 30,
 }
 
-local EPSILON = 1e-6
+-- Folga ao comparar PendingEnergy com a soma dos orbes (erro de ponto flutuante).
+local EPSILON = 0.01
+
+-- Saldo com no máximo 2 casas, para não mostrar erro de ponto flutuante.
+local function roundEnergy(value: number): number
+	return math.floor(value * 100 + 0.5) / 100
+end
 
 local random = Random.new()
 local ledgers: { [Player]: OrbLedger.OrbLedger } = {}
@@ -103,11 +109,14 @@ function EconomyService:GetEnergyPerSecond(player: Player): number
 end
 
 -- Ponto aleatório no chão em volta do Rifter. Retorna (posição do orbe, centro do Rifter).
-local function orbPosition(model: Model): (Vector3, Vector3)
+-- O raio cresce com a quantidade de orbes, para 150 não ficarem amontoados.
+local function orbPosition(model: Model, orbCount: number): (Vector3, Vector3)
+	local fill = math.clamp(orbCount / EconomyConfig.MaxVisibleOrbs, 0, 1)
+	local maxRadius = EconomyConfig.OrbSpawnRadiusMax + EconomyConfig.OrbSpawnRadiusGrowth * fill
 	local cframe, size = model:GetBoundingBox()
 	local center = cframe.Position
 	local angle = random:NextNumber(0, math.pi * 2)
-	local radius = random:NextNumber(EconomyConfig.OrbSpawnRadiusMin, EconomyConfig.OrbSpawnRadiusMax)
+	local radius = random:NextNumber(EconomyConfig.OrbSpawnRadiusMin, maxRadius)
 	local groundY = center.Y - size.Y / 2
 	local position = Vector3.new(
 		center.X + math.cos(angle) * radius,
@@ -130,7 +139,7 @@ end
 
 local function addToLedger(batch: Batch, ledger: OrbLedger.OrbLedger, value: number, model: Model)
 	local uid = model:GetAttribute("Uid")
-	local position, center = orbPosition(model)
+	local position, center = orbPosition(model, ledger:count())
 	local orb, isNew = ledger:add(value, if typeof(uid) == "string" then uid else model.Name, position)
 	if isNew then
 		table.insert(batch.spawned, toPayload(orb, center))
@@ -221,7 +230,12 @@ function EconomyService:GetOrbInfo(player: Player): { count: number, total: numb
 	if data == nil or ledger == nil then
 		return nil
 	end
-	return { count = ledger:count(), total = ledger:total(), pending = data.PendingEnergy, energy = data.Energy }
+	return {
+		count = ledger:count(),
+		total = roundEnergy(ledger:total()),
+		pending = roundEnergy(data.PendingEnergy),
+		energy = data.Energy,
+	}
 end
 
 local function pushState(player: Player, force: boolean)
@@ -275,7 +289,7 @@ local function onCollect(player: Player, ids: any)
 	end
 
 	if gained > 0 then
-		data.Energy += gained
+		data.Energy = roundEnergy(data.Energy + gained)
 		data.PendingEnergy = math.max(data.PendingEnergy - gained, 0)
 		pushState(player, true)
 	end

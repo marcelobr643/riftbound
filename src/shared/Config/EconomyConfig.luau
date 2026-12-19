@@ -18,7 +18,8 @@ return {
 
 	-- Onde o orbe cai em volta do Rifter (studs)
 	OrbSpawnRadiusMin = 3,
-	OrbSpawnRadiusMax = 9,
+	OrbSpawnRadiusMax = 9, -- com poucos orbes
+	OrbSpawnRadiusGrowth = 7, -- raio extra com 150 orbes (até 16 studs)
 	OrbHeight = 1.5, -- acima do chão
 
 	-- Visual (cliente). Mesmo tamanho para todos os orbes (D-034)

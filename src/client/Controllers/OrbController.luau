@@ -10,6 +10,8 @@
 	  puxado até ele com a curva do TweenService e some ao chegar. Os ids vão
 	  em lote para o servidor (CollectOrbs).
 	- Um único loop move todos os orbes com Workspace:BulkMoveTo (leve com 150).
+	- Os orbes só aparecem com o jogador dentro da própria dimensão (InRift igual
+	  a PlotIndex); fora dela ficam guardados, sem desenhar nada.
 ]]
 
 local Players = game:GetService("Players")
@@ -47,15 +49,26 @@ local orbs: { [number]: OrbState } = {}
 local pendingIds: { number } = {}
 local folder: Folder? = nil
 
+local function isInOwnRift(): boolean
+	local player = Players.LocalPlayer
+	local inRift = player:GetAttribute("InRift")
+	local plotIndex = player:GetAttribute("PlotIndex")
+	return typeof(inRift) == "number" and inRift > 0 and inRift == plotIndex
+end
+
 local function getFolder(): Folder
-	if folder and folder.Parent then
+	if folder then
 		return folder
 	end
 	local newFolder = Instance.new("Folder")
 	newFolder.Name = "ClientOrbs"
-	newFolder.Parent = Workspace
+	newFolder.Parent = if isInOwnRift() then Workspace else nil
 	folder = newFolder
 	return newFolder
+end
+
+local function updateVisibility()
+	getFolder().Parent = if isInOwnRift() then Workspace else nil
 end
 
 local function createPart(position: Vector3): BasePart
@@ -118,6 +131,9 @@ local parts: { BasePart } = {}
 local cframes: { CFrame } = {}
 
 local function step()
+	if getFolder().Parent == nil then
+		return -- fora da própria dimensão: nada para mover nem coletar
+	end
 	local now = os.clock()
 	local root = getRoot()
 	local rootPosition = root and root.Position
@@ -208,6 +224,11 @@ function OrbController:Start()
 		end
 		table.clear(pendingIds)
 	end)
+
+	local player = Players.LocalPlayer
+	player:GetAttributeChangedSignal("InRift"):Connect(updateVisibility)
+	player:GetAttributeChangedSignal("PlotIndex"):Connect(updateVisibility)
+	updateVisibility()
 
 	RunService.Heartbeat:Connect(step)
 	task.spawn(function()
