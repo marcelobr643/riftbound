@@ -45,7 +45,7 @@ EggService        compra/abre ovo, decide Rifter ─► EggHatchController (cine
 CreatureService   Rifters na dimensão, HP, morte/respawn 30 s
 EconomyService    tick 1x/s: Energy → orbes ───► OrbController (até 150, ímã com Tween)
                                ◄──────────────  CollectOrbs(ids)        [distância + rate limit]
-ClickBoostService              ◄──────────────  RifterClick(rifterId)   [máx. ~10/s, teto +100%]
+ClickBoostService              ◄──────────────  RifterClick(rifterId)   [qualquer jogador; máx. ~10/s, teto +100%]
 UpgradeService                 ◄──────────────  UpgradeRequest(id)
 CombatService     inimigos, dano, soco ◄───────  PunchRequest(enemyId)   [alcance + cooldown]
   drop → RewardStorage ───────────────────────► AltarBillboard (por tipo + total)
@@ -73,7 +73,7 @@ Ordem ajustada em relação à v1: como os orbes agora só existem na dimensão,
 | 11 | Abertura Rift | cinemática com escalada de raridade e impact frames; versão no mundo para o ovo 1 |
 | 12 | HUD e HUD Rifters | UI mínima que cresce com o progresso; ViewportFrame com modelo e status base |
 | 13 | Tutorial | roteiro da seção 3, salvo no perfil |
-| 14 | Offline | depende de Q-09 |
+| 14 | Offline | 1% da produção, sem limite de tempo (D-063) |
 | 15 | Arte da primeira impressão | Slimey, Ember, ovo e ilha do jogador em cel shading + studs (Blender, rig) |
 | 16 | Teste de jogo | 15 min com o roteiro; 3 perguntas do critério de sucesso |
 
@@ -85,11 +85,8 @@ Ordem ajustada em relação à v1: como os orbes agora só existem na dimensão,
 - Upgrades: ganho ×1.15 por nível, custo ×1.45 por nível; tabela de retorno antes da Etapa 7.
 
 ## 7. Pontos em aberto
-- 🧠 **Arte no 0.1:** a primeira impressão pede Slimey, ovo e ilha bonitos (D-033). Proposta: esses três (mais o Ember) já com modelo final no 0.1 (Etapa 15); o resto em greybox.
-- 🧠 **Raridades:** a abertura cita "secreto". Lista proposta: Common, Rare, Epic, Legendary, Secret (Q-01 ainda aberta).
-- **Verdant Rift por jogador:** cada portal leva a uma cópia da área só daquele jogador (6 cópias no place). Visitantes podem entrar na dimensão de outro jogador?
-- **Inimigos atacam quem:** Rifters e jogador, ou só Rifters?
-- 🧠 Q-09: limite e eficiência do ganho offline (sugestão: 8 h a 50%).
+- Decididos em 2026-12-19: arte final de Slimey, Ember, ovo e ilha no 0.1 (D-059); raridades provisórias (D-060); visitantes entram na dimensão alheia e podem clicar nos Rifters de outros (D-061); inimigos atacam só Rifters (D-062); offline 1% sem limite (D-063).
+- 🧠 Nomes temáticos de raridade (V-24).
 
 ## 8. Riscos
 | Risco | Mitigação |

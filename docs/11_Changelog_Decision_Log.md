@@ -67,6 +67,11 @@
 | D-056 | Abertura de ovo com tema Rift: a fenda começa na raridade mais comum e sobe, com impact frame a cada troca, até a raridade sorteada; trocas aceleram quanto mais alta a raridade | V-21, Arthur | 2026-12-19 |
 | D-057 | 6 jogadores por servidor; cada ilha tem portal e altar próprios; ilha central só conecta as ilhas por enquanto | V-22, Arthur | 2026-12-19 |
 | D-058 | Clique em Rifter: +5% de velocidade por clique, teto +100%, decai com o tempo; validado no servidor | V-23, Arthur | 2026-12-19 |
+| D-059 | Slimey, Ember, ovo e a ilha do jogador ganham modelo final já no 0.1; o resto em greybox | Arthur | 2026-12-19 |
+| D-060 | Raridades provisórias: Common, Rare, Epic, Legendary, Secret (nomes temáticos em discussão, V-24) | Arthur | 2026-12-19 |
+| D-061 | Visitantes podem entrar na dimensão de outro jogador e ajudar clicando; o clique em Rifters vale para qualquer jogador (validado no servidor) | Arthur | 2026-12-19 |
+| D-062 | Inimigos atacam apenas Rifters | Arthur | 2026-12-19 |
+| D-063 | Ganho offline: 1% da produção, sem limite de tempo (fecha Q-09) | Arthur | 2026-12-19 |
 
 ### A.2 Questões abertas (precisam da aprovação do Arthur)
 | ID | Questão | Recomendação do Claude | Bloqueia | Status |
@@ -79,7 +84,7 @@
 | Q-06 | Slots de equipe: vêm do nível do jogador (nível 5 = 2º slot), do upgrade Rift Capacity, ou dos dois? | Nível libera o slot, Rift Capacity aumenta o máximo além disso. | Fase 2 | ABERTO |
 | Q-07 | Como o jogador ganha nível de conta (XP de quê)? Essence é XP de Rifter. | XP de conta por inimigos derrotados e stages concluídos. | Fase 2 | ABERTO |
 | Q-08 | Summon: moeda, custo e probabilidades por raridade. | Energy no início; probabilidades definidas na Fase 2. | Fase 2 | ABERTO |
-| Q-09 | Ganho offline: limite de horas e eficiência. | 8 h a 50%. | P-14 | ABERTO |
+| Q-09 | Ganho offline: limite de horas e eficiência. | 8 h a 50%. | P-14 | DECIDIDO (D-063) |
 | Q-10 | Dimensão no mesmo place ou place separado? | Mesmo place no 0.1. | P-05 | DECIDIDO (D-014) |
 | Q-11 | Técnica de cel shading. | Testar 3 técnicas no Slimey antes da Fase 3. | Fase 3 | ABERTO |
 | Q-12 | Persistência: ProfileStore ou wrapper próprio de DataStore? | ProfileStore. | P-03 | DECIDIDO (D-015) |
@@ -134,6 +139,7 @@ Aprovado por: Arthur
 
 ## [docs 0.1] — 2026-12-17
 ### Adicionado
+- 2026-12-19: D-059 a D-063.
 - 2026-12-19: D-056 a D-058 (rodada 5); plano 13 v2.
 - 2026-12-18: D-051 a D-055 (rodada 4); ideias de abertura de ovo.
 - 2026-12-18: D-048 a D-050 (rodada 3); referências de ovos.

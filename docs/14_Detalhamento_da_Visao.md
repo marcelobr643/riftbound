@@ -92,6 +92,11 @@ Outras respostas da rodada 4:
 | V-22 | 🧠 Ilhas: quantos jogadores por servidor (define quantas ilhas)? Cada ilha tem o próprio portal e altar de coleta? O que existe na ilha central? | 6 jogadores por servidor. Cada ilha tem o próprio altar e portal. A ilha central só conecta as ilhas para visitar outros jogadores; conteúdo lá fica para o futuro. |
 | V-23 | **Clique nos Rifters vs. pilar "não é simulador de cliques":** recomendação: cada clique dá um pouco de velocidade que decai sozinha, com teto (ex.: até +100%), validado no servidor contra autoclicker. Assim ajuda quem é ativo sem virar obrigação. Aprova? | Sim: +5% por clique, teto de +100%, decai com o tempo. |
 
+## Rodada 6
+| ID | Pergunta | Resposta do Arthur |
+|---|---|---|
+| V-24 | 🧠 Nomes temáticos de raridade (proposta do Claude, ligados ao tema de fendas): **Spark** (comum) → **Fracture** (rara) → **Breach** (épica) → **Rift** (lendária) → **Singularity** (secreta). Na abertura, a fenda "evolui" por esses nomes. | |
+
 ## Próximas rodadas (prévia)
 Rodada 2: personalidade e animações do Slimey; o inimigo do 0.1; sons e feedback.
 Rodada 3: progressão depois do 0.1 (summon, raridades, evolução, segunda dimensão).

@@ -42,7 +42,7 @@ Observação: o Prototype 0.1 é um subconjunto da Fase 1. Proposta: tratá-lo c
 | E-11 | Abertura Rift | E-04 | P1 | TODO |
 | E-12 | HUD e HUD Rifters | E-05 | P1 | TODO |
 | E-13 | Tutorial | E-04…E-10 | P1 | TODO |
-| E-14 | Offline | E-05, Q-09 | P2 | BLOCKED |
+| E-14 | Offline (1%, sem limite) | E-05 | P2 | TODO |
 | E-15 | Arte da primeira impressão | decisão de arte (13 §7) | P1 | TODO |
 | E-16 | Teste de jogo | todas | P0 | TODO |
 
