@@ -34,4 +34,9 @@ return {
 	MaxCollectPerRequest = 60,
 
 	StateSyncInterval = 0.25, -- servidor manda saldo ao cliente quando muda (s)
+
+	-- Ganho offline (D-063): 1% da produção, sem limite de tempo.
+	-- Vira Energy pendente (orbes em volta dos coletores), como a produção normal (D-017).
+	OfflineRate = 0.01,
+	OfflineMinSeconds = 60, -- menos que isso não conta
 }

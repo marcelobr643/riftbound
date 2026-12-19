@@ -61,7 +61,8 @@ function UIController:Toast(text: string, kind: string?)
 	label.TextColor3 = (KIND_COLORS :: any)[kind or "info"] or KIND_COLORS.info
 	label.TextTransparency = 0
 	label.TextStrokeTransparency = 0
-	task.delay(TOAST_TIME, function()
+	-- Textos longos ficam mais tempo na tela
+	task.delay(math.max(TOAST_TIME, #text / 16), function()
 		if token == toastToken then
 			TweenService:Create(label, TweenInfo.new(0.4), { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()
 		end
