@@ -19,6 +19,7 @@
 		EconomyService:Produce(player, seconds) -- gera a produção (tick e testes)
 		EconomyService:GetOrbInfo(player) --> { count, total, pending, energy }?
 		EconomyService:PushState(player) -- manda o saldo ao cliente agora
+		EconomyService:AddPending(player, amount) -- soma Energy pendente e cria os orbes (ex.: offline)
 ]]
 
 local Players = game:GetService("Players")
@@ -222,6 +223,15 @@ local function reconcile(player: Player)
 		addToLedger(batch, ledger, missing / count, collectors[(index - 1) % #collectors + 1])
 	end
 	flush(player, batch, true)
+end
+
+function EconomyService:AddPending(player: Player, amount: number)
+	local data = PlayerDataService:GetData(player)
+	if data == nil or amount <= 0 then
+		return
+	end
+	data.PendingEnergy += amount
+	reconcile(player)
 end
 
 function EconomyService:GetOrbInfo(player: Player): { count: number, total: number, pending: number, energy: number }?
