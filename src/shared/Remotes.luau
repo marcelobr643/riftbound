@@ -31,6 +31,7 @@ Remotes.Definitions = {
 	InstabilityUpdate = "S->C: { value, visible, burst = { multiplier, endsAt }? } barra de instabilidade",
 	EventStart = "S->C: { id, startAt, perfectAt, endAt, perfectWindow, goodWindow, first } Energy Burst",
 	EventResult = "S->C: { id, grade, multiplier, endsAt } resultado do Energy Burst",
+	RifterList = "S->C: { { uid, id } } Rifters do jogador (HUD Rifters)",
 	UpgradeState = "S->C: { menu, upgrades = { [id] = { level, unlocked } }, ores }",
 	-- Cliente -> servidor
 	CollectOrbs = "C->S: { number } ids dos orbes puxados pelo ímã",

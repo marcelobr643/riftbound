@@ -20,6 +20,7 @@ local UpgradeConfig = require(Shared.Config.UpgradeConfig)
 local NumberFormatter = require(Shared.Modules.NumberFormatter)
 local UpgradeMath = require(Shared.Modules.UpgradeMath)
 local Remotes = require(Shared.Remotes)
+local PanelManager = require(script.Parent.Parent.Modules.PanelManager)
 
 local UpgradeController = {}
 
@@ -298,10 +299,14 @@ local function build()
 	local function setOpen(open: boolean)
 		frame.Visible = open
 		if open then
+			PanelManager.opened("Upgrades")
 			refreshAll()
 			pulse(panelScale, 0.9)
 		end
 	end
+	PanelManager.register("Upgrades", function()
+		frame.Visible = false
+	end)
 	button.Activated:Connect(function()
 		setOpen(not frame.Visible)
 	end)

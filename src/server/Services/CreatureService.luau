@@ -20,6 +20,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
 
 local CreatureConfig = require(ReplicatedStorage.Shared.Config.CreatureConfig)
+local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local RarityConfig = require(ReplicatedStorage.Shared.Config.RarityConfig)
 local PlayerDataService = require(ServerScriptService.Server.Services.PlayerDataService)
 local PlotService = require(ServerScriptService.Server.Services.PlotService)
@@ -179,6 +180,13 @@ function CreatureService:SpawnAll(player: Player)
 	place(collectors, rifterArea)
 	place(fighters, enemyArea)
 	modelsByPlayer[player] = list
+
+	-- Lista para a HUD Rifters do cliente
+	local summary = {}
+	for _, owned in data.Rifters do
+		table.insert(summary, { uid = owned.Uid, id = owned.Id })
+	end
+	Remotes.get("RifterList"):FireClient(player, summary)
 	for _, callback in spawnedCallbacks do
 		task.spawn(callback, player)
 	end
