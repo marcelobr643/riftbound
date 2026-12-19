@@ -52,7 +52,8 @@ function RifterViewport.fill(viewport: ViewportFrame, def: CreatureConfig.Creatu
 	camera.FieldOfView = FIELD_OF_VIEW
 	local radius = size.Magnitude / 2
 	local distance = radius / math.tan(math.rad(FIELD_OF_VIEW / 2)) * MARGIN
-	camera.CFrame = CFrame.lookAt(Vector3.new(0, distance * 0.25, distance), Vector3.zero)
+	-- A frente do modelo é o LookVector (-Z): câmera do lado -Z para ver o rosto
+	camera.CFrame = CFrame.lookAt(Vector3.new(0, distance * 0.25, -distance), Vector3.zero)
 	camera.Parent = viewport
 	viewport.CurrentCamera = camera
 	return spinner
