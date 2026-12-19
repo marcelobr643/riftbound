@@ -5,7 +5,7 @@
 	dimensões). Modelos são placeholders até a arte final (Etapa 15).
 
 	Onde ficam: Workspace.Dimensions.VerdantRift_N.Rifters.<Uid>
-	Atributos de cada modelo: Uid, RifterId, OwnerUserId, Role, Health, MaxHealth.
+	Atributos de cada modelo: Uid, RifterId, OwnerUserId, RiftIndex, Role, Health, MaxHealth.
 	Coletores ficam na RifterArea; lutadores na borda da EnemyArea.
 
 	API:
@@ -167,6 +167,7 @@ function CreatureService:SpawnAll(player: Player)
 		for slot, owned in group do
 			local def = CreatureConfig[owned.Id]
 			local model = buildPlaceholder(def, owned, player.UserId)
+			model:SetAttribute("RiftIndex", index)
 			if area then
 				model:PivotTo(slotCFrame(area, slot, #group, def.PlaceholderSize.Y / 2))
 			end
