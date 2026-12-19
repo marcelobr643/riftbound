@@ -105,7 +105,14 @@ local function bigText(parent: Instance, text: string, color: Color3, y: number,
 	label.Size = UDim2.fromScale(0.8, height)
 	label.Font = Enum.Font.FredokaOne
 	label.TextScaled = true
-	label.TextColor3 = color
+	-- Cores muito escuras (Secret) viram texto claro com contorno na cor, para ler no fundo escuro
+	local luminance = 0.299 * color.R + 0.587 * color.G + 0.114 * color.B
+	if luminance < 0.3 then
+		label.TextColor3 = Color3.fromRGB(240, 240, 245)
+		label.TextStrokeColor3 = Color3.fromRGB(120, 60, 200)
+	else
+		label.TextColor3 = color
+	end
 	label.TextStrokeTransparency = 0.1
 	label.Text = text
 	label.Parent = parent
@@ -151,17 +158,45 @@ local function hideRealEgg(hidden: boolean)
 	end
 end
 
+local savedMovement: { walk: number, jump: number }? = nil
+
+-- Trava o movimento durante a cena. Usa o PlayerModule se existir; senão, zera a
+-- velocidade do Humanoid (nunca espera sem limite: o place pode não ter PlayerModule).
 local function setControls(enabled: boolean)
-	pcall(function()
-		local playerScripts = Players.LocalPlayer:WaitForChild("PlayerScripts")
-		local module = require(playerScripts:WaitForChild("PlayerModule") :: ModuleScript) :: any
-		local controls = module:GetControls()
-		if enabled then
-			controls:Enable()
-		else
-			controls:Disable()
+	local playerScripts = Players.LocalPlayer:FindFirstChildOfClass("PlayerScripts")
+	local moduleScript = playerScripts and playerScripts:FindFirstChild("PlayerModule")
+	if moduleScript and moduleScript:IsA("ModuleScript") then
+		local ok = pcall(function()
+			local controls = (require(moduleScript) :: any):GetControls()
+			if enabled then
+				controls:Enable()
+			else
+				controls:Disable()
+			end
+		end)
+		if ok then
+			return
 		end
-	end)
+	end
+	local character = Players.LocalPlayer.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if humanoid == nil then
+		return
+	end
+	if not enabled then
+		if savedMovement == nil then
+			savedMovement = { walk = humanoid.WalkSpeed, jump = humanoid.JumpHeight }
+		end
+		humanoid.WalkSpeed = 0
+		humanoid.JumpHeight = 0
+	else
+		local saved = savedMovement
+		if saved then
+			humanoid.WalkSpeed = saved.walk
+			humanoid.JumpHeight = saved.jump
+			savedMovement = nil
+		end
+	end
 end
 
 local function playWorld(info: HatchInfo, spot: BasePart)
