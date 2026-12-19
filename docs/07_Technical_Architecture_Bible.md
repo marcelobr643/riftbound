@@ -28,7 +28,7 @@ ReplicatedStorage
 │   │   └── EconomyConfig
 │   └── Modules
 │       ├── NumberFormatter
-│       └── Utility
+│       └── RateLimiter        (substitui Utility, Etapa 1)
 ServerScriptService
 └── Services
     ├── PlayerDataService
@@ -54,7 +54,8 @@ StarterGui
 1. **Remotes faltando:** não há remote para entrar/sair da dimensão nem para o cliente receber o estado (saldo, EPS, barra). Proposta: `RiftTravelRequest` (RemoteEvent, cliente→servidor) e `StateUpdate` (RemoteEvent, servidor→cliente). Alternativa para valores simples: Attributes no Player, que replicam sozinhos.
 2. **Bootstrap:** um único `Script` em ServerScriptService (`ServerMain`) que exige e inicializa os Services em ordem; um `LocalScript` (`ClientMain`) que faz o mesmo com os Controllers. Evita ordem de execução imprevisível.
 3. **Persistência [DEFINIDO, D-015]:** usar o módulo **ProfileStore** (comunidade, sucessor do ProfileService) em vez de DataStoreService cru, pela proteção contra perda de dados e sessões duplicadas. Se preferir zero dependências externas, escrevemos um wrapper próprio com `UpdateAsync`, retry e session lock. Q-12.
-4. **Pasta Remotes criada por código** no servidor (evita esquecer instâncias no Studio) ou manualmente — escolher um padrão.
+4. **Remotes criados por código [DEFINIDO, Etapa 1]:** `ReplicatedStorage.Shared.Remotes` lista todos os RemoteEvents; o `ServerMain` cria a pasta `ReplicatedStorage.Remotes` antes de iniciar os Services. Para um remote novo, adicione o nome em `Remotes.Definitions`.
+6. **Ordem dos Services [DEFINIDO, Etapa 1]:** cada Service pode ter `LoadOrder` (número, padrão 100); menor inicia primeiro.
 5. **Ferramentas:** Rojo + Git para versionar scripts fora do Studio. Opcional, mas recomendado se você quiser que eu entregue código em repositório. Q-13.
 
 ## 4. Escopo técnico do Prototype 0.1

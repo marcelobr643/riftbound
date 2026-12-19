@@ -1,0 +1,80 @@
+--!strict
+--[[
+	Remotes
+	Lista única de todos os RemoteEvents do jogo. O servidor cria a pasta
+	ReplicatedStorage.Remotes e os eventos; o cliente só espera por eles.
+	Assim ninguém precisa criar Remotes à mão no Studio.
+
+	Uso (servidor ou cliente):
+		local Remotes = require(ReplicatedStorage.Shared.Remotes)
+		Remotes.get("CollectOrbs").OnServerEvent:Connect(...)
+
+	Regra: o cliente só envia INTENÇÕES (ids, "cliquei"), nunca valores.
+]]
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Remotes = {}
+
+-- Nome -> descrição (direção e argumentos esperados). Adicione aqui antes de usar.
+Remotes.Definitions = {
+	-- Servidor -> cliente
+	StateUpdate = "S->C: estado do jogador (saldo, EPS, orbes novos, etc.)",
+	-- Cliente -> servidor
+	CollectOrbs = "C->S: { orbIds: {string} }",
+	RifterClick = "C->S: rifterId: string",
+	UpgradeRequest = "C->S: upgradeId: string",
+	PunchRequest = "C->S: enemyId: string",
+	EventInteraction = "C->S: eventId: string",
+	EggRequest = "C->S: eggId: string",
+} :: { [string]: string }
+
+local FOLDER_NAME = "Remotes"
+local CLIENT_TIMEOUT = 30
+
+local function getFolder(): Folder
+	if RunService:IsServer() then
+		local folder = ReplicatedStorage:FindFirstChild(FOLDER_NAME)
+		if folder == nil then
+			folder = Instance.new("Folder")
+			folder.Name = FOLDER_NAME
+			folder.Parent = ReplicatedStorage
+		end
+		return folder :: Folder
+	end
+	local folder = ReplicatedStorage:WaitForChild(FOLDER_NAME, CLIENT_TIMEOUT)
+	assert(folder, "Remotes: pasta ReplicatedStorage.Remotes não apareceu")
+	return folder :: Folder
+end
+
+-- Servidor: cria todos os RemoteEvents de uma vez. Chamado pelo ServerMain no início.
+function Remotes.createAll()
+	assert(RunService:IsServer(), "Remotes.createAll só pode rodar no servidor")
+	local folder = getFolder()
+	for name in Remotes.Definitions do
+		if folder:FindFirstChild(name) == nil then
+			local remote = Instance.new("RemoteEvent")
+			remote.Name = name
+			remote.Parent = folder
+		end
+	end
+end
+
+function Remotes.get(name: string): RemoteEvent
+	assert(Remotes.Definitions[name], `Remotes: "{name}" não está em Remotes.Definitions`)
+	local folder = getFolder()
+	if RunService:IsServer() then
+		local remote = folder:FindFirstChild(name)
+		if remote == nil then
+			Remotes.createAll()
+			remote = folder:FindFirstChild(name)
+		end
+		return remote :: RemoteEvent
+	end
+	local remote = folder:WaitForChild(name, CLIENT_TIMEOUT)
+	assert(remote, `Remotes: "{name}" não apareceu no cliente`)
+	return remote :: RemoteEvent
+end
+
+return Remotes
