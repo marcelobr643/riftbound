@@ -77,7 +77,7 @@
 | D-066 | Regra permanente: sempre considerar impact frames em momentos de destaque (abertura de ovo, Energy Burst, golpes fortes, drops raros) | Arthur | 2026-12-19 |
 | D-067 | Dimensões são lugares fechados com ambientação própria (céu próprio, ou paredes e teto), sem ver as dimensões dos outros. Aplicar na etapa de arte; greybox atual é só para lógica | Arthur | 2026-12-19 |
 | D-068 | Modelos dos Rifters em ReplicatedStorage.RifterArt; animações publicadas no grupo e tocadas pelo rig no cliente | Arthur (aprovou subir) | 2026-12-19 |
-| D-069 | Estilo visual só cel shading: sem studs (nem textura nem relevo). Modelagem low-poly angular (planos retos, arestas duras), não arredondada | Arthur | 2026-12-19 |
+| D-069 | Estilo visual só cel shading: sem studs (nem textura nem relevo). Formas chibi em blocos arredondados (o primeiro Ember), com contorno | Arthur | 2026-12-19 |
 
 ### A.2 Questões abertas (precisam da aprovação do Arthur)
 | ID | Questão | Recomendação do Claude | Bloqueia | Status |

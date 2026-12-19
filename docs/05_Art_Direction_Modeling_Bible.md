@@ -19,7 +19,7 @@ Recomendo testar as três no Slimey e no inimigo do 0.1 antes de decidir. Decis�
 - Referências visuais vêm do Arthur (`docs/referencias/`).
 - Rifters: sempre no **Blender**, sempre com **rig** (armature), animações feitas no rig e importadas; nada de mover partes por código.
 - Mapas: Blender + peças do Studio.
-- Estilo: **cel shading** (D-069). Cores chapadas com 2–3 tons pintados na textura e contorno escuro por inverted hull. Modelagem low-poly angular: planos retos, arestas duras e flat shading, com placas pontudas (espinhos, tufos, garras) em vez de formas arredondadas. Referências do Arthur: dragão low-poly vermelho/creme e tigre-dentes-de-sabre esqueleto (2026-12-19).
+- Estilo: **cel shading** (D-069). Cores chapadas com 2–3 tons pintados na textura e contorno escuro por inverted hull. Formas chibi em blocos arredondados (como o primeiro Ember), sem studs.
 - Blender 5.3 instalado no PC do Arthur.
 
 ## 1.2 Impact frames [DEFINIDO, D-066]
