@@ -36,3 +36,11 @@ Golem de madeira e pedra com cristal azul no peito; três fases de comportamento
 
 ## 5. Progressão espacial
 Hub → Portal → Verdant Rift (stages 1…N) → boss. Dimensões futuras ficam em 12.
+
+## 6. Layout greybox do 0.1 [Etapa 3]
+Gerado por `tools/BuildGreybox.luau` (rodar no Studio em modo Edit; idempotente). Ver o cabeçalho do script para o contrato de nomes.
+- Ilha central 100×100 na origem, só conexão (D-057). 6 pontes de madeira até as ilhas.
+- 6 ilhas de 120×120 num anel de raio 260 (a cada 60°). Em cada uma: SpawnPoint no centro, Portal no lado de fora, Altar ao lado do portal (D-041), EggSpot entre o spawn e a ponte, placa com "<Nome>'s Island".
+- 6 cópias de Verdant Rift (200×200) longe do hub (Z=3000), uma por ilha, com ReturnPortal, ArrivalPoint, RifterArea (onde os Rifters coletam) e EnemyArea.
+- O Baseplate e o SpawnLocation padrão foram movidos para ServerStorage.LegacyDefaults.
+- Arte final da ilha do jogador entra na Etapa 15 (D-059).
