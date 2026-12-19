@@ -64,19 +64,13 @@ Dimensão no mesmo place (D-014): RiftService só move o personagem e marca `InR
 Fora do 0.1: CreatureService completo (só Slimey fixo), SummonRequest, EquipCreature.
 Remotes: UpgradeRequest, EventInteraction, RiftTravelRequest*, StateUpdate* (*se aprovados).
 
-## 5. Modelo de dados inicial [RECOMENDAÇÃO]
-```lua
-{
-  Version = 1,
-  Currencies = { Energy = 0, RiftShards = 0, Essence = 0 },
-  Upgrades = { EnergyGenerator = 0, PowerCore = 0, StabilityCore = 0 },
-  Creatures = { { Id = "Slimey", Level = 1, Stage = "Basic", Uid = "..." } },
-  Team = { "<Uid>" },
-  Progress = { Stage = 1, PlayerLevel = 1 },
-  LastSaveTime = 0,
-}
-```
-Números grandes: `number` (double) do Luau vai até ~1e308 com perda de precisão acima de 2^53; suficiente para o lançamento. Rever se a economia passar de 1e15.
+## 5. Modelo de dados [DEFINIDO, Etapa 2]
+Fonte oficial: `src/server/Data/ProfileTemplate.luau` (tipos e valores iniciais).
+- ProfileStore 1.0.3 em `src/server/Packages/ProfileStore.luau`, fixado no commit 45c9847 do repositório oficial (licença em `third_party/`). Não editar; atualizar copiando do oficial.
+- DataStore `RiftboundPlayerData`, chave `Player_<UserId>`, session lock, autosave ~5 min, save ao sair.
+- Campos: Version, Energy, PendingEnergy, Ores, RewardStorage, Upgrades, Rifters, EggsOpened, TutorialStep, LastOnline.
+- Outros Services usam `PlayerDataService:GetData / WaitForData / OnLoaded / OnReleasing`.
+- Números: `number` (double) basta até ~1e15 com precisão; rever se passar disso.
 
 ## 6. Segurança de Remotes
 - Checar tipos e limites de todo argumento.
