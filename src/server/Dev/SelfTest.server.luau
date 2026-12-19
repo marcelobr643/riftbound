@@ -34,6 +34,8 @@ check("format 125000", NumberFormatter.format(125000), "125K")
 check("format 1.5e6", NumberFormatter.format(1.5e6), "1.5M")
 check("format 1e15", NumberFormatter.format(1e15), "1Qa")
 check("formatRate 125", NumberFormatter.formatRate(125), "+125/s")
+check("formatRate 5.75", NumberFormatter.formatRate(5.75), "+5.75/s")
+check("formatRate 11.56", NumberFormatter.formatRate(11.56), "+11.5/s")
 
 -- RateLimiter (relógio falso)
 local now = 0
