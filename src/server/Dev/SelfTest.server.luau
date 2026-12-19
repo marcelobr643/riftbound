@@ -1,5 +1,5 @@
 --!strict
--- Autoteste das partes puras (Etapas 1 e 5). Roda só no Studio e imprime o resultado no Output.
+-- Autoteste das partes puras (Etapas 1, 5 e 7). Roda só no Studio e imprime o resultado no Output.
 -- Não roda em servidores publicados.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -12,6 +12,8 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local NumberFormatter = require(Shared.Modules.NumberFormatter)
 local RateLimiter = require(Shared.Modules.RateLimiter)
 local Remotes = require(Shared.Remotes)
+local UpgradeConfig = require(Shared.Config.UpgradeConfig)
+local UpgradeMath = require(Shared.Modules.UpgradeMath)
 local OrbLedger = require(game:GetService("ServerScriptService").Server.Modules.OrbLedger)
 
 local passed, failed = 0, 0
@@ -56,6 +58,13 @@ check("orb soma no mesmo Rifter", merged.source, "slimey")
 check("orb total", ledger:total(), 15)
 check("orb coleta", ledger:take(merged.id) ~= nil and ledger:count(), 1)
 check("orb coleta repetida", ledger:take(merged.id), nil)
+
+-- UpgradeMath (custos e efeitos ILUSTRATIVOS, docs/08 §3.2)
+check("upgrade custo nv1", UpgradeMath.getCost(UpgradeConfig.EnergyGenerator, 0).Energy, 50)
+check("upgrade custo nv6 cobre", UpgradeMath.getCost(UpgradeConfig.EnergyGenerator, 5).Ores.Copper, 5)
+check("upgrade sem minério nv5", UpgradeMath.getCost(UpgradeConfig.EnergyGenerator, 4).Ores.Copper, nil)
+check("upgrade efeito nv2", UpgradeMath.formatEffect(UpgradeConfig.EnergyGenerator, 2), "x1.32")
+check("upgrade linear nv3", UpgradeMath.formatEffect(UpgradeConfig.StabilityCore, 3), "+30%")
 
 -- Remotes (criados pelo ServerMain; espera até 5 s porque os scripts rodam em paralelo)
 local remotesFolder = ReplicatedStorage:WaitForChild("Remotes", 5)

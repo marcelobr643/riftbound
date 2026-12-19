@@ -20,6 +20,7 @@
 		UpgradeService:PushState(player)
 ]]
 
+local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
@@ -27,7 +28,6 @@ local ServerScriptService = game:GetService("ServerScriptService")
 local Shared = ReplicatedStorage.Shared
 local CreatureConfig = require(Shared.Config.CreatureConfig)
 local UpgradeConfig = require(Shared.Config.UpgradeConfig)
-local NumberFormatter = require(Shared.Modules.NumberFormatter)
 local RateLimiter = require(Shared.Modules.RateLimiter)
 local UpgradeMath = require(Shared.Modules.UpgradeMath)
 local Remotes = require(Shared.Remotes)
@@ -114,7 +114,7 @@ local function pushState(player: Player, force: boolean)
 	end
 	local state = buildState(data)
 	-- Compara pelo JSON para só mandar quando algo mudou.
-	local key = game:GetService("HttpService"):JSONEncode(state)
+	local key = HttpService:JSONEncode(state)
 	if not force and lastSent[player] == key then
 		return
 	end
@@ -228,8 +228,5 @@ function UpgradeService:Start()
 		end
 	end)
 end
-
--- Evita aviso de variável não usada quando o formatter não é chamado aqui.
-local _ = NumberFormatter
 
 return UpgradeService
