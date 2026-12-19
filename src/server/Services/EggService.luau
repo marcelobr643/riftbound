@@ -176,12 +176,10 @@ refreshEggSpot = function(index: number)
 		end
 		local ok, reason = EggService:TryOpen(player, egg.Id)
 		if not ok and reason == "NotEnoughEnergy" then
-			prompt.ObjectText = `{egg.DisplayName} - need {NumberFormatter.format(egg.Price)} Energy`
-			task.delay(2, function()
-				if prompt.Parent then
-					prompt.ObjectText = egg.DisplayName
-				end
-			end)
+			Remotes.get("Notify"):FireClient(player, {
+				text = `Not enough Energy! You need {NumberFormatter.format(egg.Price)}.`,
+				kind = "error",
+			})
 		end
 	end)
 	eggPart.Parent = plot
