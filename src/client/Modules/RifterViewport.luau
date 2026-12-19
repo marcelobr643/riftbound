@@ -18,6 +18,31 @@ local RifterViewport = {}
 local FIELD_OF_VIEW = 30
 local MARGIN = 1.15
 
+-- Câmera que enquadra um modelo de tamanho `size` centralizado na origem.
+local function frame(viewport: ViewportFrame, size: Vector3)
+	local camera = Instance.new("Camera")
+	camera.FieldOfView = FIELD_OF_VIEW
+	local radius = size.Magnitude / 2
+	local distance = radius / math.tan(math.rad(FIELD_OF_VIEW / 2)) * MARGIN
+	-- A frente do modelo é o LookVector (-Z): câmera do lado -Z para ver o rosto
+	camera.CFrame = CFrame.lookAt(Vector3.new(0, distance * 0.25, -distance), Vector3.zero)
+	camera.Parent = viewport
+	viewport.CurrentCamera = camera
+end
+
+-- Clona um modelo (ex.: ovo de EggArt), centraliza e enquadra.
+function RifterViewport.fillTemplate(viewport: ViewportFrame, template: Model): PVInstance
+	local model = template:Clone()
+	local boxCFrame, boxSize = RifterArt.visibleBounds(model, model:GetPivot())
+	-- Centraliza na origem para girar no lugar (o pivot da RootPart importada não serve)
+	model.PrimaryPart = nil
+	model.WorldPivot = boxCFrame
+	model:PivotTo(CFrame.new())
+	model.Parent = viewport
+	frame(viewport, boxSize)
+	return model
+end
+
 function RifterViewport.fill(viewport: ViewportFrame, def: CreatureConfig.CreatureDef?): PVInstance?
 	if def == nil then
 		return nil
@@ -26,15 +51,8 @@ function RifterViewport.fill(viewport: ViewportFrame, def: CreatureConfig.Creatu
 	local size: Vector3
 	local art = RifterArt.getTemplate(def.Id)
 	if art then
-		local model = art:Clone()
-		local boxCFrame, boxSize = RifterArt.visibleBounds(model, model:GetPivot())
-		-- Centraliza na origem para girar no lugar
-		model.PrimaryPart = nil -- senão o pivot é o da RootPart importada
-		model.WorldPivot = boxCFrame
-		model:PivotTo(CFrame.new())
-		model.Parent = viewport
-		spinner = model
-		size = boxSize
+		spinner = RifterViewport.fillTemplate(viewport, art)
+		return spinner
 	else
 		local part = Instance.new("Part")
 		part.Anchored = true
@@ -47,15 +65,7 @@ function RifterViewport.fill(viewport: ViewportFrame, def: CreatureConfig.Creatu
 		spinner = part
 		size = def.PlaceholderSize
 	end
-	-- Distância para o maior lado caber na tela com uma margem
-	local camera = Instance.new("Camera")
-	camera.FieldOfView = FIELD_OF_VIEW
-	local radius = size.Magnitude / 2
-	local distance = radius / math.tan(math.rad(FIELD_OF_VIEW / 2)) * MARGIN
-	-- A frente do modelo é o LookVector (-Z): câmera do lado -Z para ver o rosto
-	camera.CFrame = CFrame.lookAt(Vector3.new(0, distance * 0.25, -distance), Vector3.zero)
-	camera.Parent = viewport
-	viewport.CurrentCamera = camera
+	frame(viewport, size)
 	return spinner
 end
 
