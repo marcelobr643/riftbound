@@ -25,6 +25,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
+local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage.Shared
 local CreatureConfig = require(Shared.Config.CreatureConfig)
@@ -186,6 +187,7 @@ function EconomyService:Produce(player: Player, seconds: number)
 		local amount = self:GetRifterRate(player, model) * seconds
 		if amount > 0 then
 			data.PendingEnergy += amount
+			model:SetAttribute("ProducedAt", Workspace:GetServerTimeNow()) -- animação Collect no cliente
 			for _ = 1, steps do
 				addToLedger(batch, ledger, amount / steps, model)
 			end

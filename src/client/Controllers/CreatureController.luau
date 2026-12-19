@@ -14,12 +14,14 @@
 ]]
 
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
 local Client = script.Parent.Parent
 local ImpactFrame = require(Client.Modules.ImpactFrame)
 local ModelFx = require(Client.Modules.ModelFx)
+local RifterAnimator = require(Client.Modules.RifterAnimator)
 
 local CreatureController = {}
 
@@ -41,6 +43,7 @@ type Watched = {
 	fill: Frame?,
 	status: TextLabel?,
 	lastHealth: number,
+	animated: RifterAnimator.Animated?,
 }
 
 local watched: { [Model]: Watched } = {}
@@ -192,6 +195,7 @@ local function watch(model: Instance, isEnemy: boolean)
 		fill = nil,
 		status = nil,
 		lastHealth = getNumber(model, "Health") or 0,
+		animated = if isEnemy then nil else RifterAnimator.attach(model),
 	}
 	watched[model] = entry
 	model:GetAttributeChangedSignal("Health"):Connect(function()
@@ -200,9 +204,12 @@ local function watch(model: Instance, isEnemy: boolean)
 	model:GetAttributeChangedSignal("DeadUntil"):Connect(function()
 		refresh(entry)
 	end)
-	model:GetAttributeChangedSignal("AttackAt"):Connect(function()
-		ModelFx.bounce(model, 1.15)
-	end)
+	if entry.animated == nil then
+		-- Placeholder sem rig: pulinho de ataque
+		model:GetAttributeChangedSignal("AttackAt"):Connect(function()
+			ModelFx.bounce(model, 1.15)
+		end)
+	end
 	if isEnemy then
 		model:GetAttributeChangedSignal("Dead"):Connect(function()
 			if model:GetAttribute("Dead") == true then
@@ -243,6 +250,15 @@ local function watchDimension(dimension: Instance)
 end
 
 function CreatureController:Start()
+	-- Walk dos Rifters com rig
+	RunService.Heartbeat:Connect(function()
+		for _, entry in watched do
+			local animated = entry.animated
+			if animated then
+				RifterAnimator.step(animated)
+			end
+		end
+	end)
 	task.spawn(function()
 		local dimensions = Workspace:WaitForChild("Dimensions")
 		for _, dimension in dimensions:GetChildren() do

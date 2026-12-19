@@ -147,7 +147,7 @@ local function setVisible(model: Model, visible: boolean)
 				base = part.Transparency
 				part:SetAttribute("BaseTransparency", base)
 			end
-			part.Transparency = if visible then base :: number else 0.75
+			part.Transparency = if visible then base :: number else math.max(base :: number, 0.75)
 		end
 	end
 end
