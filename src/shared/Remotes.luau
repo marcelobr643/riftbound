@@ -28,13 +28,16 @@ Remotes.Definitions = {
 	OrbClear = "S->C: apaga todos os orbes do cliente",
 	RewardState = "S->C: { [ore] = quantidade } guardada no altar do jogador",
 	RewardDrop = "S->C: { position, drops = { [ore] = n }, rare: boolean } drop de um inimigo",
+	InstabilityUpdate = "S->C: { value, visible, burst = { multiplier, endsAt }? } barra de instabilidade",
+	EventStart = "S->C: { id, startAt, perfectAt, endAt, perfectWindow, goodWindow, first } Energy Burst",
+	EventResult = "S->C: { id, grade, multiplier, endsAt } resultado do Energy Burst",
 	UpgradeState = "S->C: { menu, upgrades = { [id] = { level, unlocked } }, ores }",
 	-- Cliente -> servidor
 	CollectOrbs = "C->S: { number } ids dos orbes puxados pelo ímã",
 	RifterClick = "C->S: uid: string do Rifter clicado (qualquer jogador, D-061)",
 	UpgradeRequest = "C->S: upgradeId: string (compra 1 nível)",
 	PunchRequest = "C->S: enemyId: string",
-	EventInteraction = "C->S: eventId: string",
+	EventInteraction = "C->S: { id, t } toque no Energy Burst (t = GetServerTimeNow do cliente)",
 	EggRequest = "C->S: eggId: string",
 } :: { [string]: string }
 

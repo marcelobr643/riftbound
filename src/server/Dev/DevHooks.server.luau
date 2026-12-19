@@ -25,6 +25,11 @@
 		"AddReward", userId, ore, amount  --> põe minério no altar (como um drop)
 		"CollectAltar", userId            --> coleta o altar (mesma função do prompt)
 		"RollDrops", userId, times        --> sorteia N drops do Rift Mite sem guardar (confere as chances)
+		"BurstInfo", userId               --> JSON { instability, eventActive, multiplier, buffLeft, eps }
+		"AddInstability", userId, amount  --> soma % na barra (100 = começa o Energy Burst)
+		"StartBurst", userId              --> começa um Energy Burst agora
+		"SubmitBurst", userId, offset     --> espera e toca em perfectAt + offset s
+		                                      (0 = Perfect, 0.12 = Good, 0.4 = Miss); { grade, reason }
 		"GoToCollectors", userId          --> leva o personagem até o 1º Rifter coletor (testa o ímã)
 		"ClickCollector", userId, times   --> N cliques seguidos no 1º coletor, pela mesma validação
 		                                      do RifterClick; JSON { ok, reasons, boost, eps }
@@ -51,6 +56,7 @@ local ClickBoostService = require(Services.ClickBoostService)
 local UpgradeService = require(Services.UpgradeService)
 local CombatService = require(Services.CombatService)
 local DropService = require(Services.DropService)
+local EventService = require(Services.EventService)
 local EnemyConfig = require(game:GetService("ReplicatedStorage").Shared.Config.EnemyConfig)
 local PlotService = require(Services.PlotService)
 local RiftService = require(Services.RiftService)
@@ -258,6 +264,33 @@ local commands: { [string]: (Player, ...any) -> any } = {
 			end
 		end
 		return HttpService:JSONEncode({ times = times, withDrop = kills.withDrop, totals = totals })
+	end,
+	BurstInfo = function(player)
+		local info = EventService:GetInfo(player) :: any
+		info.eps = EconomyService:GetEnergyPerSecond(player)
+		return HttpService:JSONEncode(info)
+	end,
+	AddInstability = function(player, amount)
+		assert(typeof(amount) == "number", "amount deve ser número")
+		EventService:AddInstability(player, amount)
+		return HttpService:JSONEncode(EventService:GetInfo(player))
+	end,
+	StartBurst = function(player)
+		return EventService:StartBurst(player)
+	end,
+	SubmitBurst = function(player, offset)
+		assert(typeof(offset) == "number", "offset deve ser número")
+		local event = EventService:GetActiveEvent(player)
+		if event == nil then
+			return HttpService:JSONEncode({ reason = "NoEvent" })
+		end
+		local tapAt = event.perfectAt + offset
+		local wait = tapAt - workspace:GetServerTimeNow()
+		if wait > 0 then
+			task.wait(wait)
+		end
+		local grade, reason = EventService:Submit(player, event.id, workspace:GetServerTimeNow())
+		return HttpService:JSONEncode({ grade = grade, reason = reason, info = EventService:GetInfo(player) })
 	end,
 	SetUnlock = function(player, key, value)
 		local data = PlayerDataService:GetData(player)
