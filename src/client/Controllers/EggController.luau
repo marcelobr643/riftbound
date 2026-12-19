@@ -214,6 +214,7 @@ local function playWorld(info: HatchInfo, spot: BasePart)
 		rift.Color = color
 		tween(rift, duration * 0.5, { Size = Vector3.new(1 + step * 0.6, 6 + step * 2.5, 0.3) }, Enum.EasingStyle.Back)
 		ImpactFrame.play(egg, "strong", color)
+		hideRealEgg(true) -- o próximo ovo pode chegar do servidor no meio da cena
 		local label = bigText(gui, string.upper(rarity), color, 0.2, 0.08)
 		popText(label)
 		-- ovo treme
