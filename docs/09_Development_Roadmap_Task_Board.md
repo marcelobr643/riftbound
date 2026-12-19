@@ -43,7 +43,7 @@ Observação: o Prototype 0.1 é um subconjunto da Fase 1. Proposta: tratá-lo c
 | E-12 | HUD e HUD Rifters | E-05 | P1 | MERGED (PR #13), testado no Studio pelo Claude; falta a conferência do Arthur |
 | E-13 | Tutorial | E-04…E-10 | P1 | MERGED (PR #14), testado no Studio pelo Claude; falta a conferência do Arthur |
 | E-14 | Offline (1%, sem limite) | E-05 | P2 | MERGED (PR #12), testado no Studio pelo Claude; falta a conferência do Arthur |
-| E-15 | Arte da primeira impressão | decisão de arte (13 §7) | P1 | TODO (precisa do Blender MCP ligado pelo Arthur) |
+| E-15 | Arte da primeira impressão | decisão de arte (13 §7) | P1 | Slimey e Ember MERGED (PR #16); faltam ovo e ilha do jogador |
 | E-16 | Teste de jogo | todas | P0 | TODO |
 
 Critérios de conclusão de cada etapa: coluna "Entrega testável" do plano 13 §5. DONE só após teste do Arthur no Studio e merge do PR.

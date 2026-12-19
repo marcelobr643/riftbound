@@ -144,6 +144,8 @@ Aprovado por: Arthur
 ```
 
 ## [0.1-dev] — 2026-12-19
+### Adicionado (Etapa 15)
+- Slimey e Ember com modelo final do Blender (cel shading, contorno, sem studs), rig e animações pelo rig (Idle, Collect, Walk, Punch, Hit, Defeat), no jogo, no HUD Rifters e na abertura de ovo (PR #16).
 ### Corrigido nos testes (Etapas 8 a 14)
 - Número de dano inteiro aparece sem casa decimal ("-4").
 - Um Energy Burst pior (Miss) não apaga mais um buff melhor que ainda está ativo.
