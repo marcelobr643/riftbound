@@ -32,6 +32,8 @@
 		"BurstInfo", userId               --> JSON { instability, eventActive, multiplier, buffLeft, eps }
 		"AddInstability", userId, amount  --> soma % na barra (100 = começa o Energy Burst)
 		"StartBurst", userId              --> começa um Energy Burst agora
+		"GrantRifter", userId, rifterId   --> TESTE: põe um Rifter no perfil sem abrir ovo; retorna o uid
+		"RemoveRifter", userId, uid       --> TESTE: tira esse Rifter do perfil (desfaz o GrantRifter)
 		"LevelInfo", userId               --> JSON { level, xp, xpNext, title, collectorSlots, fighterSlots }
 		"AddXP", userId, amount           --> soma XP de conta (pode subir de nível)
 		"SetLevel", userId, level         --> muda o nível (XP volta a 0; recoloca Rifters se mudar slots)
@@ -324,6 +326,26 @@ local commands: { [string]: (Player, ...any) -> any } = {
 		end
 		local grade, reason = EventService:Submit(player, event.id, workspace:GetServerTimeNow())
 		return HttpService:JSONEncode({ grade = grade, reason = reason, info = EventService:GetInfo(player) })
+	end,
+	GrantRifter = function(player, rifterId)
+		local data = PlayerDataService:GetData(player)
+		assert(data and typeof(rifterId) == "string", "rifterId deve ser string")
+		local uid = HttpService:GenerateGUID(false)
+		table.insert(data.Rifters, { Uid = uid, Id = rifterId })
+		CreatureService:SpawnAll(player)
+		return uid
+	end,
+	RemoveRifter = function(player, uid)
+		local data = PlayerDataService:GetData(player)
+		assert(data and typeof(uid) == "string", "uid deve ser string")
+		for i, owned in data.Rifters do
+			if owned.Uid == uid then
+				table.remove(data.Rifters, i)
+				CreatureService:SpawnAll(player)
+				return true
+			end
+		end
+		return false
 	end,
 	LevelInfo = function(player)
 		return HttpService:JSONEncode(PlayerLevelService:GetInfo(player))

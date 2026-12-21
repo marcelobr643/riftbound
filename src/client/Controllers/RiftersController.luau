@@ -45,7 +45,7 @@ local cards: { Card } = {}
 local menuButton: TextButton? = nil
 local panel: Frame? = nil
 local cardList: ScrollingFrame? = nil
-local nextSlotLevel: number? = nil -- do LevelState (Etapa 18)
+local nextSlotLevel: number? = nil -- nível do próximo slot (vem no RifterList, Etapa 18)
 
 local function corner(parent: Instance, radius: number)
 	local ui = Instance.new("UICorner")
@@ -288,9 +288,13 @@ function RiftersController:Start()
 			return
 		end
 		local newList: { Entry } = {}
+		nextSlotLevel = nil
 		for _, item in payload do
 			if typeof(item) == "table" and typeof(item.uid) == "string" and typeof(item.id) == "string" then
 				table.insert(newList, { uid = item.uid, id = item.id, active = item.active ~= false })
+				if typeof(item.slotLevel) == "number" then
+					nextSlotLevel = item.slotLevel
+				end
 			end
 		end
 		local grew = #newList > #list
@@ -303,11 +307,6 @@ function RiftersController:Start()
 			local scale = button:FindFirstChildOfClass("UIScale") :: UIScale
 			scale.Scale = 1.25
 			TweenService:Create(scale, TweenInfo.new(0.3, Enum.EasingStyle.Back), { Scale = 1 }):Play()
-		end
-	end)
-	Remotes.get("LevelState").OnClientEvent:Connect(function(payload: any)
-		if typeof(payload) == "table" then
-			nextSlotLevel = if typeof(payload.nextSlotLevel) == "number" then payload.nextSlotLevel else nil
 		end
 	end)
 	-- Modelos girando e status ao vivo enquanto o painel está aberto

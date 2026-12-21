@@ -32,7 +32,7 @@ Remotes.Definitions = {
 	EventStart = "S->C: { id, startAt, perfectAt, endAt, perfectWindow, goodWindow, first } Energy Burst",
 	EventResult = "S->C: { id, grade, multiplier, endsAt } resultado do Energy Burst",
 	TutorialState = "S->C: { step, total, text?, target?, done } passo atual do tutorial",
-	RifterList = "S->C: { { uid, id, active } } Rifters do jogador (HUD Rifters; active = false descansa sem slot)",
+	RifterList = "S->C: { { uid, id, active, slotLevel? } } Rifters do jogador (HUD Rifters; active = false descansa sem slot)",
 	UpgradeState = "S->C: { menu, upgrades = { [id] = { level, unlocked } }, ores }",
 	LevelState = "S->C: { level, xp, xpNext, title, collectorSlots, fighterSlots, nextSlotLevel?, gained?, newSlots? }",
 	SurgeStart = "S->C: { id, position, radius, holdTime, endsAt, first } círculo do Rift Surge",

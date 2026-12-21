@@ -252,9 +252,13 @@ function CreatureService:SpawnAll(player: Player)
 	modelsByPlayer[player] = list
 
 	-- Lista para a HUD Rifters do cliente
+	local slotLevel = LevelConfig.nextSlotLevel(data.Level or 1)
 	local summary = {}
 	for _, owned in data.Rifters do
-		table.insert(summary, { uid = owned.Uid, id = owned.Id, active = active[owned.Uid] == true })
+		table.insert(
+			summary,
+			{ uid = owned.Uid, id = owned.Id, active = active[owned.Uid] == true, slotLevel = slotLevel }
+		)
 	end
 	Remotes.get("RifterList"):FireClient(player, summary)
 	for _, callback in spawnedCallbacks do
