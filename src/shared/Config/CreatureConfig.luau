@@ -97,6 +97,17 @@ local CreatureConfig: { [string]: CreatureDef } = {
 		PlaceholderColor = Color3.fromRGB(120, 70, 200),
 		PlaceholderSize = Vector3.new(3, 3.6, 3),
 	},
+	-- 🧠 Nome provisório (Arthur pediu um mini golem de pedra coletor, 2026-12-21)
+	Pebble = {
+		Id = "Pebble",
+		DisplayName = "Pebble",
+		Rarity = "Common",
+		Role = "Collector",
+		BaseStats = { Energy = 7, Power = 3, MaxHealth = 220, AttackInterval = 1.5 },
+		Description = "Tiny stone golem. Sturdy collector that takes a lot of hits.",
+		PlaceholderColor = Color3.fromRGB(150, 140, 125),
+		PlaceholderSize = Vector3.new(3.6, 3.2, 3.6),
+	},
 	Solarius = {
 		Id = "Solarius",
 		DisplayName = "Solarius",
