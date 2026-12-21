@@ -40,14 +40,23 @@ Custos e requisitos (nível mínimo, Rift Shards): [ABERTO] → 08.
 ### Ember — Common — Dano
 Passiva, atributos, elemento, personalidade: [ABERTO]
 
-### Frost — Rare — Eficiência de exploração
-Passiva, atributos, elemento, personalidade: [ABERTO]
+### Frost — Rare — Coletor (Etapa 19, D-073)
+- 12 Energy/s, Power 3, HP 120 [ILUSTRATIVO]. Responde Q-25: Frost é coletor.
+- Visual: [ABERTO], referência a gerar (art/prompts/rifters_etapa19.md).
 
-### Nyx — Rare — Chance de recompensas extras
-Passiva, atributos, elemento, personalidade: [ABERTO]
+### Nyx — Rare — Lutadora com sorte (Etapa 19, D-073)
+- Power 30, 1 ataque/s, HP 140. Passiva: 25% de chance de sortear os drops de novo em cada inimigo [ILUSTRATIVO].
+- Visual: [ABERTO].
 
-### Solarius — Epic — Multiplicador geral da equipe
-Passiva, atributos, elemento, personalidade: [ABERTO]
+### Solarius — Epic — Coletor com bônus de equipe (Etapa 19, D-073)
+- 15 Energy/s, Power 4, HP 160. Passiva: +10% de Energy em todos os coletores do dono [ILUSTRATIVO].
+- Visual: [ABERTO].
+
+### Pebble (nome provisório 🧠) — Common — Coletor (Etapa 19, D-073)
+- Mini golem de pedra, pedido do Arthur. 7 Energy/s, Power 3, HP 220 (aguenta muito dano) [ILUSTRATIVO].
+- Visual: [ABERTO].
+
+Regras das passivas: só valem para Rifters com slot na dimensão e param enquanto o Rifter está derrotado.
 
 ### Voidling — Legendary — Bônus de instabilidade dimensional
 Passiva, atributos, elemento, personalidade: [ABERTO]

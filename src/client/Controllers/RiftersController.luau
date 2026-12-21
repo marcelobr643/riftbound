@@ -106,12 +106,27 @@ local function statusText(def: CreatureConfig.CreatureDef, uid: string, active: 
 	return doing .. hp .. suffix, COLORS.ok
 end
 
+local function passiveText(def: CreatureConfig.CreatureDef): string
+	local passive = def.Passive
+	if passive == nil then
+		return ""
+	end
+	local parts = {}
+	if passive.TeamEnergyBonus then
+		table.insert(parts, `Team +{math.floor(passive.TeamEnergyBonus * 100 + 0.5)}%`)
+	end
+	if passive.ExtraDropChance then
+		table.insert(parts, `{math.floor(passive.ExtraDropChance * 100 + 0.5)}% extra drop`)
+	end
+	return if #parts > 0 then " · " .. table.concat(parts, " · ") else ""
+end
+
 local function statsText(def: CreatureConfig.CreatureDef): string
 	local stats = def.BaseStats
 	if def.Role == "Collector" then
-		return `Energy {stats.Energy}/s · Power {stats.Power} · HP {stats.MaxHealth}`
+		return `Energy {stats.Energy}/s · Power {stats.Power} · HP {stats.MaxHealth}{passiveText(def)}`
 	end
-	return `Power {stats.Power} · {stats.AttackInterval}s/hit · HP {stats.MaxHealth}`
+	return `Power {stats.Power} · {stats.AttackInterval}s/hit · HP {stats.MaxHealth}{passiveText(def)}`
 end
 
 local function buildViewport(parent: Instance, def: CreatureConfig.CreatureDef?): PVInstance?

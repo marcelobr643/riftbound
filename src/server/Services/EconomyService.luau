@@ -349,6 +349,10 @@ local function setupPlayer(player: Player)
 end
 
 function EconomyService:Start()
+	-- Passiva de equipe (Solarius, Etapa 19): +X% em todos os coletores do dono.
+	self:AddRateModifier(function(player)
+		return 1 + CreatureService:GetPassiveTotal(player, "TeamEnergyBonus")
+	end)
 	PlayerDataService:OnLoaded(setupPlayer)
 	CreatureService:OnSpawned(function(player)
 		if ledgers[player] == nil then

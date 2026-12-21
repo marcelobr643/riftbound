@@ -30,6 +30,7 @@ local PlayerDataService = require(Services.PlayerDataService)
 local PlotService = require(Services.PlotService)
 local CombatService = require(Services.CombatService)
 local UpgradeService = require(Services.UpgradeService)
+local CreatureService = require(Services.CreatureService)
 
 local DropService = {
 	LoadOrder = 50,
@@ -146,6 +147,13 @@ function DropService:Start()
 			return
 		end
 		local drops = self:Roll(def)
+		-- Passiva de sorte (Nyx, Etapa 19): chance de sortear os drops de novo.
+		local extra = math.min(CreatureService:GetPassiveTotal(owner, "ExtraDropChance"), 1)
+		if extra > 0 and random:NextNumber() < extra then
+			for ore, amount in self:Roll(def) do
+				drops[ore] = (drops[ore] or 0) + amount
+			end
+		end
 		if next(drops) == nil then
 			return
 		end
