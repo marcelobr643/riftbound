@@ -81,6 +81,7 @@
 | D-070 | Lore: os Rifters protegem as dimensões das incursões dos Invasores, que querem destruir todas as dimensões (motivo desconhecido). Invasores têm visual próprio e padronizado, sem seguir o tema da dimensão. Cutscene curta de abertura no futuro (01 §2.1) | Arthur | 2026-12-21 |
 | D-071 | Plano do Prototype 0.2 aprovado (doc 15, Etapas 17 a 24). Fecha Q-02: Energy Burst e Rift Surge são os 2 eventos ativos; Anomaly e Boss Breach ficam passivos/automáticos | Arthur | 2026-12-21 |
 | D-072 | Nível do jogador: XP de inimigos, Energy Burst e Rift Surge. Slots na dimensão: 1 coletor e 1 lutador; nível 5 libera mais 1 de cada (fecha Q-06 e Q-07) | Arthur | 2026-12-21 |
+| D-073 | Novos Rifters: Frost (Rare, coletor), Nyx (Rare, lutadora, drop extra), Solarius (Epic, coletor, +10% na equipe) e Pebble (Common, mini golem de pedra coletor, nome provisório). Fecha Q-25 | Arthur | 2026-12-21 |
 
 ### A.2 Questões abertas (precisam da aprovação do Arthur)
 | ID | Questão | Recomendação do Claude | Bloqueia | Status |
@@ -116,7 +117,7 @@ Convenção: **negrito** = ponto aberto para discussão · 🧠 = precisa de opi
 
 | Q-23 | 🧠 **Como a coleta de Energy funciona no mundo?** | Rifters produtores soltam orbes de Energy ao redor deles; o jogador coleta encostando (raio de coleta generoso). A Energy fica num "estoque" com limite, para a coleta não virar obrigação a cada segundo. | P-04 | DECIDIDO (D-024) |
 | Q-24 | 🧠 **No 0.1 só existe o Slimey (produtor). A coleta é manual pelo jogador até existir um Rifter coletor?** | Sim. O primeiro coletor entra na Fase 2 e passa a ser um dos 6 Rifters ou um 7º (afeta escopo). | P-04, Fase 2 | DECIDIDO (D-025) |
-| Q-25 | **Qual Rifter vira coletor?** Os 6 do briefing já têm papéis. | Frost (eficiência de exploração) é o mais próximo; ou criar um novo Rifter Common coletor. | Fase 2 | ABERTO |
+| Q-25 | **Qual Rifter vira coletor?** Os 6 do briefing já têm papéis. | Frost (eficiência de exploração) é o mais próximo; ou criar um novo Rifter Common coletor. | Fase 2 | FECHADA (D-073) |
 | Q-26 | **O acúmulo de recompensas no portal tem limite de armazenamento, ou o 99 é só da exibição?** | Exibição limitada a 99; armazenamento limitado por tempo (ex.: 2 h de combate), igual ao limite offline, para quem entra com frequência ser recompensado. | P-08, P-09 | DECIDIDO (D-026) |
 | Q-27 | **A Energy produzida também acumula no portal (como as recompensas) ou só ao redor dos Rifters?** | Separado: Energy ao redor dos Rifters (coleta), drops de combate no portal. Mantém duas razões diferentes para se mover. | P-04 | DECIDIDO (D-027) |
 
@@ -166,7 +167,7 @@ Aprovado por: Arthur
 
 ## [docs 0.1] — 2026-12-17
 ### Adicionado
-- 2026-12-21: D-070 (lore dos Invasores) em 01 §2.1; D-071 (plano 0.2, Q-02 fechada); D-072 (nível do jogador, Q-06/Q-07 fechadas); doc 15.
+- 2026-12-21: D-070 (lore dos Invasores) em 01 §2.1; D-071 (plano 0.2, Q-02 fechada); D-072 (nível do jogador, Q-06/Q-07 fechadas); D-073 (novos Rifters, Q-25 fechada); doc 15.
 - 2026-12-19: D-064 a D-066.
 - 2026-12-19: D-059 a D-063.
 - 2026-12-19: D-056 a D-058 (rodada 5); plano 13 v2.
