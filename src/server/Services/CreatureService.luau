@@ -62,9 +62,13 @@ function CreatureService:GetRifterModels(player: Player): { Model }
 end
 
 -- Soma de uma passiva entre os Rifters com slot na dimensão (Etapa 19).
+-- Rifter derrotado (esperando voltar) não conta, como na produção.
 function CreatureService:GetPassiveTotal(player: Player, key: "TeamEnergyBonus" | "ExtraDropChance"): number
 	local total = 0
 	for _, model in modelsByPlayer[player] or {} do
+		if model:GetAttribute("DeadUntil") ~= nil then
+			continue
+		end
 		local def = CreatureConfig[model:GetAttribute("RifterId") :: string]
 		local passive = def and def.Passive
 		local value = passive and (passive :: any)[key]
