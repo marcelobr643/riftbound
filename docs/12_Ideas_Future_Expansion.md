@@ -13,6 +13,7 @@
 | I-07 | Elementos com vantagens entre si | briefing §1.2 cita "elementos" | 2+ | elementos ainda não definidos |
 | I-09 | Rifters coletores com raio/velocidade de coleta como atributo | Arthur (D-017) | 2 | |
 | I-08 | Co-op contra bosses | Claude | 4 | depende de Q-15 |
+| I-10 | Cutscene curta de abertura na primeira entrada, explicando a lore (Rifters vs. Invasores) | Arthur (D-070) | 3 | ver 01 §2.1; com impact frames (D-066) |
 
 ### Modelo
 ```

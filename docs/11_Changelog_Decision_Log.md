@@ -78,6 +78,7 @@
 | D-067 | Dimensões são lugares fechados com ambientação própria (céu próprio, ou paredes e teto), sem ver as dimensões dos outros. Aplicar na etapa de arte; greybox atual é só para lógica | Arthur | 2026-12-19 |
 | D-068 | Modelos dos Rifters em ReplicatedStorage.RifterArt; animações publicadas no grupo e tocadas pelo rig no cliente | Arthur (aprovou subir) | 2026-12-19 |
 | D-069 | Estilo visual só cel shading: sem studs (nem textura nem relevo). Formas chibi em blocos arredondados (o primeiro Ember), com contorno | Arthur | 2026-12-19 |
+| D-070 | Lore: os Rifters protegem as dimensões das incursões dos Invasores, que querem destruir todas as dimensões (motivo desconhecido). Invasores têm visual próprio e padronizado, sem seguir o tema da dimensão. Cutscene curta de abertura no futuro (01 §2.1) | Arthur | 2026-12-21 |
 
 ### A.2 Questões abertas (precisam da aprovação do Arthur)
 | ID | Questão | Recomendação do Claude | Bloqueia | Status |
@@ -163,6 +164,7 @@ Aprovado por: Arthur
 
 ## [docs 0.1] — 2026-12-17
 ### Adicionado
+- 2026-12-21: D-070 (lore dos Invasores) em 01 §2.1.
 - 2026-12-19: D-064 a D-066.
 - 2026-12-19: D-059 a D-063.
 - 2026-12-19: D-056 a D-058 (rodada 5); plano 13 v2.

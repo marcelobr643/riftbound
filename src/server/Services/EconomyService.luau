@@ -110,21 +110,46 @@ function EconomyService:GetEnergyPerSecond(player: Player): number
 	return total
 end
 
+-- Base do Rifter. O modelo importado tem uma RootPart invisível bem maior que a
+-- malha, então GetBoundingBox fica baixo demais; usa o pivô e a HalfHeight.
+local function rifterBase(model: Model): (Vector3, number)
+	local pivot = model:GetPivot().Position
+	local halfHeight = model:GetAttribute("HalfHeight")
+	if typeof(halfHeight) == "number" then
+		return pivot, pivot.Y - halfHeight
+	end
+	local cframe, size = model:GetBoundingBox()
+	return cframe.Position, cframe.Position.Y - size.Y / 2
+end
+
+-- Altura do chão em (x, z): raio para baixo que só acerta peças com colisão
+-- (Rifters, inimigos e áreas não colidem) e ignora os personagens.
+local function orbGroundY(x: number, z: number, fromY: number, fallback: number): number
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.RespectCanCollide = true
+	local ignore: { Instance } = {}
+	for _, player in Players:GetPlayers() do
+		if player.Character then
+			table.insert(ignore, player.Character)
+		end
+	end
+	params.FilterDescendantsInstances = ignore
+	local hit = Workspace:Raycast(Vector3.new(x, fromY + 8, z), Vector3.new(0, -40, 0), params)
+	return if hit then hit.Position.Y else fallback
+end
+
 -- Ponto aleatório no chão em volta do Rifter. Retorna (posição do orbe, centro do Rifter).
 -- O raio cresce com a quantidade de orbes, para 150 não ficarem amontoados.
 local function orbPosition(model: Model, orbCount: number): (Vector3, Vector3)
 	local fill = math.clamp(orbCount / EconomyConfig.MaxVisibleOrbs, 0, 1)
 	local maxRadius = EconomyConfig.OrbSpawnRadiusMax + EconomyConfig.OrbSpawnRadiusGrowth * fill
-	local cframe, size = model:GetBoundingBox()
-	local center = cframe.Position
+	local center, baseY = rifterBase(model)
 	local angle = random:NextNumber(0, math.pi * 2)
 	local radius = random:NextNumber(EconomyConfig.OrbSpawnRadiusMin, maxRadius)
-	local groundY = center.Y - size.Y / 2
-	local position = Vector3.new(
-		center.X + math.cos(angle) * radius,
-		groundY + EconomyConfig.OrbHeight,
-		center.Z + math.sin(angle) * radius
-	)
+	local x = center.X + math.cos(angle) * radius
+	local z = center.Z + math.sin(angle) * radius
+	local position = Vector3.new(x, orbGroundY(x, z, baseY, baseY) + EconomyConfig.OrbHeight, z)
 	return position, center
 end
 
