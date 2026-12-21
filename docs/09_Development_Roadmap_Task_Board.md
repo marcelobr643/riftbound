@@ -51,7 +51,7 @@ Próximo marco: **Prototype 0.2**, plano no doc 15 (Etapas 17 a 24), aprovado (D
 | ID | Tarefa | Depende de | Prioridade | Status |
 |---|---|---|---|---|
 | E-17 | Rift Surge | E-10 | P0 | MERGED (PR #21): círculo 3 s → Energy x2 por 20 s; Burst espera o Surge |
-| E-18 | Nível do jogador | E-17 | P0 | EM TESTE (branch etapa-18-nivel-jogador) |
+| E-18 | Nível do jogador | E-17 | P0 | MERGED (PR #22): XP de inimigos e eventos, títulos, slots (Lv 5 = +1 de cada) |
 
 Critérios de conclusão de cada etapa: coluna "Entrega testável" do plano 13 §5. DONE só após teste do Arthur no Studio e merge do PR.
 
