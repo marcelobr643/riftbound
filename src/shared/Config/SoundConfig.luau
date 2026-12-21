@@ -35,4 +35,14 @@ local SoundConfig: { [string]: SoundDef } = {
 	Error = { Id = 0, Volume = 0.4, Cooldown = 0.3 },
 }
 
-return SoundConfig
+-- Músicas em loop (MusicController): ilha/hub e dentro da dimensão.
+export type MusicDef = { Id: number, Volume: number }
+local Music: { [string]: MusicDef } = {
+	Island = { Id = 0, Volume = 0.25 },
+	Rift = { Id = 0, Volume = 0.25 },
+}
+
+return {
+	Sfx = SoundConfig,
+	Music = Music,
+}

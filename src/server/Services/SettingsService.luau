@@ -1,8 +1,8 @@
 --!strict
 --[[
 	SettingsService
-	Preferências do jogador salvas no perfil (Etapa 23). Hoje: SfxMuted.
-	O valor vira atributo do jogador ("SfxMuted") para o cliente ler na hora.
+	Preferências do jogador salvas no perfil (Etapa 23): SfxMuted e MusicMuted.
+	Cada valor vira atributo do jogador para o cliente ler na hora.
 ]]
 
 local Players = game:GetService("Players")
@@ -17,7 +17,7 @@ local SettingsService = {
 	LoadOrder = 5,
 }
 
-local TOGGLES: { [string]: boolean } = { SfxMuted = true }
+local TOGGLES: { [string]: boolean } = { SfxMuted = true, MusicMuted = true }
 local limiter = RateLimiter.new(5, 5)
 RateLimiter.bindPlayerCleanup(limiter)
 

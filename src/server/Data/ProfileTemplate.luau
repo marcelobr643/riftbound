@@ -42,7 +42,7 @@ export type PlayerData = {
 	LastOnline: number, -- os.time() da última saída, para o ganho offline (D-063)
 	Level: number, -- nível do jogador (Etapa 18)
 	XP: number, -- XP dentro do nível atual
-	Settings: { SfxMuted: boolean }, -- preferências do jogador (Etapa 23)
+	Settings: { SfxMuted: boolean, MusicMuted: boolean }, -- preferências do jogador (Etapa 23)
 }
 
 local function emptyOres(): OreCounts
@@ -68,7 +68,7 @@ local ProfileTemplate: PlayerData = {
 	LastOnline = 0,
 	Level = 1,
 	XP = 0,
-	Settings = { SfxMuted = false },
+	Settings = { SfxMuted = false, MusicMuted = false },
 }
 
 return ProfileTemplate

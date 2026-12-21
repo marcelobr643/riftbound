@@ -13,7 +13,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
 
-local SoundConfig = require(ReplicatedStorage:WaitForChild("Shared").Config.SoundConfig)
+local SoundConfig = require(ReplicatedStorage:WaitForChild("Shared").Config.SoundConfig).Sfx
 
 local Sfx = {}
 
