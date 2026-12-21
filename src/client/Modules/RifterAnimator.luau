@@ -12,6 +12,7 @@
 		Defeat  — DeadUntil definido (segura a última pose até renascer)
 		Collect — ProducedAt mudou (no máximo a cada COLLECT_COOLDOWN s)
 		Pickup  — PickedAt mudou (carregador pegou orbes, D-075)
+		Carry   — em loop enquanto Carrying > 0 (só braços, por cima do Walk/Idle)
 
 	RifterAnimator.attach(model) --> Animated? (nil se o modelo não tem rig/animações)
 	RifterAnimator.step(animated)  -- chamar a cada frame (Walk)
@@ -39,17 +40,33 @@ local PRIORITY: { [string]: Enum.AnimationPriority } = {
 	Idle = Enum.AnimationPriority.Idle,
 	Walk = Enum.AnimationPriority.Movement,
 	Collect = Enum.AnimationPriority.Action,
-	Pickup = Enum.AnimationPriority.Action,
+	Pickup = Enum.AnimationPriority.Action2,
+	Carry = Enum.AnimationPriority.Action,
 	Punch = Enum.AnimationPriority.Action,
 	Hit = Enum.AnimationPriority.Action2,
 	Defeat = Enum.AnimationPriority.Action4,
 }
-local LOOPED = { Idle = true, Walk = true }
+local LOOPED = { Idle = true, Walk = true, Carry = true }
 
 local function play(animated: Animated, name: string, fade: number?)
 	local track = animated.tracks[name]
 	if track then
 		track:Play(fade or 0.1)
+	end
+end
+
+-- Braços segurando a carga enquanto leva orbes (carregadores).
+local function updateCarry(animated: Animated)
+	local carry = animated.tracks.Carry
+	if carry == nil then
+		return
+	end
+	local count = animated.model:GetAttribute("Carrying")
+	local carrying = not animated.dead and typeof(count) == "number" and count > 0
+	if carrying and not carry.IsPlaying then
+		carry:Play(0.2)
+	elseif not carrying and carry.IsPlaying then
+		carry:Stop(0.2)
 	end
 end
 
@@ -81,6 +98,7 @@ local function onDeadChanged(animated: Animated)
 			defeat:Stop(0.25)
 		end
 		play(animated, "Idle", 0.25)
+		updateCarry(animated)
 	end
 end
 
@@ -142,6 +160,9 @@ function RifterAnimator.attach(model: Model): Animated?
 		animated.lastCollect = os.clock()
 		play(animated, "Collect", 0.1)
 	end)
+	model:GetAttributeChangedSignal("Carrying"):Connect(function()
+		updateCarry(animated)
+	end)
 	model:GetAttributeChangedSignal("PickedAt"):Connect(function()
 		if not animated.dead then
 			play(animated, "Pickup", 0.1)
@@ -150,6 +171,7 @@ function RifterAnimator.attach(model: Model): Animated?
 
 	play(animated, "Idle", 0)
 	onDeadChanged(animated)
+	updateCarry(animated)
 	return animated
 end
 

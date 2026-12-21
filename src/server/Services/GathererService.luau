@@ -31,6 +31,9 @@ local GathererService = {
 local STEP = 0.1
 local PICK_RADIUS = 2.5 -- studs do orbe para pegar
 local DELIVER_DISTANCE = 4.5 -- studs do portal para entregar
+local PICKUP_PAUSE = 1.2 -- s parado enquanto a animação Pickup toca
+
+local pausedUntil: { [Model]: number } = {}
 
 local homes: { [Model]: CFrame } = {}
 
@@ -72,6 +75,9 @@ local function stepGatherer(player: Player, model: Model, def: CreatureConfig.Cr
 	if homes[model] == nil then
 		homes[model] = model:GetPivot()
 	end
+	if os.clock() < (pausedUntil[model] or 0) then
+		return -- abaixado pegando o orbe
+	end
 	local uid = model:GetAttribute("Uid") :: string
 	local count = EconomyService:GetCarried(player, uid)
 	local position = model:GetPivot().Position
@@ -87,6 +93,7 @@ local function stepGatherer(player: Player, model: Model, def: CreatureConfig.Cr
 			if taken > 0 then
 				count += taken
 				model:SetAttribute("PickedAt", Workspace:GetServerTimeNow()) -- animação Pickup no cliente
+				pausedUntil[model] = os.clock() + PICKUP_PAUSE
 			end
 		end
 	elseif count > 0 then
@@ -116,6 +123,7 @@ function GathererService:Start()
 			for model in homes do
 				if model.Parent == nil then
 					homes[model] = nil
+					pausedUntil[model] = nil
 				end
 			end
 			for _, player in Players:GetPlayers() do
