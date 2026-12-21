@@ -79,12 +79,13 @@
 | D-068 | Modelos dos Rifters em ReplicatedStorage.RifterArt; animações publicadas no grupo e tocadas pelo rig no cliente | Arthur (aprovou subir) | 2026-12-19 |
 | D-069 | Estilo visual só cel shading: sem studs (nem textura nem relevo). Formas chibi em blocos arredondados (o primeiro Ember), com contorno | Arthur | 2026-12-19 |
 | D-070 | Lore: os Rifters protegem as dimensões das incursões dos Invasores, que querem destruir todas as dimensões (motivo desconhecido). Invasores têm visual próprio e padronizado, sem seguir o tema da dimensão. Cutscene curta de abertura no futuro (01 §2.1) | Arthur | 2026-12-21 |
+| D-071 | Plano do Prototype 0.2 aprovado (doc 15, Etapas 17 a 24). Fecha Q-02: Energy Burst e Rift Surge são os 2 eventos ativos; Anomaly e Boss Breach ficam passivos/automáticos | Arthur | 2026-12-21 |
 
 ### A.2 Questões abertas (precisam da aprovação do Arthur)
 | ID | Questão | Recomendação do Claude | Bloqueia | Status |
 |---|---|---|---|---|
 | Q-01 | **Conflito:** escopo de lançamento diz 3 raridades, a tabela de criaturas tem 4 (Common, Rare, Epic, Legendary). | Manter as 4 e corrigir o escopo; Voidling Legendary dá um objetivo de longo prazo. | Fase 2 | DECIDIDO (D-064) |
-| Q-02 | **Conflito:** "2 tipos de eventos ativos" no lançamento vs. 4 eventos no Dimensional Overload. Quais 2? | Energy Burst + Rift Surge como ativos; Anomaly e Boss Breach como eventos passivos/automáticos. | Fase 1 | ABERTO |
+| Q-02 | **Conflito:** "2 tipos de eventos ativos" no lançamento vs. 4 eventos no Dimensional Overload. Quais 2? | Energy Burst + Rift Surge como ativos; Anomaly e Boss Breach como eventos passivos/automáticos. | Fase 1 | FECHADA (D-071) |
 | Q-03 | Passiva do Slimey: "+15% de energia" vale para ele ou para a equipe? Duração do +5% após Energy Burst? | +15% só para o Slimey; +5% por 30 s. | P-04 | DECIDIDO (D-011) |
 | Q-04 | A Energy entra direto no saldo ou precisa ser coletada (existe Auto Collector)? | 0.1: entra direto. Coleta manual só se trouxer decisão interessante; senão, trocar Auto Collector por outro upgrade. | P-04, P-10 | DECIDIDO (D-012) |
 | Q-05 | **Conflito:** Rifters seguem o jogador no hub, mas também exploram a dimensão. A produção acontece só com o jogador dentro da dimensão? | A equipe produz sempre (é idle); visualmente aparece seguindo no hub e lutando quando o jogador está na dimensão. | P-06, P-07 | DECIDIDO (D-013) |
@@ -164,7 +165,7 @@ Aprovado por: Arthur
 
 ## [docs 0.1] — 2026-12-17
 ### Adicionado
-- 2026-12-21: D-070 (lore dos Invasores) em 01 §2.1.
+- 2026-12-21: D-070 (lore dos Invasores) em 01 §2.1; D-071 (plano 0.2, Q-02 fechada); doc 15.
 - 2026-12-19: D-064 a D-066.
 - 2026-12-19: D-059 a D-063.
 - 2026-12-19: D-056 a D-058 (rodada 5); plano 13 v2.

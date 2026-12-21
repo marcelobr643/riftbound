@@ -34,6 +34,9 @@ Remotes.Definitions = {
 	TutorialState = "S->C: { step, total, text?, target?, done } passo atual do tutorial",
 	RifterList = "S->C: { { uid, id } } Rifters do jogador (HUD Rifters)",
 	UpgradeState = "S->C: { menu, upgrades = { [id] = { level, unlocked } }, ores }",
+	SurgeStart = "S->C: { id, position, radius, holdTime, endsAt, first } círculo do Rift Surge",
+	SurgeProgress = "S->C: { id, progress } de 0 a 1",
+	SurgeEnd = "S->C: { id, result = Complete|Expired, multiplier, endsAt } fim do Rift Surge",
 	-- Cliente -> servidor
 	CollectOrbs = "C->S: { number } ids dos orbes puxados pelo ímã",
 	RifterClick = "C->S: uid: string do Rifter clicado (qualquer jogador, D-061)",

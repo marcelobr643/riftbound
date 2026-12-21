@@ -29,7 +29,7 @@ Durante a exploração, uma barra de **Dimensional Instability** sobe. Em certos
 | Evento | Interação | Status |
 |---|---|---|
 | Energy Burst | timing para multiplicar a energia recebida | DEFINIDO, entra no Prototype 0.1 |
-| Rift Surge | manter uma área pressionada alguns segundos para aumentar a produção temporariamente | PROPOSTA |
+| Rift Surge | ficar dentro de um círculo dourado 3 s (somados) para Energy ×2 por 20 s; ignorar não penaliza | DEFINIDO (D-071), Etapa 17, números em SurgeConfig |
 | Dimensional Anomaly | evento aleatório com recompensa especial | PROPOSTA |
 | Boss Breach | ameaça surge e a equipe a combate automaticamente | PROPOSTA |
 
