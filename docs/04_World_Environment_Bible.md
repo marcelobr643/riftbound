@@ -29,7 +29,9 @@ Verdant Rift fica **no mesmo place** do hub, numa área separada do mapa; o port
 | Inimigo 2 | [ABERTO] |
 | Inimigo 3 | [ABERTO] |
 
-Recomendação para o Inimigo 1: criatura pequena da floresta (cristal com musgo ou "broto" hostil), coerente com Verdant Rift e barata de modelar. Precisa de aprovação.
+> **Atualização 2026-12-21 (D-070):** os inimigos são os Invasores da lore (01 §2.1), com um visual próprio e padronizado que não depende da dimensão. A recomendação abaixo (inimigo temático da floresta) fica substituída. O Rift Mite atual é placeholder.
+
+Recomendação antiga para o Inimigo 1: criatura pequena da floresta (cristal com musgo ou "broto" hostil), coerente com Verdant Rift e barata de modelar. Precisa de aprovação.
 
 ## 4. Boss — Rift Guardian [PROPOSTA]
 Golem de madeira e pedra com cristal azul no peito; três fases de comportamento. Arena dentro de Verdant Rift: [ABERTO].
@@ -44,3 +46,4 @@ Gerado por `tools/BuildGreybox.luau` (rodar no Studio em modo Edit; idempotente)
 - 6 cópias de Verdant Rift (200×200) longe do hub (Z=3000), uma por ilha, com ReturnPortal, ArrivalPoint, RifterArea (onde os Rifters coletam) e EnemyArea.
 - O Baseplate e o SpawnLocation padrão foram movidos para ServerStorage.LegacyDefaults.
 - Arte final da ilha do jogador entra na Etapa 15 (D-059).
+- **Dimensões fechadas [D-067]:** na etapa de arte, cada Verdant Rift vira um espaço fechado (paredes + teto, ou céu próprio). Proposta técnica: ao entrar (atributo InRift), o cliente troca Sky/Atmosphere/Lighting localmente para o tema da dimensão e restaura ao sair.

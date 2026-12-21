@@ -15,6 +15,14 @@ Legenda: **[DEFINIDO]** veio do briefing como decisão · **[PROPOSTA]** do brie
 ## 2. Conceito
 O jogador é um explorador dimensional que encontra um núcleo capaz de criar criaturas chamadas **Rifters**. Os Rifters exploram fendas dimensionais, produzem recursos, combatem ameaças e desbloqueiam novas possibilidades. [DEFINIDO]
 
+## 2.1 Lore (referência, não é instrução) [Arthur, 2026-12-21]
+Só para dar uma noção do mundo; nada aqui obriga o design.
+- Nós somos os **Rifters**. O objetivo é proteger as dimensões das **incursões** que estão acontecendo.
+- As incursões são feitas pelos **Invasores** (nome provisório). Eles querem destruir todas as dimensões, por um motivo ainda desconhecido.
+- Os Invasores têm um visual próprio e padronizado. O modelo deles **não** segue o tema da dimensão onde aparecem (D-070).
+- Futuro: uma cutscene curta na primeira entrada no jogo, explicando essa lore (ver 12).
+- 🧠 Ainda em aberto: o nome dos Invasores, o visual padrão deles e o motivo da destruição. O Arthur ainda vai pensar.
+
 ## 3. Fantasia do jogador [DEFINIDO]
 - Criar e colecionar Rifters com personalidade, atributos, elementos e raridades.
 - Enviar equipes para dimensões que geram recursos automaticamente.
