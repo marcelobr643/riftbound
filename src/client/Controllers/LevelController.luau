@@ -16,6 +16,7 @@ local TweenService = game:GetService("TweenService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared.Remotes)
 local ImpactFrame = require(script.Parent.Parent.Modules.ImpactFrame)
+local Sfx = require(script.Parent.Parent.Modules.Sfx)
 
 local LevelController = {}
 
@@ -128,6 +129,7 @@ local function showLevelUp(level: number, title: string, newSlots: boolean)
 	local main = banner :: TextLabel
 	local sub = subBanner :: TextLabel
 	ImpactFrame.play(nil, "strong", COLORS.gold)
+	Sfx.play("LevelUp")
 	main.Visible = true
 	sub.Visible = true
 	sub.Text = if newSlots then `Lv {level} · {title} · New Rifter slots!` else `Lv {level} · {title}`

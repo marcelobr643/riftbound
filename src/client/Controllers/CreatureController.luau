@@ -20,6 +20,7 @@ local Workspace = game:GetService("Workspace")
 
 local Client = script.Parent.Parent
 local ImpactFrame = require(Client.Modules.ImpactFrame)
+local Sfx = require(Client.Modules.Sfx)
 local ModelFx = require(Client.Modules.ModelFx)
 local RifterAnimator = require(Client.Modules.RifterAnimator)
 
@@ -159,8 +160,10 @@ local function onEnemyDead(entry: Watched)
 	local killedBy = getNumber(model, "KilledBy")
 	if killedBy == Players.LocalPlayer.UserId then
 		ImpactFrame.play(model, "strong")
+		Sfx.play("EnemyDefeat")
 	elseif isNear(model) then
 		ImpactFrame.play(model, "light")
+		Sfx.play("EnemyDefeat")
 	end
 	-- Encolhe e some (o servidor destrói o modelo logo depois)
 	local value = Instance.new("NumberValue")

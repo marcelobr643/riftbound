@@ -182,6 +182,7 @@ local function onRequest(player: Player, upgradeId: any)
 		Remotes.get("Notify"):FireClient(player, {
 			text = `{def.DisplayName} Lv {level}! {def.EffectLabel} {UpgradeMath.formatEffect(def, level)}`,
 			kind = "success",
+			upgradeId = def.Id,
 		})
 	elseif reason and reason ~= "RateLimited" then
 		local text = FAIL_TEXT[reason]

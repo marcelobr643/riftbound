@@ -23,6 +23,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local EconomyConfig = require(Shared.Config.EconomyConfig)
 local Remotes = require(Shared.Remotes)
+local Sfx = require(script.Parent.Parent.Modules.Sfx)
 
 local OrbController = {}
 
@@ -160,6 +161,7 @@ local function step()
 			if alpha >= 1 then
 				table.insert(pendingIds, id)
 				removeOrb(id)
+				Sfx.play("OrbCollect")
 				continue
 			end
 			local eased = TweenService:GetValue(alpha, Enum.EasingStyle.Quad, Enum.EasingDirection.In)

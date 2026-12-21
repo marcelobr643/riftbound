@@ -27,6 +27,7 @@ local EggConfig = require(Shared.Config.EggConfig)
 local RarityConfig = require(Shared.Config.RarityConfig)
 local Remotes = require(Shared.Remotes)
 local ImpactFrame = require(script.Parent.Parent.Modules.ImpactFrame)
+local Sfx = require(script.Parent.Parent.Modules.Sfx)
 local RifterAnimator = require(script.Parent.Parent.Modules.RifterAnimator)
 local RifterArt = require(Shared.Modules.RifterArt)
 local RifterViewport = require(script.Parent.Parent.Modules.RifterViewport)
@@ -310,10 +311,12 @@ local function playWorld(info: HatchInfo, spot: BasePart)
 		rift.Color = color
 		tween(rift, duration * 0.5, { Size = Vector3.new(1 + step * 0.6, 6 + step * 2.5, 0.3) }, Enum.EasingStyle.Back)
 		ImpactFrame.play(egg, "strong", color)
+		Sfx.play("EggRarityUp", (step - 1) * 0.08)
 		hideRealEgg(true) -- o próximo ovo pode chegar do servidor no meio da cena
 		local label = bigText(gui, string.upper(rarity), color, 0.2, 0.08)
 		popText(label)
 		-- ovo treme
+		Sfx.play("EggShake")
 		for _ = 1, 3 do
 			egg:PivotTo(eggCFrame * CFrame.Angles(0, 0, math.rad(math.random(-10, 10))))
 			task.wait(duration / 4)
@@ -326,6 +329,7 @@ local function playWorld(info: HatchInfo, spot: BasePart)
 	-- Casca racha: ovo some, Rifter aparece
 	local color = rarityColor(info.rarity)
 	ImpactFrame.play(egg, "strong", color)
+	Sfx.play("EggReveal")
 	tweenScale(egg, 1, 0.05, 0.15)
 	local rifter = revealModel(info.rifterId)
 	-- De frente para a câmera
@@ -441,6 +445,8 @@ local function playScreen(info: HatchInfo)
 		rift.BackgroundColor3 = color
 		tween(rift, duration * 0.5, { Size = UDim2.fromOffset(18 + step * 10, 160 + step * 70) }, Enum.EasingStyle.Back)
 		ImpactFrame.play(nil, "strong", color)
+		Sfx.play("EggRarityUp", (step - 1) * 0.08)
+		Sfx.play("EggShake")
 		local label = bigText(backdrop, string.upper(rarity), color, 0.18, 0.08)
 		popText(label)
 		for _ = 1, 3 do
@@ -455,6 +461,7 @@ local function playScreen(info: HatchInfo)
 	-- Revelação
 	local color = rarityColor(info.rarity)
 	ImpactFrame.play(nil, "strong", color)
+	Sfx.play("EggReveal")
 	tween(eggScale, 0.15, { Scale = 0 })
 	local def = CreatureConfig[info.rifterId]
 	local reveal = Instance.new("ViewportFrame")

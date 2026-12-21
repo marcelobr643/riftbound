@@ -19,6 +19,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local OreConfig = require(Shared.Config.OreConfig)
 local Remotes = require(Shared.Remotes)
 local ImpactFrame = require(script.Parent.Parent.Modules.ImpactFrame)
+local Sfx = require(script.Parent.Parent.Modules.Sfx)
 local UIController = require(script.Parent.UIController)
 
 local AltarController = {}
@@ -178,6 +179,7 @@ local function onDrop(payload: any)
 	if payload.rare == true and best then
 		UIController:Toast(`Rare drop: {best}! It's waiting at your Altar.`, "success")
 		ImpactFrame.play(nil, "light")
+		Sfx.play("RareDrop")
 	end
 end
 
@@ -186,10 +188,19 @@ function AltarController:Start()
 		if typeof(payload) ~= "table" then
 			return
 		end
+		local before = 0
+		for _, amount in storage do
+			before += amount
+		end
 		storage = {}
+		local after = 0
 		for _, ore in OreConfig.Order do
 			local amount = payload[ore]
 			storage[ore] = if typeof(amount) == "number" then amount else 0
+			after += storage[ore]
+		end
+		if before > 0 and after == 0 then
+			Sfx.play("AltarCollect") -- recolheu o altar
 		end
 		render()
 	end)

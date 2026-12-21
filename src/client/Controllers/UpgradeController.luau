@@ -20,6 +20,7 @@ local UpgradeConfig = require(Shared.Config.UpgradeConfig)
 local NumberFormatter = require(Shared.Modules.NumberFormatter)
 local UpgradeMath = require(Shared.Modules.UpgradeMath)
 local Remotes = require(Shared.Remotes)
+local Sfx = require(script.Parent.Parent.Modules.Sfx)
 local PanelManager = require(script.Parent.Parent.Modules.PanelManager)
 
 local UpgradeController = {}
@@ -346,6 +347,9 @@ function UpgradeController:Start()
 		end
 	end)
 	Remotes.get("Notify").OnClientEvent:Connect(function(payload: any)
+		if typeof(payload) == "table" and payload.kind == "success" and typeof(payload.upgradeId) == "string" then
+			Sfx.play("UpgradeBuy")
+		end
 		if typeof(payload) == "table" and payload.kind == "error" and typeof(payload.upgradeId) == "string" then
 			local card = cards[payload.upgradeId]
 			if card then

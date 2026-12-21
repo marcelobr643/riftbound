@@ -22,6 +22,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared.Remotes)
 local ImpactFrame = require(script.Parent.Parent.Modules.ImpactFrame)
+local Sfx = require(script.Parent.Parent.Modules.Sfx)
 
 local EventController = {}
 
@@ -205,8 +206,12 @@ local function showResult(grade: string, multiplier: number)
 	TweenService:Create(scale, TweenInfo.new(0.25, Enum.EasingStyle.Back), { Scale = 1 }):Play()
 	if grade == "Perfect" then
 		ImpactFrame.play(nil, "strong")
+		Sfx.play("BurstPerfect")
 	elseif grade == "Good" then
 		ImpactFrame.play(nil, "light")
+		Sfx.play("BurstGood")
+	else
+		Sfx.play("BurstMiss")
 	end
 	task.delay(1.4, function()
 		TweenService:Create(label, TweenInfo.new(0.4), { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()
@@ -273,6 +278,7 @@ function EventController:Start()
 		if typeof(payload) ~= "table" or typeof(payload.id) ~= "string" then
 			return
 		end
+		Sfx.play("BurstStart")
 		current = {
 			id = payload.id,
 			startAt = payload.startAt,

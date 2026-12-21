@@ -16,6 +16,7 @@ local EconomyConfig = require(Shared.Config.EconomyConfig)
 local OreConfig = require(Shared.Config.OreConfig)
 local NumberFormatter = require(Shared.Modules.NumberFormatter)
 local Remotes = require(Shared.Remotes)
+local Sfx = require(script.Parent.Parent.Modules.Sfx)
 
 local UIController = {}
 
@@ -190,6 +191,9 @@ function UIController:Start()
 	Remotes.get("Notify").OnClientEvent:Connect(function(payload: { text: string, kind: string? })
 		if typeof(payload) == "table" and typeof(payload.text) == "string" then
 			self:Toast(payload.text, payload.kind)
+			if payload.kind == "error" then
+				Sfx.play("Error")
+			end
 		end
 	end)
 end

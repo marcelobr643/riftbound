@@ -8,10 +8,13 @@
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
 
+local Sfx = require(script.Parent.Parent.Modules.Sfx)
+
 local GathererController = {}
 
 local ORB_COLOR = Color3.fromRGB(110, 235, 255)
 local CAPACITY = 5 -- só para desenhar; o limite real fica no servidor (CreatureConfig)
+local lastCount: { [Model]: number } = {}
 
 local function label(model: Model): TextLabel?
 	local base = model.PrimaryPart
@@ -51,6 +54,11 @@ local function refresh()
 	if rifters == nil then
 		return
 	end
+	for model in lastCount do
+		if model.Parent == nil then
+			lastCount[model] = nil
+		end
+	end
 	for _, model in rifters:GetChildren() do
 		if model:IsA("Model") and model:GetAttribute("Role") == "Gatherer" then
 			local dots = label(model)
@@ -58,6 +66,10 @@ local function refresh()
 			if dots then
 				local n = if typeof(count) == "number" then math.clamp(count, 0, CAPACITY) else 0
 				dots.Text = string.rep("●", n) .. string.rep("○", CAPACITY - n)
+				if n == 0 and (lastCount[model] or 0) > 0 then
+					Sfx.play("Deliver") -- entregou no portal
+				end
+				lastCount[model] = n
 			end
 		end
 	end

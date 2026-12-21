@@ -20,6 +20,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared.Remotes)
 local ImpactFrame = require(script.Parent.Parent.Modules.ImpactFrame)
+local Sfx = require(script.Parent.Parent.Modules.Sfx)
 
 local SurgeController = {}
 
@@ -231,6 +232,7 @@ local function onEnd(payload: any)
 	if payload.result == "Complete" then
 		current.bar.Size = UDim2.fromScale(1, 1)
 		ImpactFrame.play(current.ring, "strong", GOLD)
+		Sfx.play("SurgeComplete")
 		buffMultiplier = if typeof(payload.multiplier) == "number" then payload.multiplier else 1
 		buffEndsAt = if typeof(payload.endsAt) == "number" then payload.endsAt else 0
 	end
@@ -248,6 +250,7 @@ function SurgeController:Start()
 			and typeof(payload.endsAt) == "number"
 		then
 			build(payload)
+			Sfx.play("SurgeAppear")
 		end
 	end)
 	Remotes.get("SurgeProgress").OnClientEvent:Connect(function(payload: any)

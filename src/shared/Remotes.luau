@@ -46,6 +46,7 @@ Remotes.Definitions = {
 	PunchRequest = "C->S: enemyId: string",
 	EventInteraction = "C->S: { id, t } toque no Energy Burst (t = GetServerTimeNow do cliente)",
 	EggRequest = "C->S: eggId: string",
+	SettingToggle = "C->S: name: string (liga/desliga uma preferência, ex.: SfxMuted)",
 } :: { [string]: string }
 
 local FOLDER_NAME = "Remotes"

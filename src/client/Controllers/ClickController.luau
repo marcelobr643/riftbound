@@ -21,6 +21,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ClickConfig = require(Shared.Config.ClickConfig)
 local CombatConfig = require(Shared.Config.CombatConfig)
 local Remotes = require(Shared.Remotes)
+local Sfx = require(script.Parent.Parent.Modules.Sfx)
 local ModelFx = require(script.Parent.Parent.Modules.ModelFx)
 local UIController = require(script.Parent.UIController)
 
@@ -169,10 +170,12 @@ local function onPointer(screenPosition: Vector2)
 			return
 		end
 		Remotes.get("PunchRequest"):FireServer(model:GetAttribute("Uid"))
+		Sfx.play("Punch")
 		ModelFx.bounce(model, 0.9)
 		return
 	end
 	Remotes.get("RifterClick"):FireServer(model:GetAttribute("Uid"))
+	Sfx.play("RifterClick")
 	ModelFx.bounce(model, 1.12)
 	ModelFx.floatingText(model, `+{math.floor(ClickConfig.BoostPerClick * 100 + 0.5)}%`, BOOST_COLOR)
 end
