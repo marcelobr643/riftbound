@@ -277,10 +277,10 @@ function EconomyService:NearestOrb(player: Player, position: Vector3): Vector3?
 	local best: Vector3? = nil
 	local bestDistance = math.huge
 	for _, orb in ledger:list() do
-		local orbPosition = orb.position :: Vector3
-		local distance = (orbPosition - position).Magnitude
+		local spot = orb.position :: Vector3
+		local distance = (spot - position).Magnitude
 		if distance < bestDistance then
-			best, bestDistance = orbPosition, distance
+			best, bestDistance = spot, distance
 		end
 	end
 	return best

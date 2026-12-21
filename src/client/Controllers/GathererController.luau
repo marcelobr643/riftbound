@@ -22,9 +22,11 @@ local function label(model: Model): TextLabel?
 	if billboard == nil then
 		local gui = Instance.new("BillboardGui")
 		gui.Name = "Carry"
-		gui.Size = UDim2.fromOffset(110, 22)
+		gui.Size = UDim2.fromOffset(130, 26)
 		gui.StudsOffset = Vector3.new(0, ((model:GetAttribute("HalfHeight") :: number?) or 1.5) + 0.8, 0)
 		gui.MaxDistance = 80
+		gui.AlwaysOnTop = true -- não some atrás dos orbes
+		gui.LightInfluence = 0 -- não apaga na caverna escura
 		gui.Parent = base
 		local text = Instance.new("TextLabel")
 		text.Name = "Dots"
@@ -33,7 +35,8 @@ local function label(model: Model): TextLabel?
 		text.Font = Enum.Font.FredokaOne
 		text.TextScaled = true
 		text.TextColor3 = ORB_COLOR
-		text.TextStrokeTransparency = 0.2
+		text.TextStrokeTransparency = 0
+		text.TextStrokeColor3 = Color3.fromRGB(10, 30, 50)
 		text.Parent = gui
 		billboard = gui
 	end
