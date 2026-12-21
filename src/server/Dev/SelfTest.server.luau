@@ -14,6 +14,7 @@ local RateLimiter = require(Shared.Modules.RateLimiter)
 local Remotes = require(Shared.Remotes)
 local UpgradeConfig = require(Shared.Config.UpgradeConfig)
 local UpgradeMath = require(Shared.Modules.UpgradeMath)
+local LevelConfig = require(Shared.Config.LevelConfig)
 local OrbLedger = require(game:GetService("ServerScriptService").Server.Modules.OrbLedger)
 
 local passed, failed = 0, 0
@@ -67,6 +68,15 @@ check("upgrade custo nv6 cobre", UpgradeMath.getCost(UpgradeConfig.EnergyGenerat
 check("upgrade sem minério nv5", UpgradeMath.getCost(UpgradeConfig.EnergyGenerator, 4).Ores.Copper, nil)
 check("upgrade efeito nv2", UpgradeMath.formatEffect(UpgradeConfig.EnergyGenerator, 2), "x1.32")
 check("upgrade linear nv3", UpgradeMath.formatEffect(UpgradeConfig.StabilityCore, 3), "+30%")
+
+-- LevelConfig (nível do jogador, Etapa 18; números ILUSTRATIVOS)
+check("nivel xp nv1", LevelConfig.xpToNext(1), 100)
+check("nivel xp nv2", LevelConfig.xpToNext(2), 135)
+local lv, xpLeft, gained = LevelConfig.addXP(1, 90, 20)
+check("nivel sobe 1 e sobra", `{lv}/{xpLeft}/{gained}`, "2/10/1")
+check("nivel titulo 5", LevelConfig.title(5), "Rift Explorer")
+check("nivel slots nv4", select(1, LevelConfig.slots(4)), 1)
+check("nivel slots nv5", select(1, LevelConfig.slots(5)), 2)
 
 -- Remotes (criados pelo ServerMain; espera até 5 s porque os scripts rodam em paralelo)
 local remotesFolder = ReplicatedStorage:WaitForChild("Remotes", 5)

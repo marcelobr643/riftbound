@@ -40,6 +40,8 @@ export type PlayerData = {
 	TutorialStep: number,
 	Unlocks: { [string]: boolean }, -- marcos já liberados (ex.: UpgradesMenu, EnergyBurst)
 	LastOnline: number, -- os.time() da última saída, para o ganho offline (D-063)
+	Level: number, -- nível do jogador (Etapa 18)
+	XP: number, -- XP dentro do nível atual
 }
 
 local function emptyOres(): OreCounts
@@ -63,6 +65,8 @@ local ProfileTemplate: PlayerData = {
 	TutorialStep = 0,
 	Unlocks = {},
 	LastOnline = 0,
+	Level = 1,
+	XP = 0,
 }
 
 return ProfileTemplate

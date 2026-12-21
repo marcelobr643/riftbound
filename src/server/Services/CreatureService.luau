@@ -7,6 +7,9 @@
 	Onde ficam: Workspace.Dimensions.VerdantRift_N.Rifters.<Uid>
 	Atributos de cada modelo: Uid, RifterId, OwnerUserId, RiftIndex, Role, Health, MaxHealth.
 	Coletores ficam na RifterArea; lutadores na borda da EnemyArea.
+	Slots (Etapa 18): o nível do jogador limita quantos de cada função ficam na
+	dimensão (LevelConfig.slots). Os de raridade maior entram primeiro; os outros
+	descansam (aparecem na HUD Rifters com active = false).
 
 	API:
 		CreatureService:GetRifterModels(player) --> { Model }
@@ -21,6 +24,7 @@ local ServerScriptService = game:GetService("ServerScriptService")
 local Workspace = game:GetService("Workspace")
 
 local CreatureConfig = require(ReplicatedStorage.Shared.Config.CreatureConfig)
+local LevelConfig = require(ReplicatedStorage.Shared.Config.LevelConfig)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local RarityConfig = require(ReplicatedStorage.Shared.Config.RarityConfig)
 local RifterArt = require(ReplicatedStorage.Shared.Modules.RifterArt)
@@ -203,6 +207,32 @@ function CreatureService:SpawnAll(player: Player)
 		end
 	end
 
+	-- Slots pelo nível: raridade maior primeiro; empate, quem veio antes.
+	local collectorSlots, fighterSlots = LevelConfig.slots(data.Level or 1)
+	local order: { [OwnedRifter]: number } = {}
+	for i, owned in data.Rifters do
+		order[owned] = i
+	end
+	local active: { [string]: boolean } = {}
+	local function pick(group: { OwnedRifter }, slots: number): { OwnedRifter }
+		table.sort(group, function(a, b)
+			local ra = RarityConfig.rank(CreatureConfig[a.Id].Rarity)
+			local rb = RarityConfig.rank(CreatureConfig[b.Id].Rarity)
+			if ra ~= rb then
+				return ra > rb
+			end
+			return order[a] < order[b]
+		end)
+		local chosen = {}
+		for i = 1, math.min(slots, #group) do
+			table.insert(chosen, group[i])
+			active[group[i].Uid] = true
+		end
+		return chosen
+	end
+	collectors = pick(collectors, collectorSlots)
+	fighters = pick(fighters, fighterSlots)
+
 	local list: { Model } = {}
 	local function place(group: { OwnedRifter }, area: BasePart?)
 		for slot, owned in group do
@@ -222,9 +252,13 @@ function CreatureService:SpawnAll(player: Player)
 	modelsByPlayer[player] = list
 
 	-- Lista para a HUD Rifters do cliente
+	local slotLevel = LevelConfig.nextSlotLevel(data.Level or 1)
 	local summary = {}
 	for _, owned in data.Rifters do
-		table.insert(summary, { uid = owned.Uid, id = owned.Id })
+		table.insert(
+			summary,
+			{ uid = owned.Uid, id = owned.Id, active = active[owned.Uid] == true, slotLevel = slotLevel }
+		)
 	end
 	Remotes.get("RifterList"):FireClient(player, summary)
 	for _, callback in spawnedCallbacks do
