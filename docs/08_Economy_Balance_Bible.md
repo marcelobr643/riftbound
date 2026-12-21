@@ -97,3 +97,11 @@ Validar diversão antes de monetizar. Futuro: slots, inventário e conveniência
 
 ## 8. Métricas a acompanhar [DEFINIDO]
 Conclusão do tutorial · segunda criatura · primeiro evento · primeiro boss · retorno D1 · tempo até o próximo objetivo.
+
+
+## Ovos (Etapa 20, D-074) [ILUSTRATIVO]
+| Ovo | Preço | Crescimento | Chances |
+|---|---|---|---|
+| Starter Egg | grátis, 1 vez | — | Slimey 100% |
+| Fighter Egg | 100, 1 vez | — | Ember 100% |
+| Crystal Egg | 2.500 | ×1,25 por abertura (2.500, 3.125, 3.906, 4.883…) | Pebble 50%, Frost 30%, Nyx 15%, Solarius 5% |

@@ -23,6 +23,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local CreatureConfig = require(Shared.Config.CreatureConfig)
+local EggConfig = require(Shared.Config.EggConfig)
 local RarityConfig = require(Shared.Config.RarityConfig)
 local Remotes = require(Shared.Remotes)
 local ImpactFrame = require(script.Parent.Parent.Modules.ImpactFrame)
@@ -95,6 +96,12 @@ local function revealModel(rifterId: string): Model
 end
 
 -- Ovo da cena: modelo final (EggArt) se existir; senão placeholder.
+-- Cor do ovo provisório (sem modelo final em EggArt).
+local function eggColor(eggId: string?): Color3
+	local def = if eggId then EggConfig[eggId] else nil
+	return (def and def.PlaceholderColor) or EGG_COLOR
+end
+
 local function sceneEgg(eggId: string): Model
 	local art = RifterArt.build(eggId, "EggArt")
 	if art then
@@ -106,7 +113,7 @@ local function sceneEgg(eggId: string): Model
 	local part = Instance.new("Part")
 	part.Shape = Enum.PartType.Ball
 	part.Size = Vector3.new(5, 5, 5)
-	part.Color = EGG_COLOR
+	part.Color = eggColor(eggId)
 	part.Material = Enum.Material.SmoothPlastic
 	part.Anchored = true
 	part.CanCollide = false
@@ -409,7 +416,7 @@ local function playScreen(info: HatchInfo)
 		egg = viewport
 	else
 		local frame = Instance.new("Frame")
-		frame.BackgroundColor3 = EGG_COLOR
+		frame.BackgroundColor3 = eggColor(info.eggId)
 		frame.BorderSizePixel = 0
 		local eggCorner = Instance.new("UICorner")
 		eggCorner.CornerRadius = UDim.new(0.5, 0)
