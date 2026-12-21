@@ -54,6 +54,11 @@ Próximo marco: **Prototype 0.2**, plano no doc 15 (Etapas 17 a 24), aprovado (D
 | E-18 | Nível do jogador | E-17 | P0 | MERGED (PR #22): XP de inimigos e eventos, títulos, slots (Lv 5 = +1 de cada) |
 | E-19 | Mais Rifters | E-18 | P0 | MERGED (PR #23): Frost, Nyx, Solarius e Pebble com placeholder; arte espera as referências do Arthur |
 | E-20 | Ovo 3 | E-19 | P0 | MERGED (PR #24): Crystal Egg (D-074) e Pebble carregador (D-075) |
+| E-21/22 | Invasores e Boss Breach | E-20 | P1 | ADIADAS: Arthur ainda vai definir o visual dos Invasores (2026-12-21) |
+| E-23 | Sons e música | E-20 | P1 | EM ANDAMENTO (branch etapa-23-sons): código pronto (SoundConfig, Sfx, MusicController, botões Sound/Music salvos no perfil); faltam escolher os sons (biblioteca do Roblox + CC0, aprovado pelo Arthur) |
+| Arte | Modelos de Pebble, Frost, Nyx e Solarius | E-19 | P1 | PRONTOS no Blender (art\*_v1.blend, fora do git); esperando aprovação do Arthur para enviar ao Roblox. Gatilhos Pickup/Carry na branch etapa-19-arte-novos-rifters |
+
+**Pausado em 2026-12-21, 15:25 (pedido do Arthur).** Para retomar: aprovar os modelos (card), escolher os sons e testar a E-23.
 
 Critérios de conclusão de cada etapa: coluna "Entrega testável" do plano 13 §5. DONE só após teste do Arthur no Studio e merge do PR.
 
