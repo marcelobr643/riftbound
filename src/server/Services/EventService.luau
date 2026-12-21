@@ -18,6 +18,8 @@
 		EventService:Submit(player, id, t) --> (grade?, reason?)
 		EventService:GetInfo(player) --> { instability, eventActive, multiplier, buffLeft }
 		EventService:GetActiveEvent(player) --> { id, startAt, perfectAt, endAt, ... }? (testes)
+		EventService:AddBlocker(fn(player) -> boolean) -- outro evento na tela segura o Burst
+		  (a barra fica cheia e o Burst começa quando o bloqueio acaba)
 ]]
 
 local Players = game:GetService("Players")
@@ -61,6 +63,20 @@ type State = {
 
 local states: { [Player]: State } = {}
 local eventCounter = 0
+local blockers: { (Player) -> boolean } = {}
+
+function EventService:AddBlocker(blocker: (Player) -> boolean)
+	table.insert(blockers, blocker)
+end
+
+local function isBlocked(player: Player): boolean
+	for _, blocker in blockers do
+		if blocker(player) then
+			return true
+		end
+	end
+	return false
+end
 
 local function now(): number
 	return Workspace:GetServerTimeNow()
@@ -219,7 +235,7 @@ function EventService:AddInstability(player: Player, amount: number)
 		return
 	end
 	state.instability = math.clamp(state.instability + amount, 0, BurstConfig.Max)
-	if state.instability >= BurstConfig.Max then
+	if state.instability >= BurstConfig.Max and not isBlocked(player) then
 		self:StartBurst(player)
 	end
 end
@@ -231,6 +247,7 @@ local function step(player: Player)
 		finish(player, state, "Miss") -- não tocou a tempo
 	end
 	if CombatService:IsActive(player) and isInOwnRift(player) and state.event == nil then
+		-- Também começa o Burst que ficou esperando um bloqueio (ex.: Rift Surge) acabar.
 		EventService:AddInstability(player, BurstConfig.PassivePerSecond * STEP)
 	end
 	pushState(player, false)

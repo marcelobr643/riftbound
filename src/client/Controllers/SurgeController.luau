@@ -23,7 +23,7 @@ local ImpactFrame = require(script.Parent.Parent.Modules.ImpactFrame)
 
 local SurgeController = {}
 
-local GOLD = Color3.fromRGB(255, 200, 70)
+local GOLD = Color3.fromRGB(255, 176, 40)
 local GOLD_LIGHT = Color3.fromRGB(255, 236, 160)
 local PANEL = Color3.fromRGB(20, 24, 40)
 
@@ -108,7 +108,8 @@ local function build(payload: any)
 		Size = Vector3.new(0.3, radius * 2, radius * 2),
 		CFrame = ringCFrame,
 		Color = GOLD,
-		Transparency = 0.55,
+		Material = Enum.Material.SmoothPlastic, -- Neon fica amarelo-limão com a luz verde da caverna
+		Transparency = 0.3,
 	})
 	local fill = part(model, "Fill", {
 		Shape = Enum.PartType.Cylinder,
@@ -275,7 +276,7 @@ function SurgeController:Start()
 			fill.Size = Vector3.new(fill.Size.X, diameter, diameter)
 			current.bar.Size = UDim2.fromScale(current.shown, 1)
 			local pulse = 0.5 + 0.5 * math.sin(os.clock() * 4)
-			current.ring.Transparency = 0.45 + 0.2 * pulse
+			current.ring.Transparency = 0.2 + 0.2 * pulse
 			current.beam.Transparency = 0.84 + 0.08 * pulse
 			local left = math.max(0, math.ceil(current.endsAt - serverNow()))
 			if current.timer.Text ~= "Stand in the circle!" or current.shown > 0.02 then

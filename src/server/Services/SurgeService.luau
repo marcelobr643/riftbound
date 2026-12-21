@@ -256,6 +256,11 @@ local function step(player: Player)
 end
 
 function SurgeService:Start()
+	-- Com o círculo no chão, o Energy Burst espera (os dois não se sobrepõem).
+	EventService:AddBlocker(function(player)
+		local state = states[player]
+		return state ~= nil and state.surge ~= nil
+	end)
 	EconomyService:AddRateModifier(function(player)
 		return self:GetMultiplier(player)
 	end)
