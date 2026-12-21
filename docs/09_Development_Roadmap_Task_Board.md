@@ -44,7 +44,13 @@ Observação: o Prototype 0.1 é um subconjunto da Fase 1. Proposta: tratá-lo c
 | E-13 | Tutorial | E-04…E-10 | P1 | MERGED (PR #14), testado no Studio pelo Claude; falta a conferência do Arthur |
 | E-14 | Offline (1%, sem limite) | E-05 | P2 | MERGED (PR #12), testado no Studio pelo Claude; falta a conferência do Arthur |
 | E-15 | Arte da primeira impressão | decisão de arte (13 §7) | P1 | MERGED (PRs #16 e #18): Slimey, Ember, ovos, ilhas, hub e cavernas das dimensões |
-| E-16 | Teste de jogo | todas | P0 | PRONTO PARA O ARTHUR (roteiro no doc 10) |
+| E-16 | Teste de jogo | todas | P0 | DONE: Arthur testou e aprovou (2026-12-21) |
+
+Próximo marco: **Prototype 0.2**, plano no doc 15 (Etapas 17 a 24), aprovado (D-071).
+
+| ID | Tarefa | Depende de | Prioridade | Status |
+|---|---|---|---|---|
+| E-17 | Rift Surge | E-10 | P0 | MERGED (PR #21): círculo 3 s → Energy x2 por 20 s; Burst espera o Surge |
 
 Critérios de conclusão de cada etapa: coluna "Entrega testável" do plano 13 §5. DONE só após teste do Arthur no Studio e merge do PR.
 

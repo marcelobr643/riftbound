@@ -32,6 +32,9 @@
 		"BurstInfo", userId               --> JSON { instability, eventActive, multiplier, buffLeft, eps }
 		"AddInstability", userId, amount  --> soma % na barra (100 = começa o Energy Burst)
 		"StartBurst", userId              --> começa um Energy Burst agora
+		"SurgeInfo", userId               --> JSON { active, progress, multiplier, buffLeft, nextIn, eps }
+		"StartSurge", userId              --> começa um Rift Surge agora (precisa das condições normais)
+		"GoToSurge", userId               --> põe o personagem no centro do círculo do Rift Surge
 		"SubmitBurst", userId, offset     --> espera e toca em perfectAt + offset s
 		                                      (0 = Perfect, 0.12 = Good, 0.4 = Miss); { grade, reason }
 		"GoToCollectors", userId          --> leva o personagem até o 1º Rifter coletor (testa o ímã)
@@ -61,6 +64,7 @@ local UpgradeService = require(Services.UpgradeService)
 local CombatService = require(Services.CombatService)
 local DropService = require(Services.DropService)
 local EventService = require(Services.EventService)
+local SurgeService = require(Services.SurgeService)
 local OfflineService = require(Services.OfflineService)
 local TutorialService = require(Services.TutorialService)
 local EnemyConfig = require(game:GetService("ReplicatedStorage").Shared.Config.EnemyConfig)
@@ -316,6 +320,25 @@ local commands: { [string]: (Player, ...any) -> any } = {
 		end
 		local grade, reason = EventService:Submit(player, event.id, workspace:GetServerTimeNow())
 		return HttpService:JSONEncode({ grade = grade, reason = reason, info = EventService:GetInfo(player) })
+	end,
+	SurgeInfo = function(player)
+		local info = SurgeService:GetInfo(player) :: any
+		info.eps = EconomyService:GetEnergyPerSecond(player)
+		info.position = if info.position then tostring(info.position) else nil
+		return HttpService:JSONEncode(info)
+	end,
+	StartSurge = function(player)
+		return SurgeService:StartSurge(player, true)
+	end,
+	GoToSurge = function(player)
+		local info = SurgeService:GetInfo(player)
+		local character = player.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+		if info.position == nil or root == nil then
+			return false
+		end
+		root.CFrame = CFrame.new(info.position + Vector3.new(0, 3, 0))
+		return true
 	end,
 	SetUnlock = function(player, key, value)
 		local data = PlayerDataService:GetData(player)
