@@ -62,9 +62,9 @@ local function push(player: Player, gained: number?, newSlots: boolean?)
 end
 
 local function applyLevel(player: Player, oldLevel: number, newLevel: number)
-	local c1, f1 = LevelConfig.slots(oldLevel)
-	local c2, f2 = LevelConfig.slots(newLevel)
-	local newSlots = c2 ~= c1 or f2 ~= f1
+	local c1, f1, g1 = LevelConfig.slots(oldLevel)
+	local c2, f2, g2 = LevelConfig.slots(newLevel)
+	local newSlots = c2 ~= c1 or f2 ~= f1 or g2 ~= g1
 	if newSlots then
 		CreatureService:SpawnAll(player)
 	end

@@ -82,6 +82,8 @@
 | D-071 | Plano do Prototype 0.2 aprovado (doc 15, Etapas 17 a 24). Fecha Q-02: Energy Burst e Rift Surge são os 2 eventos ativos; Anomaly e Boss Breach ficam passivos/automáticos | Arthur | 2026-12-21 |
 | D-072 | Nível do jogador: XP de inimigos, Energy Burst e Rift Surge. Slots na dimensão: 1 coletor e 1 lutador; nível 5 libera mais 1 de cada (fecha Q-06 e Q-07) | Arthur | 2026-12-21 |
 | D-073 | Novos Rifters: Frost (Rare, coletor), Nyx (Rare, lutadora, drop extra), Solarius (Epic, coletor, +10% na equipe) e Pebble (Common, mini golem de pedra coletor, nome provisório). Fecha Q-25 | Arthur | 2026-12-21 |
+| D-074 | Ovo 3: Crystal Egg repetível, 2.500 Energy, preço ×1,25 a cada abertura. Chances: Pebble 50%, Frost 30%, Nyx 15%, Solarius 5% (fecha Q-08 para o 0.2) | Arthur | 2026-12-21 |
+| D-075 | Pebble não produz Energy: é carregador. Bem lento, pega até 5 orbes e leva ao portal da dimensão, onde a Energy vai para o jogador. Nova função Gatherer (1 slot por enquanto) | Arthur | 2026-12-21 |
 
 ### A.2 Questões abertas (precisam da aprovação do Arthur)
 | ID | Questão | Recomendação do Claude | Bloqueia | Status |
@@ -93,7 +95,7 @@
 | Q-05 | **Conflito:** Rifters seguem o jogador no hub, mas também exploram a dimensão. A produção acontece só com o jogador dentro da dimensão? | A equipe produz sempre (é idle); visualmente aparece seguindo no hub e lutando quando o jogador está na dimensão. | P-06, P-07 | DECIDIDO (D-013) |
 | Q-06 | Slots de equipe: vêm do nível do jogador (nível 5 = 2º slot), do upgrade Rift Capacity, ou dos dois? | Nível libera o slot, Rift Capacity aumenta o máximo além disso. | Fase 2 | FECHADA (D-072) |
 | Q-07 | Como o jogador ganha nível de conta (XP de quê)? Essence é XP de Rifter. | XP de conta por inimigos derrotados e stages concluídos. | Fase 2 | FECHADA (D-072) |
-| Q-08 | Summon: moeda, custo e probabilidades por raridade. | Energy no início; probabilidades definidas na Fase 2. | Fase 2 | ABERTO |
+| Q-08 | Summon: moeda, custo e probabilidades por raridade. | Energy no início; probabilidades definidas na Fase 2. | Fase 2 | FECHADA no 0.2 (D-074) |
 | Q-09 | Ganho offline: limite de horas e eficiência. | 8 h a 50%. | P-14 | DECIDIDO (D-063) |
 | Q-10 | Dimensão no mesmo place ou place separado? | Mesmo place no 0.1. | P-05 | DECIDIDO (D-014) |
 | Q-11 | Técnica de cel shading. | Testar 3 técnicas no Slimey antes da Fase 3. | Fase 3 | ABERTO |
@@ -167,7 +169,7 @@ Aprovado por: Arthur
 
 ## [docs 0.1] — 2026-12-17
 ### Adicionado
-- 2026-12-21: D-070 (lore dos Invasores) em 01 §2.1; D-071 (plano 0.2, Q-02 fechada); D-072 (nível do jogador, Q-06/Q-07 fechadas); D-073 (novos Rifters, Q-25 fechada); doc 15.
+- 2026-12-21: D-070 (lore dos Invasores) em 01 §2.1; D-071 (plano 0.2, Q-02 fechada); D-072 (nível do jogador, Q-06/Q-07 fechadas); D-073 (novos Rifters, Q-25 fechada); D-074 (Crystal Egg); D-075 (Pebble carregador); doc 15.
 - 2026-12-19: D-064 a D-066.
 - 2026-12-19: D-059 a D-063.
 - 2026-12-19: D-056 a D-058 (rodada 5); plano 13 v2.

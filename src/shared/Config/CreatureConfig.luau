@@ -6,6 +6,9 @@
 	Role:
 		"Collector" — gera Energy em orbes (Slimey)
 		"Fighter"   — luta contra inimigos (Ember)
+		"Gatherer"  — não produz: anda até os orbes, carrega alguns e leva ao
+		              portal da dimensão, onde a Energy vai para o jogador (Pebble, D-075)
+	Gatherer (só para Gatherer): MoveSpeed (studs/s) e Capacity (orbes por viagem)
 	BaseStats:
 		Energy    — Energy por segundo gerada (coletores)
 		Power     — dano por ataque
@@ -19,7 +22,7 @@
 
 local RarityConfig = require(script.Parent.RarityConfig)
 
-export type Role = "Collector" | "Fighter"
+export type Role = "Collector" | "Fighter" | "Gatherer"
 
 export type CreatureDef = {
 	Id: string,
@@ -37,6 +40,7 @@ export type CreatureDef = {
 	Animations: { [string]: number }?,
 	Passive: { TeamEnergyBonus: number?, ExtraDropChance: number? }?,
 	Description: string?,
+	Gatherer: { MoveSpeed: number, Capacity: number }?,
 	-- Placeholder (enquanto o modelo final não existe no place)
 	PlaceholderColor: Color3,
 	PlaceholderSize: Vector3,
@@ -97,14 +101,16 @@ local CreatureConfig: { [string]: CreatureDef } = {
 		PlaceholderColor = Color3.fromRGB(120, 70, 200),
 		PlaceholderSize = Vector3.new(3, 3.6, 3),
 	},
-	-- 🧠 Nome provisório (Arthur pediu um mini golem de pedra coletor, 2026-12-21)
+	-- 🧠 Nome provisório. Mini golem de pedra que recolhe orbes (Arthur, D-075):
+	-- não produz Energy; é bem lento e carrega até 5 orbes por viagem até o portal.
 	Pebble = {
 		Id = "Pebble",
 		DisplayName = "Pebble",
 		Rarity = "Common",
-		Role = "Collector",
-		BaseStats = { Energy = 7, Power = 3, MaxHealth = 220, AttackInterval = 1.5 },
-		Description = "Tiny stone golem. Sturdy collector that takes a lot of hits.",
+		Role = "Gatherer",
+		BaseStats = { Energy = 0, Power = 3, MaxHealth = 220, AttackInterval = 1.5 },
+		Gatherer = { MoveSpeed = 3, Capacity = 5 },
+		Description = "Tiny stone golem. Slowly carries up to 5 orbs to the portal for you.",
 		PlaceholderColor = Color3.fromRGB(150, 140, 125),
 		PlaceholderSize = Vector3.new(3.6, 3.2, 3.6),
 	},

@@ -19,6 +19,12 @@
 		EconomyService:Produce(player, seconds) -- gera a produção (tick e testes)
 		EconomyService:GetOrbInfo(player) --> { count, total, pending, energy }?
 		EconomyService:PushState(player) -- manda o saldo ao cliente agora
+		EconomyService:NearestOrb(player, position) --> Vector3? (carregadores, D-075)
+		EconomyService:TakeOrbs(player, uid, position, radius, max) --> número pego
+		EconomyService:GetCarried(player, uid) --> (quantidade, valor)
+		EconomyService:Deliver(player, uid) --> valor entregue ao saldo
+		  Orbes carregados continuam em PendingEnergy até a entrega; se os Rifters
+		  forem recriados, o que estava carregado volta como orbes (reconcile).
 		EconomyService:AddPending(player, amount) -- soma Energy pendente e cria os orbes (ex.: offline)
 ]]
 
@@ -54,6 +60,16 @@ end
 
 local random = Random.new()
 local ledgers: { [Player]: OrbLedger.OrbLedger } = {}
+type Carry = { count: number, value: number }
+local carried: { [Player]: { [string]: Carry } } = {}
+
+local function carriedTotal(player: Player): number
+	local sum = 0
+	for _, carry in carried[player] or {} do
+		sum += carry.value
+	end
+	return sum
+end
 local lastState: { [Player]: { Energy: number, EnergyPerSecond: number } } = {}
 local rateModifiers: { RateModifier } = {}
 -- Rajada de 20 pedidos, 10 por segundo (o cliente manda no máximo ~7/s).
@@ -229,8 +245,9 @@ local function reconcile(player: Player)
 	if data == nil or ledger == nil then
 		return
 	end
-	local total = ledger:total()
+	local total = ledger:total() + carriedTotal(player)
 	if total > data.PendingEnergy + EPSILON then
+		carried[player] = nil
 		ledger:clear()
 		Remotes.get("OrbClear"):FireClient(player)
 		total = 0
@@ -250,6 +267,79 @@ local function reconcile(player: Player)
 		addToLedger(batch, ledger, missing / count, collectors[(index - 1) % #collectors + 1])
 	end
 	flush(player, batch, true)
+end
+
+function EconomyService:NearestOrb(player: Player, position: Vector3): Vector3?
+	local ledger = ledgers[player]
+	if ledger == nil then
+		return nil
+	end
+	local best: Vector3? = nil
+	local bestDistance = math.huge
+	for _, orb in ledger:list() do
+		local spot = orb.position :: Vector3
+		local distance = (spot - position).Magnitude
+		if distance < bestDistance then
+			best, bestDistance = spot, distance
+		end
+	end
+	return best
+end
+
+function EconomyService:TakeOrbs(player: Player, uid: string, position: Vector3, radius: number, max: number): number
+	local ledger = ledgers[player]
+	if ledger == nil or max <= 0 then
+		return 0
+	end
+	local near = {}
+	for _, orb in ledger:list() do
+		local distance = ((orb.position :: Vector3) - position).Magnitude
+		if distance <= radius then
+			table.insert(near, { orb = orb, distance = distance })
+		end
+	end
+	table.sort(near, function(a, b)
+		return a.distance < b.distance
+	end)
+	local byPlayer = carried[player] or {}
+	carried[player] = byPlayer
+	local carry = byPlayer[uid] or { count = 0, value = 0 }
+	byPlayer[uid] = carry
+	local ids = {}
+	for index = 1, math.min(#near, max) do
+		local orb = near[index].orb
+		if ledger:take(orb.id) then
+			carry.count += 1
+			carry.value += orb.value
+			table.insert(ids, orb.id)
+		end
+	end
+	if #ids > 0 then
+		Remotes.get("OrbTaken"):FireClient(player, { ids = ids, uid = uid })
+	end
+	return #ids
+end
+
+function EconomyService:GetCarried(player: Player, uid: string): (number, number)
+	local carry = carried[player] and carried[player][uid]
+	if carry == nil then
+		return 0, 0
+	end
+	return carry.count, carry.value
+end
+
+function EconomyService:Deliver(player: Player, uid: string): number
+	local data = PlayerDataService:GetData(player)
+	local byPlayer = carried[player]
+	local carry = byPlayer and byPlayer[uid]
+	if data == nil or byPlayer == nil or carry == nil or carry.value <= 0 then
+		return 0
+	end
+	byPlayer[uid] = nil
+	data.Energy = roundEnergy(data.Energy + carry.value)
+	data.PendingEnergy = math.max(data.PendingEnergy - carry.value, 0)
+	EconomyService:PushState(player)
+	return carry.value
 end
 
 function EconomyService:AddPending(player: Player, amount: number)
@@ -358,12 +448,15 @@ function EconomyService:Start()
 		if ledgers[player] == nil then
 			setupPlayer(player)
 		else
+			-- Rifters recriados: o que os carregadores levavam volta a ser orbe.
+			carried[player] = nil
 			reconcile(player)
 		end
 	end)
 	Players.PlayerRemoving:Connect(function(player)
 		ledgers[player] = nil
 		lastState[player] = nil
+		carried[player] = nil
 	end)
 	Remotes.get("CollectOrbs").OnServerEvent:Connect(onCollect)
 

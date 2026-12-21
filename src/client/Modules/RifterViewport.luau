@@ -56,7 +56,7 @@ function RifterViewport.fill(viewport: ViewportFrame, def: CreatureConfig.Creatu
 	else
 		local part = Instance.new("Part")
 		part.Anchored = true
-		part.Shape = if def.Role == "Collector" then Enum.PartType.Ball else Enum.PartType.Block
+		part.Shape = if def.Role == "Fighter" then Enum.PartType.Block else Enum.PartType.Ball
 		part.Size = def.PlaceholderSize
 		part.Color = def.PlaceholderColor
 		part.Material = Enum.Material.SmoothPlastic

@@ -35,8 +35,8 @@ LevelConfig.Titles = {
 
 -- Nível mínimo → slots de cada função
 LevelConfig.Slots = {
-	{ Level = 1, Collector = 1, Fighter = 1 },
-	{ Level = 5, Collector = 2, Fighter = 2 },
+	{ Level = 1, Collector = 1, Fighter = 1, Gatherer = 1 },
+	{ Level = 5, Collector = 2, Fighter = 2, Gatherer = 1 },
 }
 
 function LevelConfig.xpToNext(level: number): number
@@ -56,14 +56,15 @@ function LevelConfig.title(level: number): string
 	return title
 end
 
-function LevelConfig.slots(level: number): (number, number)
-	local collector, fighter = 1, 1
+-- Retorna (coletores, lutadores, carregadores).
+function LevelConfig.slots(level: number): (number, number, number)
+	local collector, fighter, gatherer = 1, 1, 1
 	for _, entry in LevelConfig.Slots do
 		if level >= entry.Level then
-			collector, fighter = entry.Collector, entry.Fighter
+			collector, fighter, gatherer = entry.Collector, entry.Fighter, entry.Gatherer
 		end
 	end
-	return collector, fighter
+	return collector, fighter, gatherer
 end
 
 -- Próximo nível que libera slot novo (nil se não tem mais).

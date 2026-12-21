@@ -53,6 +53,12 @@ table.sort(sortedEggs, function(a, b)
 	return a.Order < b.Order
 end)
 
+-- Preço atual do ovo para este jogador (sobe a cada abertura com PriceGrowth).
+function EggService:GetPrice(data: PlayerData, egg: EggDef): number
+	local opened = data.OpenedEggs[egg.Id] or 0
+	return math.floor(egg.Price * (egg.PriceGrowth or 1) ^ opened + 0.5)
+end
+
 function EggService:GetNextEgg(data: PlayerData): EggDef?
 	for _, egg in sortedEggs do
 		local opened = data.OpenedEggs[egg.Id] or 0
@@ -97,12 +103,13 @@ function EggService:TryOpen(player: Player, eggId: string): (boolean, string?)
 	if now - (lastOpen[player] or 0) < OPEN_COOLDOWN then
 		return false, "Cooldown"
 	end
-	if data.Energy < egg.Price then
+	local price = self:GetPrice(data, egg)
+	if data.Energy < price then
 		return false, "NotEnoughEnergy"
 	end
 
 	lastOpen[player] = now
-	data.Energy -= egg.Price
+	data.Energy -= price
 	local rifterId = roll(egg)
 	local owned = { Uid = HttpService:GenerateGUID(false), Id = rifterId }
 	table.insert(data.Rifters, owned)
@@ -170,15 +177,16 @@ refreshEggSpot = function(index: number)
 		eggPart.Anchored = true
 		eggPart.CanCollide = false
 		eggPart.Material = Enum.Material.SmoothPlastic
-		eggPart.Color = Color3.fromRGB(255, 240, 200)
+		eggPart.Color = egg.PlaceholderColor or Color3.fromRGB(255, 240, 200)
 		eggPart.CFrame = spot.CFrame * CFrame.new(0, 3.5, 0)
 		eggPart:SetAttribute("EggId", egg.Id)
 		eggModel = eggPart
 		promptParent = eggPart
 	end
 
+	local price = if data then EggService:GetPrice(data, egg) else egg.Price
 	local prompt = Instance.new("ProximityPrompt")
-	prompt.ActionText = if egg.Price > 0 then `Open ({NumberFormatter.format(egg.Price)} Energy)` else "Open (Free)"
+	prompt.ActionText = if price > 0 then `Open ({NumberFormatter.format(price)} Energy)` else "Open (Free)"
 	prompt.ObjectText = egg.DisplayName
 	prompt.HoldDuration = 0.3
 	prompt.MaxActivationDistance = 12
@@ -192,11 +200,43 @@ refreshEggSpot = function(index: number)
 		local ok, reason = EggService:TryOpen(player, egg.Id)
 		if not ok and reason == "NotEnoughEnergy" then
 			Remotes.get("Notify"):FireClient(player, {
-				text = `Not enough Energy! You need {NumberFormatter.format(egg.Price)}.`,
+				text = `Not enough Energy! You need {NumberFormatter.format(price)}.`,
 				kind = "error",
 			})
 		end
 	end)
+	if not egg.Once then
+		local total = 0
+		for _, entry in egg.Pool do
+			total += entry.Weight
+		end
+		local billboard = Instance.new("BillboardGui")
+		billboard.Name = "Odds"
+		billboard.Size = UDim2.fromOffset(170, 22 * #egg.Pool)
+		billboard.StudsOffset = Vector3.new(0, 5.5, 0)
+		billboard.MaxDistance = 40
+		billboard.Parent = promptParent
+		local layout = Instance.new("UIListLayout")
+		layout.SortOrder = Enum.SortOrder.LayoutOrder
+		layout.Parent = billboard
+		for order, entry in egg.Pool do
+			local def = CreatureConfig[entry.RifterId]
+			local line = Instance.new("TextLabel")
+			line.LayoutOrder = order
+			line.Size = UDim2.new(1, 0, 0, 22)
+			line.BackgroundTransparency = 1
+			line.Font = Enum.Font.FredokaOne
+			line.TextScaled = true
+			line.TextStrokeTransparency = 0.2
+			line.Text = `{if def then def.DisplayName else entry.RifterId} {math.floor(
+				entry.Weight / total * 1000 + 0.5
+			) / 10}%`
+			line.TextColor3 = if def
+				then (RarityConfig.Colors :: any)[def.Rarity] or Color3.new(1, 1, 1)
+				else Color3.new(1, 1, 1)
+			line.Parent = billboard
+		end
+	end
 	eggModel.Parent = plot
 end
 
