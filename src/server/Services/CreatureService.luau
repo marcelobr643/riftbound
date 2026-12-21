@@ -6,7 +6,7 @@
 
 	Onde ficam: Workspace.Dimensions.VerdantRift_N.Rifters.<Uid>
 	Atributos de cada modelo: Uid, RifterId, OwnerUserId, RiftIndex, Role, Health, MaxHealth.
-	Coletores ficam na RifterArea; lutadores na borda da EnemyArea.
+	Coletores e carregadores ficam na RifterArea; lutadores na borda da EnemyArea.
 	Slots (Etapa 18): o nível do jogador limita quantos de cada função ficam na
 	dimensão (LevelConfig.slots). Os de raridade maior entram primeiro; os outros
 	descansam (aparecem na HUD Rifters com active = false).
@@ -140,7 +140,7 @@ local function buildBody(def: CreatureConfig.CreatureDef): (Model, BasePart, Vec
 	local model = Instance.new("Model")
 	local body = Instance.new("Part")
 	body.Name = "Body"
-	body.Shape = if def.Role == "Collector" then Enum.PartType.Ball else Enum.PartType.Block
+	body.Shape = if def.Role == "Fighter" then Enum.PartType.Block else Enum.PartType.Ball
 	body.Size = def.PlaceholderSize
 	body.Color = def.PlaceholderColor
 	body.Material = Enum.Material.SmoothPlastic
@@ -215,19 +215,22 @@ function CreatureService:SpawnAll(player: Player)
 
 	local collectors: { OwnedRifter } = {}
 	local fighters: { OwnedRifter } = {}
+	local gatherers: { OwnedRifter } = {}
 	for _, owned in data.Rifters do
 		local def = CreatureConfig[owned.Id]
 		if def == nil then
 			warn(`[CreatureService] Rifter desconhecido "{owned.Id}" no perfil de {player.Name}`)
 		elseif def.Role == "Fighter" then
 			table.insert(fighters, owned)
+		elseif def.Role == "Gatherer" then
+			table.insert(gatherers, owned)
 		else
 			table.insert(collectors, owned)
 		end
 	end
 
 	-- Slots pelo nível: raridade maior primeiro; empate, quem veio antes.
-	local collectorSlots, fighterSlots = LevelConfig.slots(data.Level or 1)
+	local collectorSlots, fighterSlots, gathererSlots = LevelConfig.slots(data.Level or 1)
 	local order: { [OwnedRifter]: number } = {}
 	for i, owned in data.Rifters do
 		order[owned] = i
@@ -251,6 +254,7 @@ function CreatureService:SpawnAll(player: Player)
 	end
 	collectors = pick(collectors, collectorSlots)
 	fighters = pick(fighters, fighterSlots)
+	gatherers = pick(gatherers, gathererSlots)
 
 	local list: { Model } = {}
 	local function place(group: { OwnedRifter }, area: BasePart?)
@@ -268,6 +272,7 @@ function CreatureService:SpawnAll(player: Player)
 	end
 	place(collectors, rifterArea)
 	place(fighters, enemyArea)
+	place(gatherers, rifterArea)
 	modelsByPlayer[player] = list
 
 	-- Lista para a HUD Rifters do cliente

@@ -30,8 +30,9 @@ local POP_TIME = 0.45 -- salto do Rifter até o chão
 local POP_ARC = 4 -- altura do salto
 local BOB_HEIGHT = 0.35
 local BOB_SPEED = 2.2
+local TAKEN_TIME = 0.35 -- orbe voando até o carregador
 
-type Mode = "pop" | "idle" | "pull"
+type Mode = "pop" | "idle" | "pull" | "taken"
 type OrbState = {
 	id: number,
 	value: number,
@@ -43,6 +44,7 @@ type OrbState = {
 	mode: Mode,
 	pullFrom: Vector3,
 	pullAt: number,
+	takenBy: Model?, -- carregador que pegou o orbe (voa até ele e some)
 }
 
 local orbs: { [number]: OrbState } = {}
@@ -119,6 +121,7 @@ local function addOrb(payload: any, instant: boolean)
 		mode = if instant then "idle" else "pop",
 		pullFrom = target,
 		pullAt = 0,
+		takenBy = nil,
 	}
 end
 
@@ -142,7 +145,17 @@ local function step()
 
 	for id, orb in orbs do
 		local position: Vector3 = orb.target
-		if orb.mode == "pull" then
+		if orb.mode == "taken" then
+			local alpha = math.clamp((now - orb.pullAt) / TAKEN_TIME, 0, 1)
+			local holder = orb.takenBy
+			local to = if holder and holder.Parent then holder:GetPivot().Position else orb.pullFrom
+			if alpha >= 1 then
+				removeOrb(id) -- não vai para o servidor: o carregador já pegou
+				continue
+			end
+			local eased = TweenService:GetValue(alpha, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+			position = orb.pullFrom:Lerp(to, eased)
+		elseif orb.mode == "pull" then
 			local alpha = math.clamp((now - orb.pullAt) / EconomyConfig.MagnetPullTime, 0, 1)
 			if alpha >= 1 then
 				table.insert(pendingIds, id)
@@ -215,6 +228,26 @@ function OrbController:Start()
 			local orb = typeof(update) == "table" and orbs[update.id]
 			if orb and typeof(update.value) == "number" then
 				orb.value = update.value
+			end
+		end
+	end)
+	Remotes.get("OrbTaken").OnClientEvent:Connect(function(payload: any)
+		if typeof(payload) ~= "table" or typeof(payload.ids) ~= "table" or typeof(payload.uid) ~= "string" then
+			return
+		end
+		local index = Players.LocalPlayer:GetAttribute("PlotIndex")
+		local dimensions = Workspace:FindFirstChild("Dimensions")
+		local dimension = dimensions and dimensions:FindFirstChild(`VerdantRift_{index}`)
+		local rifters = dimension and dimension:FindFirstChild("Rifters")
+		local holder = rifters and rifters:FindFirstChild(payload.uid)
+		local now = os.clock()
+		for _, id in payload.ids do
+			local orb = orbs[id]
+			if orb and orb.mode ~= "pull" then
+				orb.mode = "taken"
+				orb.pullAt = now
+				orb.pullFrom = orb.part.Position
+				orb.takenBy = if holder and holder:IsA("Model") then holder else nil
 			end
 		end
 	end)

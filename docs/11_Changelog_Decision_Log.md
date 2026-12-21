@@ -83,6 +83,7 @@
 | D-072 | Nível do jogador: XP de inimigos, Energy Burst e Rift Surge. Slots na dimensão: 1 coletor e 1 lutador; nível 5 libera mais 1 de cada (fecha Q-06 e Q-07) | Arthur | 2026-12-21 |
 | D-073 | Novos Rifters: Frost (Rare, coletor), Nyx (Rare, lutadora, drop extra), Solarius (Epic, coletor, +10% na equipe) e Pebble (Common, mini golem de pedra coletor, nome provisório). Fecha Q-25 | Arthur | 2026-12-21 |
 | D-074 | Ovo 3: Crystal Egg repetível, 2.500 Energy, preço ×1,25 a cada abertura. Chances: Pebble 50%, Frost 30%, Nyx 15%, Solarius 5% (fecha Q-08 para o 0.2) | Arthur | 2026-12-21 |
+| D-075 | Pebble não produz Energy: é carregador. Bem lento, pega até 5 orbes e leva ao portal da dimensão, onde a Energy vai para o jogador. Nova função Gatherer (1 slot por enquanto) | Arthur | 2026-12-21 |
 
 ### A.2 Questões abertas (precisam da aprovação do Arthur)
 | ID | Questão | Recomendação do Claude | Bloqueia | Status |
@@ -168,7 +169,7 @@ Aprovado por: Arthur
 
 ## [docs 0.1] — 2026-12-17
 ### Adicionado
-- 2026-12-21: D-070 (lore dos Invasores) em 01 §2.1; D-071 (plano 0.2, Q-02 fechada); D-072 (nível do jogador, Q-06/Q-07 fechadas); D-073 (novos Rifters, Q-25 fechada); D-074 (Crystal Egg); doc 15.
+- 2026-12-21: D-070 (lore dos Invasores) em 01 §2.1; D-071 (plano 0.2, Q-02 fechada); D-072 (nível do jogador, Q-06/Q-07 fechadas); D-073 (novos Rifters, Q-25 fechada); D-074 (Crystal Egg); D-075 (Pebble carregador); doc 15.
 - 2026-12-19: D-064 a D-066.
 - 2026-12-19: D-059 a D-063.
 - 2026-12-19: D-056 a D-058 (rodada 5); plano 13 v2.

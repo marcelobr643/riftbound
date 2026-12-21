@@ -102,7 +102,14 @@ local function statusText(def: CreatureConfig.CreatureDef, uid: string, active: 
 	local suffix = if typeof(boost) == "number" and boost > 0 then ` · +{math.floor(boost * 100 + 0.5)}% speed` else ""
 	local health = model:GetAttribute("Health")
 	local hp = if typeof(health) == "number" then ` · HP {math.floor(health)}/{def.BaseStats.MaxHealth}` else ""
-	local doing = if def.Role == "Collector" then "Collecting" else "Fighting"
+	local doing = if def.Role == "Collector"
+		then "Collecting"
+		elseif def.Role == "Gatherer" then "Carrying orbs"
+		else "Fighting"
+	local carrying = model:GetAttribute("Carrying")
+	if def.Role == "Gatherer" and typeof(carrying) == "number" and def.Gatherer then
+		doing ..= ` {carrying}/{def.Gatherer.Capacity}`
+	end
 	return doing .. hp .. suffix, COLORS.ok
 end
 
@@ -123,6 +130,9 @@ end
 
 local function statsText(def: CreatureConfig.CreatureDef): string
 	local stats = def.BaseStats
+	if def.Role == "Gatherer" and def.Gatherer then
+		return `Carries {def.Gatherer.Capacity} orbs · Speed {def.Gatherer.MoveSpeed} · HP {stats.MaxHealth}`
+	end
 	if def.Role == "Collector" then
 		return `Energy {stats.Energy}/s · Power {stats.Power} · HP {stats.MaxHealth}{passiveText(def)}`
 	end

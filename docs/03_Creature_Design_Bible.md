@@ -52,9 +52,10 @@ Passiva, atributos, elemento, personalidade: [ABERTO]
 - 15 Energy/s, Power 4, HP 160. Passiva: +10% de Energy em todos os coletores do dono [ILUSTRATIVO].
 - Visual: [ABERTO].
 
-### Pebble (nome provisório 🧠) — Common — Coletor (Etapa 19, D-073)
-- Mini golem de pedra, pedido do Arthur. 7 Energy/s, Power 3, HP 220 (aguenta muito dano) [ILUSTRATIVO].
-- Visual: [ABERTO].
+### Pebble (nome provisório 🧠) — Common — Carregador (D-073, D-075)
+- Mini golem de pedra, pedido do Arthur. Não produz Energy: anda bem devagar (3 studs/s) até os orbes, pega até 5 e leva ao portal da dimensão, onde a Energy entra no saldo. HP 220 [ILUSTRATIVO].
+- É o primeiro da classe Coletor do doc 03 §1.1 (função "Gatherer" no código; o "Collector" do código é o produtor).
+- Visual: referência do Arthur em art/refs/pebble_turnaround.png.
 
 Regras das passivas: só valem para Rifters com slot na dimensão e param enquanto o Rifter está derrotado.
 
