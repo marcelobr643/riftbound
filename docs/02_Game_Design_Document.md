@@ -57,7 +57,8 @@ Golem de madeira e pedra com cristal azul no peito, três fases. Interações: t
 ## 5. Progressão
 - **Rifters:** sobem de nível com Essence; evoluem Basic → Awakened → Ascended. [DEFINIDO]
 - **Núcleo:** 5 upgrades com 10 níveis cada no lançamento. [DEFINIDO] Detalhes em 08.
-- **Nível do jogador** (ilustrativo): 1 Dimensional Beginner · 5 Rift Explorer (segundo slot) · 10 Rift Hunter (primeiro boss) · 20 Dimensional Master (Awakened) · 30 Rift Breaker (Ascension). [ILUSTRATIVO]
+- **Nível do jogador (Etapa 18, LevelConfig):** XP de conta por inimigo derrotado (10), Energy Burst (Perfect 25, Good 15, Miss 5) e Rift Surge completo (20). XP para o próximo nível = 100 × 1,35^(nível−1), máximo 30. Slots: 1 coletor e 1 lutador na dimensão; nível 5 libera mais 1 de cada. Raridade maior entra primeiro; os outros descansam. [ILUSTRATIVO, recomendação de Q-06/Q-07]
+- **Nível do jogador** (ilustrativo, títulos): 1 Dimensional Beginner · 5 Rift Explorer (segundo slot) · 10 Rift Hunter (primeiro boss) · 20 Dimensional Master (Awakened) · 30 Rift Breaker (Ascension). [ILUSTRATIVO]
 - [ABERTO] Como o jogador ganha nível de conta (XP de quê?). Q-07.
 - [ABERTO] Slots de equipe vêm do nível do jogador, do upgrade Rift Capacity, ou dos dois? Q-06.
 - **Stages:** a dimensão tem estágios de dificuldade (HUD mostra "Stage 05"). Como avançar de stage está [ABERTO].

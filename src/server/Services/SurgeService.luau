@@ -14,6 +14,7 @@
 	API:
 		SurgeService:GetMultiplier(player) --> número (1 sem buff)
 		SurgeService:StartSurge(player, force?) --> boolean
+		SurgeService:OnCompleted(callback(player))
 		SurgeService:GetInfo(player) --> { active, progress, multiplier, buffLeft, nextIn, position? }
 ]]
 
@@ -55,6 +56,11 @@ type State = {
 
 local states: { [Player]: State } = {}
 local random = Random.new()
+local completedCallbacks: { (Player) -> () } = {}
+
+function SurgeService:OnCompleted(callback: (Player) -> ())
+	table.insert(completedCallbacks, callback)
+end
 local counter = 0
 
 local function now(): number
@@ -208,6 +214,11 @@ local function finish(player: Player, state: State, result: "Complete" | "Expire
 		endsAt = state.buffEndsAt,
 	})
 	EconomyService:PushState(player) -- Energy/s com o buff
+	if result == "Complete" then
+		for _, callback in completedCallbacks do
+			task.spawn(callback, player)
+		end
+	end
 end
 
 local function isInside(player: Player, surge: Surge): boolean

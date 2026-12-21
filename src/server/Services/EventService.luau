@@ -18,6 +18,7 @@
 		EventService:Submit(player, id, t) --> (grade?, reason?)
 		EventService:GetInfo(player) --> { instability, eventActive, multiplier, buffLeft }
 		EventService:GetActiveEvent(player) --> { id, startAt, perfectAt, endAt, ... }? (testes)
+		EventService:OnBurstFinished(callback(player, grade)) -- Perfect | Good | Miss
 		EventService:AddBlocker(fn(player) -> boolean) -- outro evento na tela segura o Burst
 		  (a barra fica cheia e o Burst começa quando o bloqueio acaba)
 ]]
@@ -64,6 +65,11 @@ type State = {
 local states: { [Player]: State } = {}
 local eventCounter = 0
 local blockers: { (Player) -> boolean } = {}
+local finishedCallbacks: { (Player, string) -> () } = {}
+
+function EventService:OnBurstFinished(callback: (Player, string) -> ())
+	table.insert(finishedCallbacks, callback)
+end
 
 function EventService:AddBlocker(blocker: (Player) -> boolean)
 	table.insert(blockers, blocker)
@@ -197,6 +203,9 @@ local function finish(player: Player, state: State, grade: string)
 	})
 	pushState(player, true)
 	EconomyService:PushState(player) -- Energy/s com o buff
+	for _, callback in finishedCallbacks do
+		task.spawn(callback, player, grade)
+	end
 end
 
 local function grade(event: ActiveEvent, t: number): string

@@ -37,7 +37,7 @@ local COLORS = {
 	dead = Color3.fromRGB(255, 120, 120),
 }
 
-type Entry = { uid: string, id: string }
+type Entry = { uid: string, id: string, active: boolean }
 type Card = { frame: Frame, status: TextLabel, spinner: PVInstance?, uid: string }
 
 local list: { Entry } = {}
@@ -45,6 +45,7 @@ local cards: { Card } = {}
 local menuButton: TextButton? = nil
 local panel: Frame? = nil
 local cardList: ScrollingFrame? = nil
+local nextSlotLevel: number? = nil -- do LevelState (Etapa 18)
 
 local function corner(parent: Instance, radius: number)
 	local ui = Instance.new("UICorner")
@@ -83,7 +84,11 @@ local function findModel(uid: string): Model?
 	return nil
 end
 
-local function statusText(def: CreatureConfig.CreatureDef, uid: string): (string, Color3)
+local function statusText(def: CreatureConfig.CreatureDef, uid: string, active: boolean): (string, Color3)
+	if not active then
+		local more = if nextSlotLevel then ` · more slots at Lv {nextSlotLevel}` else ""
+		return `Resting (no free slot){more}`, COLORS.muted
+	end
 	local model = findModel(uid)
 	if model == nil then
 		return "In your Rift", COLORS.muted
@@ -175,7 +180,7 @@ local function refreshStatus()
 		end
 		local def = entry and CreatureConfig[entry.id]
 		if def then
-			local value, color = statusText(def, card.uid)
+			local value, color = statusText(def, card.uid, (entry :: Entry).active)
 			card.status.Text = value
 			card.status.TextColor3 = color
 		end
@@ -285,7 +290,7 @@ function RiftersController:Start()
 		local newList: { Entry } = {}
 		for _, item in payload do
 			if typeof(item) == "table" and typeof(item.uid) == "string" and typeof(item.id) == "string" then
-				table.insert(newList, { uid = item.uid, id = item.id })
+				table.insert(newList, { uid = item.uid, id = item.id, active = item.active ~= false })
 			end
 		end
 		local grew = #newList > #list
@@ -298,6 +303,11 @@ function RiftersController:Start()
 			local scale = button:FindFirstChildOfClass("UIScale") :: UIScale
 			scale.Scale = 1.25
 			TweenService:Create(scale, TweenInfo.new(0.3, Enum.EasingStyle.Back), { Scale = 1 }):Play()
+		end
+	end)
+	Remotes.get("LevelState").OnClientEvent:Connect(function(payload: any)
+		if typeof(payload) == "table" then
+			nextSlotLevel = if typeof(payload.nextSlotLevel) == "number" then payload.nextSlotLevel else nil
 		end
 	end)
 	-- Modelos girando e status ao vivo enquanto o painel está aberto

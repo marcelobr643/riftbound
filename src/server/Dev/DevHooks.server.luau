@@ -32,6 +32,9 @@
 		"BurstInfo", userId               --> JSON { instability, eventActive, multiplier, buffLeft, eps }
 		"AddInstability", userId, amount  --> soma % na barra (100 = começa o Energy Burst)
 		"StartBurst", userId              --> começa um Energy Burst agora
+		"LevelInfo", userId               --> JSON { level, xp, xpNext, title, collectorSlots, fighterSlots }
+		"AddXP", userId, amount           --> soma XP de conta (pode subir de nível)
+		"SetLevel", userId, level         --> muda o nível (XP volta a 0; recoloca Rifters se mudar slots)
 		"SurgeInfo", userId               --> JSON { active, progress, multiplier, buffLeft, nextIn, eps }
 		"StartSurge", userId              --> começa um Rift Surge agora (precisa das condições normais)
 		"GoToSurge", userId               --> põe o personagem no centro do círculo do Rift Surge
@@ -65,6 +68,7 @@ local CombatService = require(Services.CombatService)
 local DropService = require(Services.DropService)
 local EventService = require(Services.EventService)
 local SurgeService = require(Services.SurgeService)
+local PlayerLevelService = require(Services.PlayerLevelService)
 local OfflineService = require(Services.OfflineService)
 local TutorialService = require(Services.TutorialService)
 local EnemyConfig = require(game:GetService("ReplicatedStorage").Shared.Config.EnemyConfig)
@@ -320,6 +324,19 @@ local commands: { [string]: (Player, ...any) -> any } = {
 		end
 		local grade, reason = EventService:Submit(player, event.id, workspace:GetServerTimeNow())
 		return HttpService:JSONEncode({ grade = grade, reason = reason, info = EventService:GetInfo(player) })
+	end,
+	LevelInfo = function(player)
+		return HttpService:JSONEncode(PlayerLevelService:GetInfo(player))
+	end,
+	AddXP = function(player, amount)
+		assert(typeof(amount) == "number" and amount > 0, "amount deve ser número > 0")
+		PlayerLevelService:AddXP(player, amount, "Dev")
+		return HttpService:JSONEncode(PlayerLevelService:GetInfo(player))
+	end,
+	SetLevel = function(player, level)
+		assert(typeof(level) == "number", "level deve ser número")
+		PlayerLevelService:SetLevel(player, level)
+		return HttpService:JSONEncode(PlayerLevelService:GetInfo(player))
 	end,
 	SurgeInfo = function(player)
 		local info = SurgeService:GetInfo(player) :: any
