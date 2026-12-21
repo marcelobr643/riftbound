@@ -8,12 +8,14 @@
 	  vai para o saldo do jogador (EconomyService:Deliver).
 	- Sem orbes no chão: entregam o que têm; sem nada, voltam para o lugar.
 	- Derrotados (DeadUntil) param e continuam com a carga quando voltam.
-	- Atributo "Carrying" no modelo (quantos orbes leva) para o cliente mostrar.
+	- Atributo "Carrying" no modelo (quantos orbes leva) para o cliente mostrar;
+	  "PickedAt" quando pega orbes (animação Pickup).
 ]]
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
+local Workspace = game:GetService("Workspace")
 
 local CreatureConfig = require(ReplicatedStorage.Shared.Config.CreatureConfig)
 local Services = ServerScriptService.Server.Services
@@ -81,7 +83,11 @@ local function stepGatherer(player: Player, model: Model, def: CreatureConfig.Cr
 		if left <= PICK_RADIUS then
 			local newBase = model:GetPivot().Position
 				- Vector3.new(0, (model:GetAttribute("HalfHeight") :: number?) or 1, 0)
-			count += EconomyService:TakeOrbs(player, uid, newBase, PICK_RADIUS + 1.5, spec.Capacity - count)
+			local taken = EconomyService:TakeOrbs(player, uid, newBase, PICK_RADIUS + 1.5, spec.Capacity - count)
+			if taken > 0 then
+				count += taken
+				model:SetAttribute("PickedAt", Workspace:GetServerTimeNow()) -- animação Pickup no cliente
+			end
 		end
 	elseif count > 0 then
 		local portal = portalPosition(player)

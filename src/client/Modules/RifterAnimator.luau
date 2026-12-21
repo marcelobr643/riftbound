@@ -11,6 +11,7 @@
 		Hit     — Health caiu
 		Defeat  — DeadUntil definido (segura a última pose até renascer)
 		Collect — ProducedAt mudou (no máximo a cada COLLECT_COOLDOWN s)
+		Pickup  — PickedAt mudou (carregador pegou orbes, D-075)
 
 	RifterAnimator.attach(model) --> Animated? (nil se o modelo não tem rig/animações)
 	RifterAnimator.step(animated)  -- chamar a cada frame (Walk)
@@ -38,6 +39,7 @@ local PRIORITY: { [string]: Enum.AnimationPriority } = {
 	Idle = Enum.AnimationPriority.Idle,
 	Walk = Enum.AnimationPriority.Movement,
 	Collect = Enum.AnimationPriority.Action,
+	Pickup = Enum.AnimationPriority.Action,
 	Punch = Enum.AnimationPriority.Action,
 	Hit = Enum.AnimationPriority.Action2,
 	Defeat = Enum.AnimationPriority.Action4,
@@ -139,6 +141,11 @@ function RifterAnimator.attach(model: Model): Animated?
 		end
 		animated.lastCollect = os.clock()
 		play(animated, "Collect", 0.1)
+	end)
+	model:GetAttributeChangedSignal("PickedAt"):Connect(function()
+		if not animated.dead then
+			play(animated, "Pickup", 0.1)
+		end
 	end)
 
 	play(animated, "Idle", 0)
