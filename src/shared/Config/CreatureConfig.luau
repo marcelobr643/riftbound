@@ -11,6 +11,10 @@
 		Power     — dano por ataque
 		MaxHealth — vida (Rifters levam dano, D-037)
 		AttackInterval — segundos entre ataques
+	Passive (Etapa 19, opcional; só vale para Rifters com slot na dimensão):
+		TeamEnergyBonus — soma na Energy de todos os coletores do dono (0.1 = +10%)
+		ExtraDropChance — chance de sortear os drops de novo em cada inimigo derrotado
+	Description — uma linha em inglês para a HUD Rifters.
 ]]
 
 local RarityConfig = require(script.Parent.RarityConfig)
@@ -31,6 +35,8 @@ export type CreatureDef = {
 	-- Arte final (Etapa 15): modelo em ReplicatedStorage.RifterArt.<Id> e
 	-- animações publicadas (asset ids). Sem modelo, usa o placeholder.
 	Animations: { [string]: number }?,
+	Passive: { TeamEnergyBonus: number?, ExtraDropChance: number? }?,
+	Description: string?,
 	-- Placeholder (enquanto o modelo final não existe no place)
 	PlaceholderColor: Color3,
 	PlaceholderSize: Vector3,
@@ -68,6 +74,39 @@ local CreatureConfig: { [string]: CreatureDef } = {
 		},
 		PlaceholderColor = Color3.fromRGB(255, 120, 40),
 		PlaceholderSize = Vector3.new(3, 4, 3),
+	},
+	-- Etapa 19 (doc 15): lógica e placeholder primeiro; arte depois (D-069).
+	Frost = {
+		Id = "Frost",
+		DisplayName = "Frost",
+		Rarity = "Rare",
+		Role = "Collector", -- Q-25: Frost vira coletor (eficiência de exploração)
+		BaseStats = { Energy = 12, Power = 3, MaxHealth = 120, AttackInterval = 1.5 },
+		Description = "Calm collector. Makes more Energy than Slimey.",
+		PlaceholderColor = Color3.fromRGB(140, 210, 255),
+		PlaceholderSize = Vector3.new(3.5, 3.5, 3.5),
+	},
+	Nyx = {
+		Id = "Nyx",
+		DisplayName = "Nyx",
+		Rarity = "Rare",
+		Role = "Fighter",
+		BaseStats = { Energy = 0, Power = 30, MaxHealth = 140, AttackInterval = 1 },
+		Passive = { ExtraDropChance = 0.25 },
+		Description = "Lucky fighter. 25% chance of a second drop.",
+		PlaceholderColor = Color3.fromRGB(120, 70, 200),
+		PlaceholderSize = Vector3.new(3, 3.6, 3),
+	},
+	Solarius = {
+		Id = "Solarius",
+		DisplayName = "Solarius",
+		Rarity = "Epic",
+		Role = "Collector",
+		BaseStats = { Energy = 15, Power = 4, MaxHealth = 160, AttackInterval = 1.5 },
+		Passive = { TeamEnergyBonus = 0.1 },
+		Description = "Radiant collector. +10% Energy for all your collectors.",
+		PlaceholderColor = Color3.fromRGB(255, 205, 70),
+		PlaceholderSize = Vector3.new(4, 4, 4),
 	},
 }
 

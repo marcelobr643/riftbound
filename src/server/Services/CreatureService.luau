@@ -15,6 +15,7 @@
 		CreatureService:GetRifterModels(player) --> { Model }
 		CreatureService:GetRifterModel(uid) --> Model?
 		CreatureService:GetDefinition(rifterId) --> CreatureDef?
+		CreatureService:GetPassiveTotal(player, key) --> soma da passiva nos Rifters com slot
 		CreatureService:OnSpawned(callback(player)) -- depois que os modelos são (re)criados
 ]]
 
@@ -58,6 +59,20 @@ end
 
 function CreatureService:GetRifterModels(player: Player): { Model }
 	return modelsByPlayer[player] or {}
+end
+
+-- Soma de uma passiva entre os Rifters com slot na dimensão (Etapa 19).
+function CreatureService:GetPassiveTotal(player: Player, key: "TeamEnergyBonus" | "ExtraDropChance"): number
+	local total = 0
+	for _, model in modelsByPlayer[player] or {} do
+		local def = CreatureConfig[model:GetAttribute("RifterId") :: string]
+		local passive = def and def.Passive
+		local value = passive and (passive :: any)[key]
+		if typeof(value) == "number" then
+			total += value
+		end
+	end
+	return total
 end
 
 local function getRiftersFolder(index: number): Folder?
